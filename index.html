@@ -1012,6 +1012,57 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 .mt-pt-chip .mt-pt-k { display: block; font-size: 10.5px; color: var(--ink-muted); }
 @media (max-width: 640px) { .mt-pts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+/* === Four-Subject Quick Switcher & Topbar Compact Fit === */
+.suite-wrap { position: relative; }
+.suite-btn { font-weight: 700; }
+.suite-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 260;
+  width: 238px; background-color: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 12px; box-shadow: var(--shadow-md);
+  padding: 6px; display: none; flex-direction: column; gap: 3px;
+}
+.suite-wrap.open .suite-menu { display: flex; }
+.suite-head {
+  font-size: 11px; font-weight: 700; color: var(--ink-muted);
+  padding: 4px 8px 5px; border-bottom: 1px solid var(--border); margin-bottom: 2px;
+}
+.suite-menu a {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 9px; border-radius: 8px; font-size: 13px; font-weight: 700;
+  color: var(--ink); text-decoration: none;
+}
+.suite-menu a:hover { background-color: var(--surface-subtle); }
+.suite-menu a.cur { background-color: var(--accent-soft); color: var(--accent-ink); }
+.suite-menu a em { font-style: normal; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+@media (max-width: 1360px) {
+  .topbar-in { padding: 0 12px; gap: 8px; }
+  .nav-link { padding: 6px 8px; }
+  .top-tools { gap: 5px; }
+  .tool-switch { padding: 6px 8px; }
+}
+@media (max-width: 1180px) { .tool-switch .hide-sm { display: none; } }
+
+/* === Mobile Fixed 5-Button Bottom Nav Bar === */
+.mob-bnav { display: none; }
+@media (max-width: 720px) {
+  .app-shell { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
+  .mob-bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background-color: var(--surface); border-top: 1px solid var(--border);
+    padding: 4px 4px calc(5px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 16px rgba(15, 28, 42, 0.08);
+  }
+  .mob-bnav a, .mob-bnav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 0; background: transparent; color: var(--ink-2);
+    font-size: 10.5px; font-weight: 700; padding: 5px 2px; border-radius: 8px;
+    text-decoration: none; cursor: pointer;
+  }
+  .mob-bnav .mi { font-size: 16px; line-height: 1.1; }
+  .mob-bnav .on { color: var(--accent-ink); background-color: var(--accent-soft); }
+}
+
 </style>
 </head>
 <body>
@@ -1041,6 +1092,18 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
     </nav>
 
     <div class="top-tools">
+      <div class="suite-wrap" id="suiteWrap">
+        <button type="button" class="tool-switch suite-btn" id="suiteBtn" title="切换其他三门化工期末复习工作台" aria-expanded="false">
+          <span aria-hidden="true">📚</span><span>四科</span><span aria-hidden="true">▾</span>
+        </button>
+        <div class="suite-menu" id="suiteMenu" role="menu">
+          <div class="suite-head">四科期末工作台一键互切</div>
+          <a href="https://dook683a.github.io/huagong-relixue-orzw70/"><span>🔥 化工热力学</span><em>闭卷 120m</em></a>
+          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>24+52+24</em></a>
+          <a href="https://dook683a.github.io/shiyou-lianzhi-wdlb5e/"><span>🛢️ 石油炼制工程</span><em>蒸馏50分</em></a>
+          <a href="https://dook683a.github.io/huagong-yuanli-fpokn2/" class="cur"><span>🏗️ 化工原理（下）</span><em>当前</em></a>
+        </div>
+      </div>
       <button type="button" class="tool-switch sync-btn" id="btnSync" title="云备份：正在连接…" aria-label="云备份"><span aria-hidden="true">☁</span><span class="hide-sm">云备份</span><span class="sync-dot" aria-hidden="true"></span></button>
       <button type="button" class="tool-switch" id="btnCloze" title="开启后隐藏公式推导链中的核心表达式，点击逐条自测">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -1092,6 +1155,13 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 
 <aside class="src-drawer" id="srcDrawer" aria-label="课件与教材原图对照抽屉"></aside>
 <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+<nav class="mob-bnav" id="mobBnav" aria-label="手机底部快捷导航">
+  <a href="#home" data-mb="#home"><span class="mi">🏠</span><span>总控台</span></a>
+  <a href="#ch/dist" data-mb="#ch/dist"><span class="mi">🔥</span><span>蒸馏</span></a>
+  <a href="#ch/abs" data-mb="#ch/abs"><span class="mi">💧</span><span>吸收</span></a>
+  <a href="#quiz" data-mb="#quiz"><span class="mi">📝</span><span>真题卷</span></a>
+  <button type="button" id="mbDrawerBtn"><span class="mi">📖</span><span>原图</span></button>
+</nav>
 
 <script>
 
@@ -5174,9 +5244,15 @@ function svgTag(x, y, text, opts) {
   </g>`;
 }
 
-/* SVG 下标文字辅助（把 x_D 渲染为真实化学工程下标 x<tspan>D</tspan>） */
+/* SVG 下标文字辅助：支持两参 svgSub(base, sub) 与单参自动转换 svgSub("x_D = 0.975, R_min = 1.4") */
 function svgSub(base, sub) {
-  return `${base}<tspan dy="2.5" font-size="76%">${sub}</tspan><tspan dy="-2.5">\u200B</tspan>`;
+  if (sub !== undefined) {
+    return `${base}<tspan dy="2.5" font-size="76%">${sub}</tspan><tspan dy="-2.5">\u200B</tspan>`;
+  }
+  const safe = String(base || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return safe.replace(/(^|[^A-Za-z0-9_])([A-Za-zα-ωΑ-ΩΔ])_([A-Za-z0-9,]+)(?![A-Za-z0-9_])/g, (_, pre, b, s) =>
+    `${pre}${b}<tspan dy="2.5" font-size="74%">${s}</tspan><tspan dy="-2.5">\u200B</tspan>`
+  );
 }
 
 /* SVG 内绘制真正横向分数线的微型辅助函数（用于 2D 工程图上的公式标注） */
@@ -7001,8 +7077,8 @@ function renderDistTowerSVG(p, sol) {
 
       <!-- Top Operating Condition Banner -->
       <rect x="10" y="8" width="544" height="30" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>
-      <text x="22" y="27" font-size="11.5" font-weight="800" fill="var(--ink)">当前条件：${isPartial ? '分凝器(计1板)' : '全凝器(计0板)'} · α = ${p.alpha.toFixed(2)} · R = ${p.R.toFixed(2)} (${fmt(p.R / sol.Rmin, 2)} R_min) · ${distFeedLabel(p.q)}</text>
-      <text x="544" y="27" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--accent-ink)">N_T = ${sol.converged ? sol.totalStages : '—'} 块</text>
+      <text x="20" y="27" font-size="10.8" font-weight="800" fill="var(--ink)">${svgSub(`条件：${isPartial ? '分凝(1板)' : '全凝(0板)'} · α=${p.alpha.toFixed(2)} · R=${p.R.toFixed(2)} (${fmt(p.R / sol.Rmin, 2)} R_min) · ${distFeedLabel(p.q).split(' ')[0]} q=${p.q.toFixed(2)}`)}</text>
+      <text x="544" y="27" text-anchor="end" font-size="11.2" font-weight="800" fill="var(--accent-ink)">${svgSub(`N_T = ${sol.converged ? sol.totalStages : '—'} 块`)}</text>
 
       ${cvSvg}
 
@@ -7039,8 +7115,8 @@ function renderDistTowerSVG(p, sol) {
         <line x1="366" y1="72" x2="404" y2="72" stroke="${isPartial ? 'var(--phase-vapor)' : 'var(--phase-liquid)'}" stroke-width="2.4" marker-end="${isPartial ? 'url(#arrV)' : 'url(#arrL)'}"/>
         <rect x="408" y="46" width="146" height="58" rx="7" fill="var(--surface)" stroke="var(--phase-vapor)" stroke-width="1.5"/>
         <text x="418" y="64" font-size="11.5" font-weight="800" fill="var(--phase-vapor)">塔顶产品 D = ${fmt(sol.D, 2)}</text>
-        <text x="418" y="80" font-size="10.5" fill="var(--ink)">x_D = ${p.xD} ${isPartial ? '(=y₀)' : '(=y₁)'}</text>
-        <text x="418" y="95" font-size="10.5" fill="var(--ink-2)">回收率 η_D = ${fmt(sol.etaD, 1)}%</text>
+        <text x="418" y="80" font-size="10.5" fill="var(--ink)">${svgSub(`x_D = ${p.xD} ${isPartial ? '(=y₀)' : '(=y₁)'}`)}</text>
+        <text x="418" y="95" font-size="10.5" fill="var(--ink-2)">${svgSub(`回收率 η_D = ${fmt(sol.etaD, 1)}%`)}</text>
       </g>
 
       <!-- Reflux Loop & Top Tray Badge -->
@@ -7049,7 +7125,7 @@ function renderDistTowerSVG(p, sol) {
         <rect x="408" y="114" width="146" height="58" rx="7" fill="var(--surface)" stroke="var(--phase-liquid)" stroke-width="1.4"/>
         <text x="418" y="132" font-size="11" font-weight="800" fill="var(--phase-liquid)">回流比 R = ${p.R.toFixed(2)}</text>
         <text x="418" y="148" font-size="10.5" fill="var(--ink)">L = ${fmt(sol.L, 1)} · V = ${fmt(sol.V, 1)}</text>
-        <text x="418" y="163" font-size="10.5" fill="var(--ink-2)">R_min = ${fmt(sol.Rmin, 3)}</text>
+        <text x="418" y="163" font-size="10.5" fill="var(--ink-2)">${svgSub(`R_min = ${fmt(sol.Rmin, 3)}`)}</text>
       </g>
 
       <!-- Stage Composition Live Badge (Middle Right) -->
@@ -7066,7 +7142,7 @@ function renderDistTowerSVG(p, sol) {
         <line x1="154" y1="${feedY.toFixed(1)}" x2="${colX - 2}" y2="${feedY.toFixed(1)}" stroke="var(--phase-op)" stroke-width="3" class="flow-right" marker-end="url(#arrQ)"/>
         <rect x="10" y="${Math.max(52, feedY - 42).toFixed(1)}" width="142" height="84" rx="7" fill="var(--surface)" stroke="var(--phase-op)" stroke-width="1.6"/>
         <text x="20" y="${(Math.max(52, feedY - 42) + 18).toFixed(1)}" font-size="11.5" font-weight="800" fill="var(--phase-op)">进料 F = ${p.F} kmol/h</text>
-        <text x="20" y="${(Math.max(52, feedY - 42) + 35).toFixed(1)}" font-size="10.5" fill="var(--ink)">x_F = ${p.xF}</text>
+        <text x="20" y="${(Math.max(52, feedY - 42) + 35).toFixed(1)}" font-size="10.5" fill="var(--ink)">${svgSub(`x_F = ${p.xF}`)}</text>
         <text x="20" y="${(Math.max(52, feedY - 42) + 52).toFixed(1)}" font-size="10.5" font-weight="700" fill="var(--phase-op)">q = ${p.q.toFixed(2)} (${distFeedLabel(p.q).split(' ')[0]})</text>
         <text x="20" y="${(Math.max(52, feedY - 42) + 69).toFixed(1)}" font-size="10" fill="var(--ink-muted)">q点(${fmt(sol.xq, 2)}, ${fmt(sol.yq, 2)})</text>
       </g>
@@ -7087,7 +7163,7 @@ function renderDistTowerSVG(p, sol) {
         <line x1="366" y1="388" x2="404" y2="388" stroke="var(--phase-liquid)" stroke-width="2.4" marker-end="url(#arrL)"/>
         <rect x="408" y="348" width="146" height="62" rx="7" fill="var(--surface)" stroke="var(--phase-liquid)" stroke-width="1.5"/>
         <text x="418" y="366" font-size="11.5" font-weight="800" fill="var(--phase-liquid)">塔底残液 W = ${fmt(sol.W, 2)}</text>
-        <text x="418" y="383" font-size="10.5" fill="var(--ink)">x_W = ${p.xW}</text>
+        <text x="418" y="383" font-size="10.5" fill="var(--ink)">${svgSub(`x_W = ${p.xW}`)}</text>
         <text x="418" y="399" font-size="10.5" fill="var(--ink-2)">L'=${fmt(sol.Lp, 1)} · V'=${fmt(sol.Vp, 1)}</text>
       </g>
     </svg>`
@@ -7643,7 +7719,7 @@ function renderDistLabHTML() {
           <div class="lab-pane">
             <div class="pane-head">
               <h2>McCabe-Thiele 图解法（1:1 标准坐标 · 点击阶梯联动塔板）</h2>
-              <span class="pane-sub">绿=平衡线 · 橙=精馏段 · 蓝=提馏段 · 金=q线/R_min</span>
+              <span class="pane-sub">绿=平衡线 · 橙=精馏段 · 蓝=提馏段 · 金=q线/R<sub>min</sub></span>
             </div>
             <div class="svg-stage">${chartSvg || '<p style="padding:20px;color:var(--phase-warn)">请修正参数</p>'}</div>
             ${stageStripHtml}
@@ -7676,24 +7752,24 @@ function renderDistLabHTML() {
             <input id="dist-alpha" type="range" min="1.3" max="4.5" step="0.01" value="${p.alpha}" data-dist-in="alpha">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="dist-xF">进料组成 x_F</label><span class="param-val">${p.xF}</span></div>
+            <div class="param-row"><label for="dist-xF">进料组成 x<sub>F</sub></label><span class="param-val">${p.xF}</span></div>
             <input id="dist-xF" type="number" min="0.05" max="0.95" step="0.01" value="${p.xF}" data-dist-in="xF">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="dist-xD">塔顶组成 x_D</label><span class="param-val">${p.xD}</span></div>
+            <div class="param-row"><label for="dist-xD">塔顶组成 x<sub>D</sub></label><span class="param-val">${p.xD}</span></div>
             <input id="dist-xD" type="number" min="0.5" max="0.995" step="0.005" value="${p.xD}" data-dist-in="xD">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="dist-xW">塔底组成 x_W</label><span class="param-val">${p.xW}</span></div>
+            <div class="param-row"><label for="dist-xW">塔底组成 x<sub>W</sub></label><span class="param-val">${p.xW}</span></div>
             <input id="dist-xW" type="number" min="0.005" max="0.45" step="0.005" value="${p.xW}" data-dist-in="xW">
           </div>
         </div>
 
         <div class="readout-grid">
           ${sol.err ? `<div class="lab-alert warn">${esc(sol.err)}</div>` : `
-            <div class="readout-cell hl"><div class="readout-k">总理论板数 N_T</div><div class="readout-v">${sol.converged ? sol.totalStages : '—'} 块</div></div>
+            <div class="readout-cell hl"><div class="readout-k">总理论板数 N<sub>T</sub></div><div class="readout-v">${sol.converged ? sol.totalStages : '—'} 块</div></div>
             <div class="readout-cell"><div class="readout-k">塔内板（除釜/分凝）</div><div class="readout-v">${sol.converged ? sol.towerTrays : '—'} 块</div></div>
-            <div class="readout-cell"><div class="readout-k">最小回流比 R_min</div><div class="readout-v">${fmt(sol.Rmin, 3)}</div></div>
+            <div class="readout-cell"><div class="readout-k">最小回流比 R<sub>min</sub></div><div class="readout-v">${fmt(sol.Rmin, 3)}</div></div>
             <div class="readout-cell"><div class="readout-k">采出率 · 回收率</div><div class="readout-v">${fmt((sol.D / sol.F) * 100, 1)}% · ${fmt(sol.etaD, 1)}%</div></div>
           `}
         </div>
@@ -7701,10 +7777,10 @@ function renderDistLabHTML() {
 
       ${!sol.err && sol.stages.length ? `
         <details style="border-top:1px solid var(--border);padding:10px 18px">
-          <summary style="cursor:pointer;font-size:var(--text-sm);font-weight:700;color:var(--accent-ink)">展开逐板计算对照表（共 ${sol.stages.length} 级：清晰分辨 y_n↔x_n 相平衡 与 x_n↔y_{n+1} 操作线）</summary>
+          <summary style="cursor:pointer;font-size:var(--text-sm);font-weight:700;color:var(--accent-ink)">展开逐板计算对照表（共 ${sol.stages.length} 级：清晰分辨 y<sub>n</sub>↔x<sub>n</sub> 相平衡 与 x<sub>n</sub>↔y<sub>n+1</sub> 操作线）</summary>
           <div class="data-tbl-wrap" style="margin-top:10px">
             <table class="data-tbl">
-              <thead><tr><th>理论级</th><th>气相组成 y_n</th><th>平衡液相 x_n（相平衡）</th><th>下一级气相 y_{n+1}（操作线）</th><th>所属区段</th></tr></thead>
+              <thead><tr><th>理论级</th><th>气相组成 y<sub>n</sub></th><th>平衡液相 x<sub>n</sub>（相平衡）</th><th>下一级气相 y<sub>n+1</sub>（操作线）</th><th>所属区段</th></tr></thead>
               <tbody>
                 ${sol.stages.map(s => `
                   <tr class="${s.isFeed ? 'row-hl' : ''}" data-dist-stage="${s.idx}" style="cursor:pointer">
@@ -7811,7 +7887,7 @@ function renderAbsColumnSVG(p, sol) {
     cvSvg = `<rect class="cv-box" x="${colX - 10}" y="206" width="${colW + 20}" height="46" rx="6"/>
              <rect x="378" y="198" width="174" height="58" rx="6" fill="var(--accent-soft)" stroke="var(--accent)"/>
              <text x="388" y="217" font-size="11" font-weight="800" fill="var(--accent-ink)">微元层 dZ 传质衡算</text>
-             <text x="388" y="233" font-size="10.5" fill="var(--ink)">VdY = K_ya·Ω(Y−Y*)dZ</text>
+             <text x="388" y="233" font-size="10.5" fill="var(--ink)">${svgSub('VdY = K_ya·Ω(Y−Y*)dZ')}</text>
              <text x="388" y="248" font-size="10.5" font-weight="700" fill="var(--accent-ink)">Z = ${fmt(sol.HOG, 2)} × ${fmt(sol.NOG, 2)} = ${fmt(sol.Z, 2)} m</text>`;
     cvEqText = `微元层 dZ 衡算积分：Z = H_OG (${fmt(sol.HOG, 2)}m) × N_OG (${fmt(sol.NOG, 2)}) = ${fmt(sol.Z, 2)} m`;
   }
@@ -7834,7 +7910,7 @@ function renderAbsColumnSVG(p, sol) {
 
       <!-- Top Condition Strip -->
       <rect x="10" y="8" width="544" height="30" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>
-      <text x="20" y="27" font-size="10.8" font-weight="800" fill="var(--ink)">条件：Y*=${p.m}X · η=${p.eta}% · 液气比=${p.factor.toFixed(2)}×最小 · K_ya=${p.Kya} · D=${Number(p.D).toFixed(2)}m</text>
+      <text x="20" y="27" font-size="10.8" font-weight="800" fill="var(--ink)">${svgSub(`条件：Y*=${p.m}X · η=${p.eta}% · 液气比=${p.factor.toFixed(2)}×最小 · K_ya=${p.Kya} · D=${Number(p.D).toFixed(2)}m`)}</text>
       <text x="544" y="27" text-anchor="end" font-size="11.2" font-weight="800" fill="var(--accent-ink)">Z = ${fmt(sol.Z, 2)} m</text>
 
       ${cvSvg}
@@ -7854,9 +7930,9 @@ function renderAbsColumnSVG(p, sol) {
         <line x1="180" y1="${bedBot.toFixed(1)}" x2="192" y2="${bedBot.toFixed(1)}" stroke="var(--accent)" stroke-width="2"/>
         <rect x="10" y="182" width="166" height="90" rx="7" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.3"/>
         <text x="20" y="201" font-size="11.5" font-weight="800" fill="var(--accent-ink)">填料高度 Z = ${fmt(sol.Z, 2)} m</text>
-        <text x="20" y="218" font-size="10.5" fill="var(--ink)">H_OG = ${fmt(sol.HOG, 3)} m</text>
-        <text x="20" y="234" font-size="10.5" fill="var(--ink)">N_OG = ${fmt(sol.NOG, 2)} (S=${fmt(sol.S, 3)})</text>
-        <text x="20" y="250" font-size="10.5" fill="var(--ink-2)">ΔY_m = ${sol.dYm.toFixed(5)}</text>
+        <text x="20" y="218" font-size="10.5" fill="var(--ink)">${svgSub(`H_OG = ${fmt(sol.HOG, 3)} m`)}</text>
+        <text x="20" y="234" font-size="10.5" fill="var(--ink)">${svgSub(`N_OG = ${fmt(sol.NOG, 2)} (S=${fmt(sol.S, 3)})`)}</text>
+        <text x="20" y="250" font-size="10.5" fill="var(--ink-2)">${svgSub(`ΔY_m = ${sol.dYm.toFixed(5)}`)}</text>
         <text x="20" y="264" font-size="10" fill="var(--ink-muted)">吸收溶质 ${fmt(p.G * (sol.Y1 - sol.Y2), 2)} kmol/h</text>
       </g>
 
@@ -7947,9 +8023,9 @@ function renderDualFilmSVG(p) {
 
       <!-- Headers -->
       <text x="65" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-vapor)">气相主体</text>
-      <text x="145" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-vapor)">气膜 δ_G</text>
-      <text x="180" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--phase-eq)">相界面 (无阻力, Y_i=mX_i)</text>
-      <text x="215" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-liquid)">液膜 δ_L</text>
+      <text x="145" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-vapor)">${svgSub('气膜 δ_G')}</text>
+      <text x="180" y="25" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--phase-eq)">${svgSub('相界面 (无阻力, Y_i=mX_i)')}</text>
+      <text x="215" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-liquid)">${svgSub('液膜 δ_L')}</text>
       <text x="295" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--phase-liquid)">液相主体</text>
 
       <!-- Concentration profile across gas & liquid films -->
@@ -7960,13 +8036,13 @@ function renderDualFilmSVG(p) {
         <circle cx="180" cy="${yInt.toFixed(1)}" r="5.5" fill="var(--phase-eq)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
         <circle cx="250" cy="${xBulk}" r="4.5" fill="var(--phase-liquid)"/>
         <text x="65" y="${yBulk - 9}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--phase-vapor)">主体浓度 Y (或 p)</text>
-        <text x="190" y="${(yInt - 6).toFixed(1)}" font-size="11.5" font-weight="800" fill="var(--phase-eq)">界面 Y_i ↔ X_i</text>
+        <text x="190" y="${(yInt - 6).toFixed(1)}" font-size="11.5" font-weight="800" fill="var(--phase-eq)">${svgSub('界面 Y_i ↔ X_i')}</text>
         <text x="295" y="${xBulk - 9}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--phase-liquid)">主体浓度 X (或 c)</text>
       </g>
 
       <!-- Flux direction arrow -->
       <line x1="120" y1="270" x2="240" y2="270" stroke="var(--ink)" stroke-width="2" class="flow-right"/>
-      <text x="180" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">溶质传递方向 N_A</text>
+      <text x="180" y="264" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">${svgSub('溶质传递方向 N_A')}</text>
 
       <!-- Resistance Breakdown Bar (1/Ky = 1/ky + m/kx with real SVG horizontal fraction bars) -->
       <text x="20" y="314" font-size="11.5" font-weight="800" fill="var(--ink)">总阻力串联：</text>
@@ -8197,7 +8273,7 @@ function renderAbsLabHTML() {
             <input id="abs-G" type="number" step="0.5" value="${p.G}" data-abs-in="G">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="abs-Kya">K_y a (kmol/m³·h)</label><span class="param-val">${p.Kya}</span></div>
+            <div class="param-row"><label for="abs-Kya">K<sub>y</sub>a (kmol/m³·h)</label><span class="param-val">${p.Kya}</span></div>
             <input id="abs-Kya" type="number" step="5" value="${p.Kya}" data-abs-in="Kya">
           </div>
           <div class="param-item">
@@ -8209,8 +8285,8 @@ function renderAbsLabHTML() {
         <div class="readout-grid">
           ${sol.err ? `<div class="lab-alert warn">${esc(sol.err)}</div>` : `
             <div class="readout-cell hl"><div class="readout-k">填料层高度 Z</div><div class="readout-v">${fmt(sol.Z, 2)} m</div></div>
-            <div class="readout-cell hl"><div class="readout-k">传质单元数 N_OG</div><div class="readout-v">${fmt(sol.NOG, 2)}</div></div>
-            <div class="readout-cell"><div class="readout-k">传质单元高 H_OG</div><div class="readout-v">${fmt(sol.HOG, 3)} m</div></div>
+            <div class="readout-cell hl"><div class="readout-k">传质单元数 N<sub>OG</sub></div><div class="readout-v">${fmt(sol.NOG, 2)}</div></div>
+            <div class="readout-cell"><div class="readout-k">传质单元高 H<sub>OG</sub></div><div class="readout-v">${fmt(sol.HOG, 3)} m</div></div>
             <div class="readout-cell"><div class="readout-k">脱吸因数 S</div><div class="readout-v">${fmt(sol.S, 3)}</div></div>
           `}
         </div>
@@ -8364,7 +8440,7 @@ function renderTrayCutawaySVG(p, mode, flex) {
 
     <!-- Condition Banner -->
     <rect x="10" y="8" width="528" height="30" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>
-    <text x="22" y="27" font-size="11.5" font-weight="800" fill="var(--ink)">当前操作点：V_s = ${p.Vs.toFixed(2)} m³/s · L_s = ${p.Ls.toFixed(2)}×10⁻³ m³/s · 射线斜率 k = ${(p.Vs / Math.max(0.05, p.Ls)).toFixed(2)}</text>
+    <text x="22" y="27" font-size="11.5" font-weight="800" fill="var(--ink)">${svgSub(`当前操作点：V_s = ${p.Vs.toFixed(2)} m³/s · L_s = ${p.Ls.toFixed(2)}×10⁻³ m³/s · 射线斜率 k = ${(p.Vs / Math.max(0.05, p.Ls)).toFixed(2)}`)}</text>
     <text x="528" y="27" text-anchor="end" font-size="11.5" font-weight="800" fill="${mode === 'normal' ? 'var(--phase-eq)' : 'var(--phase-warn)'}">弹性 ${Number.isFinite(flex.ratio) ? flex.ratio.toFixed(2) : '越界'}</text>
 
     <!-- Tower walls -->
@@ -8402,26 +8478,26 @@ function renderTrayCutawaySVG(p, mode, flex) {
     <text x="50" y="${trayY - 28}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink-2)">溢流堰</text>
     <text x="176" y="${trayY + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">第 n 块筛孔塔板（错流接触）</text>
     ${isWeep ? `<text x="176" y="362" text-anchor="middle" font-size="12" font-weight="800" fill="var(--phase-warn)">▼ 液体直接从筛孔下漏（漏液 &gt; 10%）</text>` : ''}
-    ${isEntrain ? `<text x="176" y="${upperY + 34}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--phase-warn)">▲ 过量雾滴夹带至上板（e_v &gt; 0.1）</text>` : ''}
-    ${isLowL ? `<text x="176" y="${trayY - 30}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--phase-warn)">液层过薄 h_ow &lt; 6mm → 分布不均</text>` : ''}
+    ${isEntrain ? `<text x="176" y="${upperY + 34}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--phase-warn)">${svgSub('▲ 过量雾滴夹带至上板（e_v > 0.1）')}</text>` : ''}
+    ${isLowL ? `<text x="176" y="${trayY - 30}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--phase-warn)">${svgSub('液层过薄 h_ow < 6mm → 分布不均')}</text>` : ''}
 
     <!-- Right-side Quantitative Parameter & Threshold Callout Cards -->
     <rect x="352" y="54" width="186" height="86" rx="7" fill="var(--surface)" stroke="var(--phase-vapor)" stroke-width="1.4"/>
-    <text x="364" y="74" font-size="11.5" font-weight="800" fill="var(--phase-vapor)">气相负荷判据 V_s</text>
-    <text x="364" y="92" font-size="10.5" fill="var(--ink)">当前 V_s = ${p.Vs.toFixed(2)} m³/s</text>
+    <text x="364" y="74" font-size="11.5" font-weight="800" fill="var(--phase-vapor)">${svgSub('气相负荷判据 V_s')}</text>
+    <text x="364" y="92" font-size="10.5" fill="var(--ink)">${svgSub(`当前 V_s = ${p.Vs.toFixed(2)} m³/s`)}</text>
     <text x="364" y="109" font-size="10.5" fill="var(--ink-2)">① 夹带上限 ≈ ${TOWER_BOUNDS.vsEntrain(p.Ls).toFixed(2)} m³/s</text>
     <text x="364" y="126" font-size="10.5" fill="var(--ink-2)">② 漏液下限 ≈ ${TOWER_BOUNDS.vsWeep(p.Ls).toFixed(2)} m³/s</text>
 
     <rect x="352" y="152" width="186" height="86" rx="7" fill="var(--surface)" stroke="var(--phase-liquid)" stroke-width="1.4"/>
-    <text x="364" y="172" font-size="11.5" font-weight="800" fill="var(--phase-liquid)">液相负荷判据 L_s</text>
-    <text x="364" y="190" font-size="10.5" fill="var(--ink)">当前 L_s = ${p.Ls.toFixed(2)}×10⁻³ m³/s</text>
+    <text x="364" y="172" font-size="11.5" font-weight="800" fill="var(--phase-liquid)">${svgSub('液相负荷判据 L_s')}</text>
+    <text x="364" y="190" font-size="10.5" fill="var(--ink)">${svgSub(`当前 L_s = ${p.Ls.toFixed(2)}×10⁻³ m³/s`)}</text>
     <text x="364" y="207" font-size="10.5" fill="var(--ink-2)">③ 下限线 = ${TOWER_BOUNDS.lsMin.toFixed(1)}×10⁻³</text>
     <text x="364" y="224" font-size="10.5" fill="var(--ink-2)">④ 上限线 = ${TOWER_BOUNDS.lsMax.toFixed(1)}×10⁻³</text>
 
     <rect x="352" y="250" width="186" height="106" rx="7" fill="var(--surface-subtle)" stroke="var(--accent)" stroke-width="1.4"/>
     <text x="364" y="270" font-size="11.5" font-weight="800" fill="var(--accent-ink)">沿线⑥ 操作弹性实时解</text>
-    <text x="364" y="290" font-size="10.5" fill="var(--ink)">上限交点 V_max = ${Number.isFinite(flex.vmax) ? flex.vmax.toFixed(2) : '—'} m³/s</text>
-    <text x="364" y="307" font-size="10.5" fill="var(--ink)">下限交点 V_min = ${Number.isFinite(flex.vmin) ? flex.vmin.toFixed(2) : '—'} m³/s</text>
+    <text x="364" y="290" font-size="10.5" fill="var(--ink)">${svgSub(`上限交点 V_max = ${Number.isFinite(flex.vmax) ? flex.vmax.toFixed(2) : '—'} m³/s`)}</text>
+    <text x="364" y="307" font-size="10.5" fill="var(--ink)">${svgSub(`下限交点 V_min = ${Number.isFinite(flex.vmin) ? flex.vmin.toFixed(2) : '—'} m³/s`)}</text>
     <text x="364" y="328" font-size="12" font-weight="800" fill="var(--accent-ink)">弹性 = ${Number.isFinite(flex.ratio) ? flex.ratio.toFixed(2) : '操作线未过正常区'}</text>
     <text x="364" y="346" font-size="10" fill="var(--ink-muted)">(浮阀 5~9 · 筛板 2~3)</text>
   </svg>`;
@@ -8617,11 +8693,11 @@ function renderTowerLabHTML() {
       <div class="lab-controls">
         <div class="param-grid">
           <div class="param-item">
-            <div class="param-row"><label for="tw-Vs">气相负荷 V_s (m³/s)</label><span class="param-val">${p.Vs.toFixed(2)}</span></div>
+            <div class="param-row"><label for="tw-Vs">气相负荷 V<sub>s</sub> (m³/s)</label><span class="param-val">${p.Vs.toFixed(2)}</span></div>
             <input id="tw-Vs" type="range" min="0.4" max="6.2" step="0.1" value="${p.Vs}" data-tw-in="Vs">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="tw-Ls">液相负荷 L_s (×10⁻³ m³/s)</label><span class="param-val">${p.Ls.toFixed(2)}</span></div>
+            <div class="param-row"><label for="tw-Ls">液相负荷 L<sub>s</sub> (×10⁻³ m³/s)</label><span class="param-val">${p.Ls.toFixed(2)}</span></div>
             <input id="tw-Ls" type="range" min="0.4" max="6.8" step="0.1" value="${p.Ls}" data-tw-in="Ls">
           </div>
         </div>
@@ -8850,7 +8926,7 @@ function renderExtFlowSVG(p, sol) {
 
     <!-- Condition Banner -->
     <rect x="10" y="8" width="544" height="30" rx="6" fill="var(--surface-subtle)" stroke="var(--border)"/>
-    <text x="22" y="27" font-size="11.5" font-weight="800" fill="var(--ink)">当前条件：${p.mode === 'analytic' ? '单级解析法' : '三元图解法'} · F = ${fmt(sol.F, 0)} · x_F = ${(p.xF * 100).toFixed(0)}% · S = ${fmt(sol.S, 1)} · M = ${fmt(sol.M, 1)}</text>
+    <text x="22" y="27" font-size="11.5" font-weight="800" fill="var(--ink)">${svgSub(`当前条件：${p.mode === 'analytic' ? '单级解析法' : '三元图解法'} · F = ${fmt(sol.F, 0)} · x_F = ${(p.xF * 100).toFixed(0)}% · S = ${fmt(sol.S, 1)} · M = ${fmt(sol.M, 1)}`)}</text>
     <text x="544" y="27" text-anchor="end" font-size="11.5" font-weight="800" fill="var(--accent-ink)">β = ${sol.inTwoPhase ? fmt(sol.beta, 2) : '单相'}</text>
 
     <!-- Mixer Vessel -->
@@ -8860,7 +8936,7 @@ function renderExtFlowSVG(p, sol) {
       <line x1="204" y1="150" x2="242" y2="150" stroke="var(--accent)" stroke-width="3.2"/>
       <text x="223" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">混合器</text>
       <text x="223" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="var(--phase-eq)">M = ${fmt(sol.M, 0)}</text>
-      <text x="223" y="133" text-anchor="middle" font-size="10" fill="var(--ink-2)">x_AM=${sol.ptM.a.toFixed(3)}</text>
+      <text x="223" y="133" text-anchor="middle" font-size="10" fill="var(--ink-2)">${svgSub(`x_AM=${sol.ptM.a.toFixed(3)}`)}</text>
     </g>
 
     <!-- Settler Vessel -->
@@ -8893,7 +8969,7 @@ function renderExtFlowSVG(p, sol) {
       <line x1="154" y1="150" x2="181" y2="150" stroke="var(--phase-op)" stroke-width="${sW.toFixed(1)}" class="flow-right" marker-end="url(#eArrO)"/>
       <rect x="10" y="124" width="144" height="54" rx="7" fill="var(--surface)" stroke="var(--phase-op)" stroke-width="1.5"/>
       <text x="20" y="143" font-size="11" font-weight="800" fill="var(--phase-op)">纯萃取剂 S = ${fmt(sol.S, 1)}</text>
-      <text x="20" y="160" font-size="10.5" fill="var(--ink)">x_S = 1.0 · 溶剂比 ${(sol.S / sol.F).toFixed(2)}</text>
+      <text x="20" y="160" font-size="10.5" fill="var(--ink)">${svgSub(`x_S = 1.0 · 溶剂比 ${(sol.S / sol.F).toFixed(2)}`)}</text>
     </g>
 
     <!-- Stream E Badge (Right Top) -->
@@ -8901,7 +8977,7 @@ function renderExtFlowSVG(p, sol) {
       <line x1="378" y1="96" x2="404" y2="96" stroke="var(--phase-vapor)" stroke-width="${eW.toFixed(1)}" class="flow-right" marker-end="url(#eArrV)"/>
       <rect x="408" y="54" width="146" height="62" rx="7" fill="var(--surface)" stroke="var(--phase-vapor)" stroke-width="1.5"/>
       <text x="418" y="72" font-size="11" font-weight="800" fill="var(--phase-vapor)">萃取相 E = ${sol.inTwoPhase ? fmt(sol.E, 1) : '—'}</text>
-      <text x="418" y="88" font-size="10.5" fill="var(--ink)">${sol.inTwoPhase ? `y_A=${sol.ptE.a.toFixed(3)} · y_B=${sol.ptE.b.toFixed(3)}` : '无法分层'}</text>
+      <text x="418" y="88" font-size="10.5" fill="var(--ink)">${sol.inTwoPhase ? svgSub(`y_A=${sol.ptE.a.toFixed(3)} · y_B=${sol.ptE.b.toFixed(3)}`) : '无法分层'}</text>
       <text x="418" y="104" font-size="10.5" fill="var(--ink-2)">${sol.inTwoPhase ? `脱溶剂 E' = ${(sol.ePrime * 100).toFixed(1)}%` : ''}</text>
     </g>
 
@@ -8910,7 +8986,7 @@ function renderExtFlowSVG(p, sol) {
       <line x1="378" y1="148" x2="404" y2="148" stroke="var(--phase-liquid)" stroke-width="${rW.toFixed(1)}" class="flow-right" marker-end="url(#eArrL)"/>
       <rect x="408" y="124" width="146" height="62" rx="7" fill="var(--surface)" stroke="var(--phase-liquid)" stroke-width="1.5"/>
       <text x="418" y="142" font-size="11" font-weight="800" fill="var(--phase-liquid)">萃余相 R = ${sol.inTwoPhase ? fmt(sol.R, 1) : '—'}</text>
-      <text x="418" y="158" font-size="10.5" fill="var(--ink)">${sol.inTwoPhase ? `x_A=${sol.ptR.a.toFixed(3)} · x_B=${sol.ptR.b.toFixed(3)}` : '无法分层'}</text>
+      <text x="418" y="158" font-size="10.5" fill="var(--ink)">${sol.inTwoPhase ? svgSub(`x_A=${sol.ptR.a.toFixed(3)} · x_B=${sol.ptR.b.toFixed(3)}`) : '无法分层'}</text>
       <text x="418" y="174" font-size="10.5" fill="var(--ink-2)">${sol.inTwoPhase ? `脱溶剂 R' = ${(sol.rPrime * 100).toFixed(1)}%` : ''}</text>
     </g>
 
@@ -9250,7 +9326,7 @@ function renderExtLabHTML() {
             <input id="ext-F" type="number" step="100" value="${p.F}" data-ext-in="F">
           </div>
           <div class="param-item">
-            <div class="param-row"><label for="ext-xF">原料溶质组成 x_F</label><span class="param-val">${p.xF.toFixed(2)}</span></div>
+            <div class="param-row"><label for="ext-xF">原料溶质组成 x<sub>F</sub></label><span class="param-val">${p.xF.toFixed(2)}</span></div>
             <input id="ext-xF" type="range" min="0.10" max="0.58" step="0.01" value="${p.xF}" data-ext-in="xF">
           </div>
           ${p.mode !== 'analytic' ? `
@@ -9259,10 +9335,10 @@ function renderExtLabHTML() {
               <input id="ext-SF" type="range" min="0.10" max="4.50" step="0.05" value="${p.SF}" data-ext-in="SF">
             </div>
           ` : `
-            <div class="param-item"><div class="param-row"><label for="ext-yA">萃取相 y_A</label><span class="param-val">${p.yA}</span></div><input id="ext-yA" type="number" step="0.02" value="${p.yA}" data-ext-in="yA"></div>
-            <div class="param-item"><div class="param-row"><label for="ext-yB">萃取相 y_B</label><span class="param-val">${p.yB}</span></div><input id="ext-yB" type="number" step="0.02" value="${p.yB}" data-ext-in="yB"></div>
-            <div class="param-item"><div class="param-row"><label for="ext-xA">萃余相 x_A</label><span class="param-val">${p.xA}</span></div><input id="ext-xA" type="number" step="0.02" value="${p.xA}" data-ext-in="xA"></div>
-            <div class="param-item"><div class="param-row"><label for="ext-xB">萃余相 x_B</label><span class="param-val">${p.xB}</span></div><input id="ext-xB" type="number" step="0.02" value="${p.xB}" data-ext-in="xB"></div>
+            <div class="param-item"><div class="param-row"><label for="ext-yA">萃取相 y<sub>A</sub></label><span class="param-val">${p.yA}</span></div><input id="ext-yA" type="number" step="0.02" value="${p.yA}" data-ext-in="yA"></div>
+            <div class="param-item"><div class="param-row"><label for="ext-yB">萃取相 y<sub>B</sub></label><span class="param-val">${p.yB}</span></div><input id="ext-yB" type="number" step="0.02" value="${p.yB}" data-ext-in="yB"></div>
+            <div class="param-item"><div class="param-row"><label for="ext-xA">萃余相 x<sub>A</sub></label><span class="param-val">${p.xA}</span></div><input id="ext-xA" type="number" step="0.02" value="${p.xA}" data-ext-in="xA"></div>
+            <div class="param-item"><div class="param-row"><label for="ext-xB">萃余相 x<sub>B</sub></label><span class="param-val">${p.xB}</span></div><input id="ext-xB" type="number" step="0.02" value="${p.xB}" data-ext-in="xB"></div>
           `}
         </div>
 
@@ -9399,7 +9475,7 @@ function renderDryFlowSVG(p, sol) {
       <rect x="8" y="54" width="132" height="72" rx="7" fill="var(--surface)" stroke="var(--phase-liquid)" stroke-width="1.5"/>
       <text x="16" y="72" font-size="11" font-weight="800" fill="var(--phase-liquid)">新鲜空气 (点0)</text>
       <text x="16" y="88" font-size="10" fill="var(--ink)">t₀=${p.t0}°C · H₀=${p.H0}</text>
-      <text x="16" y="103" font-size="9.8" fill="var(--ink-2)">φ₀=${sol.st0.phi.toFixed(1)}% · v_H=${sol.st0.vH.toFixed(3)}</text>
+      <text x="16" y="103" font-size="9.8" fill="var(--ink-2)">${svgSub(`φ₀=${sol.st0.phi.toFixed(1)}% · v_H=${sol.st0.vH.toFixed(3)}`)}</text>
       <text x="16" y="118" font-size="9.5" fill="var(--ink-muted)">L₀=${fmt(sol.L0, 0)} · V=${fmt(sol.Vwet, 0)}</text>
       <line x1="140" y1="90" x2="152" y2="90" stroke="var(--phase-liquid)" stroke-width="2.5" class="flow-right" marker-end="url(#dArrL)"/>
     </g>
@@ -9420,8 +9496,8 @@ function renderDryFlowSVG(p, sol) {
       <text x="317" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">连续干燥器</text>
       <text x="317" y="102" text-anchor="middle" font-size="11" font-weight="800" fill="var(--phase-vapor)">蒸发 W = ${fmt(sol.W, 1)} kg/h</text>
       <text x="317" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--phase-liquid)">干空气 L = ${fmt(sol.L, 0)} kg/h</text>
-      <text x="317" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--phase-eq)">绝干料 G_c = ${fmt(sol.Gc, 1)} kg/h</text>
-      <text x="317" y="156" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">W = G_c(X₁−X₂) = L(H₂−H₀)</text>
+      <text x="317" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--phase-eq)">${svgSub(`绝干料 G_c = ${fmt(sol.Gc, 1)} kg/h`)}</text>
+      <text x="317" y="156" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)">${svgSub('W = G_c(X₁−X₂) = L(H₂−H₀)')}</text>
     </g>
 
     <!-- Exhaust Air 2 Badge -->
@@ -9440,7 +9516,7 @@ function renderDryFlowSVG(p, sol) {
       <rect x="427" y="168" width="127" height="58" rx="7" fill="var(--surface)" stroke="var(--phase-eq)" stroke-width="1.5"/>
       <text x="437" y="186" font-size="11" font-weight="800" fill="var(--phase-eq)">湿物料 G₁=${fmt(p.G1, 1)}</text>
       <text x="437" y="202" font-size="10.5" fill="var(--ink)">w₁=${p.w1}% → X₁=${sol.X1.toFixed(4)}</text>
-      <text x="437" y="217" font-size="10" fill="var(--ink-muted)">G_c=${fmt(sol.Gc, 1)} kg/h</text>
+      <text x="437" y="217" font-size="10" fill="var(--ink-muted)">${svgSub(`G_c=${fmt(sol.Gc, 1)} kg/h`)}</text>
 
       <path d="M 282 166 L 282 198 L 154 198" fill="none" stroke="var(--phase-eq)" stroke-width="2.6" marker-end="url(#dArrE)"/>
       <rect x="10" y="168" width="142" height="58" rx="7" fill="var(--surface)" stroke="var(--phase-eq)" stroke-width="1.5"/>
@@ -9462,7 +9538,7 @@ function renderDryFlowSVG(p, sol) {
     <text x="420" y="299" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--phase-eq)">非结合水分（机械附着，易除）</text>
 
     <line x1="28" y1="328" x2="304" y2="328" stroke="var(--phase-liquid)" stroke-width="2.2"/>
-    <text x="166" y="344" text-anchor="middle" font-size="11" font-weight="700" fill="var(--phase-liquid)">结合水分（仅取决于物料本身，蒸气压 p &lt; p_s）</text>
+    <text x="166" y="344" text-anchor="middle" font-size="11" font-weight="700" fill="var(--phase-liquid)">${svgSub('结合水分（仅取决于物料本身，蒸气压 p < p_s）')}</text>
 
     <line x1="142" y1="362" x2="534" y2="362" stroke="var(--phase-eq)" stroke-width="2.2"/>
     <text x="338" y="378" text-anchor="middle" font-size="11" font-weight="700" fill="var(--phase-eq)">自由水分 (X − X*)：在一定空气条件下能够被干燥除去的全部水分！</text>
@@ -9668,7 +9744,7 @@ function renderDryLabHTML() {
           <div class="lab-pane">
             <div class="pane-head">
               <h2>2D 预热器 + 干燥器物料衡算流程（含条件铭牌）& 四类水分</h2>
-              <span class="pane-sub">绝干物料 G_c 与绝干空气 L 全程守恒</span>
+              <span class="pane-sub">绝干物料 G<sub>c</sub> 与绝干空气 L 全程守恒</span>
             </div>
             <div class="svg-stage">${sol.err ? `<p style="padding:20px;color:var(--phase-warn)">${esc(sol.err)}</p>` : renderDryFlowSVG(p, sol)}</div>
           </div>
@@ -9682,7 +9758,7 @@ function renderDryLabHTML() {
                 <button type="button" class="seg-btn ${p.focusLine === 'I' ? 'active' : ''}" data-dry-fl="I">等I</button>
                 <button type="button" class="seg-btn ${p.focusLine === 't' ? 'active' : ''}" data-dry-fl="t">等t</button>
                 <button type="button" class="seg-btn ${p.focusLine === 'phi' ? 'active' : ''}" data-dry-fl="phi">等φ</button>
-                <button type="button" class="seg-btn ${p.focusLine === 'pv' ? 'active' : ''}" data-dry-fl="pv">p_v线</button>
+                <button type="button" class="seg-btn ${p.focusLine === 'pv' ? 'active' : ''}" data-dry-fl="pv">p<sub>v</sub>线</button>
               </div>
             </div>
             <div class="svg-stage">${sol.err ? '' : renderPsychroHISVG(p, sol)}</div>
@@ -9717,7 +9793,7 @@ function renderDryLabHTML() {
             <div class="readout-cell hl"><div class="readout-k">水分蒸发量 W</div><div class="readout-v">${fmt(sol.W, 1)} kg/h</div></div>
             <div class="readout-cell hl"><div class="readout-k">绝干空气量 L</div><div class="readout-v">${fmt(sol.L, 0)} kg/h</div></div>
             <div class="readout-cell"><div class="readout-k">新鲜湿空气 L₀</div><div class="readout-v">${fmt(sol.L0, 0)} kg/h</div></div>
-            <div class="readout-cell hl"><div class="readout-k">新鲜气体积流量 V_湿</div><div class="readout-v">${fmt(sol.Vwet, 0)} m³/h</div></div>
+            <div class="readout-cell hl"><div class="readout-k">新鲜气体积流量 V<sub>湿</sub></div><div class="readout-v">${fmt(sol.Vwet, 0)} m³/h</div></div>
           `}
         </div>
       </div>
@@ -10382,8 +10458,8 @@ function renderBigBankHTML() {
             ${mb.mergedFrom.map(s => `<span class="merged-src-tag">${esc(s)}</span>`).join('')}
           </div>
 
-          <p style="font-size:var(--text-sm);color:var(--ink-2);margin:8px 0">${mathHtml(mb.summary, true)}</p>
-          <div class="playbook-tip"><strong>通用套路口诀：</strong>${mathHtml(mb.patternNote, true)}</div>
+          <p style="font-size:var(--text-sm);color:var(--ink-2);margin:8px 0">${annotateFormulaVars(mathHtml(mb.summary, true), mb.ch)}</p>
+          <div class="playbook-tip"><strong>通用套路口诀：</strong>${annotateFormulaVars(mathHtml(mb.patternNote, true), mb.ch)}</div>
 
           <div class="formula-link-row">
             <span class="formula-link-lbl">调用公式（点击看符号与原图）：</span>
@@ -10397,8 +10473,8 @@ function renderBigBankHTML() {
                   <strong style="font-size:var(--text-sm);color:var(--ink)">${esc(v.tag)}</strong>
                   ${v.preset ? `<button type="button" class="action-btn primary" style="padding:4px 10px" data-load-preset='${esc(JSON.stringify(v.preset))}' data-preset-title="${esc(v.preset.title)}">载入实验台与右栏计算 ↑</button>` : `<span style="font-size:12px;color:var(--ink-muted)">纯解析递推题（见下方答案）</span>`}
                 </div>
-                <div style="font-size:var(--text-sm);color:var(--ink-2);margin-bottom:4px;line-height:1.75"><strong>条件差异：</strong>${mathHtml(v.diff.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)}</div>
-                <div style="font-size:var(--text-sm);color:var(--accent-ink);font-weight:600;line-height:1.75">参考结果：${mathHtml(v.answer, true)}</div>
+                <div style="font-size:var(--text-sm);color:var(--ink-2);margin-bottom:4px;line-height:1.75"><strong>条件差异：</strong>${annotateFormulaVars(mathHtml(v.diff.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false), mb.ch)}</div>
+                <div style="font-size:var(--text-sm);color:var(--accent-ink);font-weight:600;line-height:1.75">参考结果：${annotateFormulaVars(mathHtml(v.answer, true), mb.ch)}</div>
               </div>
             `).join('')}
           </div>
@@ -10471,12 +10547,12 @@ function renderPlaybookHTML() {
             <h3 style="font-size:1.0625rem">${esc(WORKBENCH_CH_MAP[pb.ch].num)} · ${esc(WORKBENCH_CH_MAP[pb.ch].name)}（${esc(pb.score)}）</h3>
             <a class="action-btn" style="padding:4px 10px" href="#ch/${pb.ch}">去实验台演练 →</a>
           </div>
-          <div class="playbook-tip"><strong>审题第一眼圈出：</strong>${mathHtml(pb.readFirst, true)}</div>
+          <div class="playbook-tip"><strong>审题第一眼圈出：</strong>${annotateFormulaVars(mathHtml(pb.readFirst, true), pb.ch)}</div>
           <ol style="margin:0;padding-left:1.25rem;font-size:var(--text-sm);color:var(--ink-2);line-height:1.9">
-            ${pb.pipeline.map(st => `<li>${mathHtml(st, true)}</li>`).join('')}
+            ${pb.pipeline.map(st => `<li>${annotateFormulaVars(mathHtml(st, true), pb.ch)}</li>`).join('')}
           </ol>
           <div class="ex-pitfall" style="margin-top:0">
-            <strong>高频扣分雷区：</strong>${pb.traps.map(t => mathHtml(t, true)).join('；')}
+            <strong>高频扣分雷区：</strong>${pb.traps.map(t => annotateFormulaVars(mathHtml(t, true), pb.ch)).join('；')}
           </div>
           <div class="formula-link-row" style="margin-top:auto">
             <span class="formula-link-lbl">主干公式直达：</span>
@@ -10553,7 +10629,7 @@ function renderMockPaperHTML() {
       const fIds = inferQuizFormulas(q);
       return `<article class="q-card">
         <div style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700;margin-bottom:6px">第 ${idx + 1} 题 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</div>
-        <div style="font-weight:600;color:var(--ink);line-height:1.75">${mathHtml(q.q, false)}</div>
+        <div style="font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(q.q, false), q.ch)}</div>
         <div class="q-opts">
           ${q.options.map((opt, oi) => {
             let cls = 'q-opt';
@@ -10561,7 +10637,7 @@ function renderMockPaperHTML() {
             return `<button type="button" class="${cls}" data-mp-choice="${paper.id}:${q.id}:${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${mathHtml(opt, false)}</button>`;
           }).join('')}
         </div>
-        ${done ? `<div class="step-explain-box ${picked === q.ans ? 'ok' : 'bad'}"><div class="step-explain-head">${picked === q.ans ? '正确（+2 分）' : `正确答案：${String.fromCharCode(65 + q.ans)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>` : ''}
+        ${done ? `<div class="step-explain-box ${picked === q.ans ? 'ok' : 'bad'}"><div class="step-explain-head">${picked === q.ans ? '正确（+2 分）' : `正确答案：${String.fromCharCode(65 + q.ans)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
         </div>
@@ -10576,12 +10652,12 @@ function renderMockPaperHTML() {
       const fIds = inferQuizFormulas(q);
       return `<article class="q-card">
         <div style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700;margin-bottom:6px">第 ${idx + 1} 空 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</div>
-        <div style="font-weight:600;color:var(--ink);line-height:1.75">${mathHtml(q.q, false)}</div>
+        <div style="font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(q.q, false), q.ch)}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
           <input type="text" class="search-input" id="mpf-${q.id}" value="${esc(val)}" placeholder="填写答案">
           <button type="button" class="action-btn primary" data-mp-fill="${paper.id}:${q.id}">判分</button>
         </div>
-        ${done ? `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '正确（+1 分）' : `参考答案：${esc(q.answers[0])}`}</div>${stepBodyHTML(q.explain || '', false)}</div>` : ''}
+        ${done ? `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '正确（+1 分）' : `参考答案：${esc(q.answers[0])}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
         </div>
@@ -10632,14 +10708,14 @@ function renderMockPaperHTML() {
             ${typeof myScore === 'number' ? `<span style="font-size:var(--text-sm);font-weight:700;color:var(--phase-eq)">自评 ${myScore} / ${q.score} 分</span>` : ''}
           </div>
         </div>
-        <div class="ex-stem" style="margin-bottom:10px">${mathHtml(q.q, false)}</div>
+        <div class="ex-stem" style="margin-bottom:10px">${annotateFormulaVars(mathHtml(q.q, false), q.ch)}</div>
         <div class="formula-link-row" style="margin-bottom:10px">
           <span class="formula-link-lbl">本题调用公式（直达出处）：</span>${renderFormulaChips(fIds, false)}
         </div>
         <details class="ex-step">
           <summary>展开分步标准解与采分点（共 ${q.score} 分）</summary>
           <div class="ex-step-body">
-            <ul class="s-steps-list" style="margin-bottom:10px">${q.points.map(pt => `<li>${stepBodyHTML(pt, true)}</li>`).join('')}</ul>
+            <ul class="s-steps-list" style="margin-bottom:10px">${q.points.map(pt => `<li>${annotateFormulaVars(stepBodyHTML(pt, true), q.ch)}</li>`).join('')}</ul>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <span style="font-size:var(--text-sm);color:var(--ink-muted)">自评记分：</span>
               ${scoreBtns.map(v => `<button type="button" class="action-btn ${myScore === v ? 'primary' : ''}" style="padding:4px 10px" data-mp-score="${paper.id}:${q.id}:${v}">${v} 分</button>`).join('')}
@@ -10692,7 +10768,7 @@ function renderVariantTrainerHTML() {
             <button type="button" class="action-btn" data-load-preset='${esc(JSON.stringify(presetWithCtx))}' data-preset-title="${esc(v.origin)}">载入实验台与右栏计算 ↑</button>
           </div>
         </div>
-        <div class="ex-stem" style="margin-bottom:10px">${mathHtml(v.stem, false)}</div>
+        <div class="ex-stem" style="margin-bottom:10px">${annotateFormulaVars(mathHtml(v.stem, false), VARIANT_STATE.ch)}</div>
         <div class="formula-link-row" style="margin-bottom:10px">
           <span class="formula-link-lbl">本题调用公式（直达出处）：</span>
           ${renderFormulaChips(fMap[VARIANT_STATE.ch] || [], false)}
@@ -10700,7 +10776,7 @@ function renderVariantTrainerHTML() {
         <details class="ex-step">
           <summary>自己拿计算器算完后，点击核对精确步骤与数值</summary>
           <div class="ex-step-body">
-            <ul class="s-steps-list">${v.steps.map(st => `<li>${stepBodyHTML(st, true)}</li>`).join('')}</ul>
+            <ul class="s-steps-list">${v.steps.map(st => `<li>${annotateFormulaVars(stepBodyHTML(st, true), VARIANT_STATE.ch)}</li>`).join('')}</ul>
           </div>
         </details>
       </article>
@@ -10781,7 +10857,7 @@ function renderQuizBankHTML() {
         </div>`;
         if (done) {
           const ok = picked === ansIdx;
-          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>`;
+          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
         }
       } else if (q.type === 'fill') {
         const val = s.ans[q.id] !== undefined && s.ans[q.id] !== null ? s.ans[q.id] : '';
@@ -10792,15 +10868,15 @@ function renderQuizBankHTML() {
         </div>`;
         if (done) {
           const ok = evalFillAnswer(q, val);
-          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>`;
+          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
         }
       } else {
         const selfVal = s.self[q.id];
         body = `<details class="ex-step" style="margin-top:10px" ${selfVal ? 'open' : ''}>
           <summary>展开参考要点与解答思路（再点击下方自评归档）</summary>
           <div class="ex-step-body">
-            ${modelHtml ? `<div>${stepBodyHTML(modelHtml, false)}</div>` : ''}
-            ${q.explain ? `<div style="margin-top:8px;color:var(--ink-muted)">${stepBodyHTML(q.explain, false)}</div>` : ''}
+            ${modelHtml ? `<div>${annotateFormulaVars(stepBodyHTML(modelHtml, false), q.ch)}</div>` : ''}
+            ${q.explain ? `<div style="margin-top:8px;color:var(--ink-muted)">${annotateFormulaVars(stepBodyHTML(q.explain, false), q.ch)}</div>` : ''}
             <div style="display:flex;gap:8px;margin-top:10px">
               <button type="button" class="action-btn ${selfVal === 'ok' ? 'primary' : ''}" data-qself="${q.id}:ok">已掌握</button>
               <button type="button" class="action-btn" data-qself="${q.id}:wrong" style="${selfVal === 'wrong' ? 'border-color:var(--phase-warn);color:var(--phase-warn)' : ''}">记入错题本</button>
@@ -10820,7 +10896,7 @@ function renderQuizBankHTML() {
             <button type="button" class="action-btn" style="padding:3px 9px" data-qfav="${q.id}">${fav ? '已收藏 ★' : '收藏 ☆'}</button>
           </div>
         </div>
-        <div style="font-size:var(--text-body);font-weight:600;color:var(--ink);line-height:1.75">${mathHtml(stemHtml, false)}</div>
+        <div style="font-size:var(--text-body);font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(stemHtml, false), q.ch)}</div>
         ${body}
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
@@ -11021,10 +11097,12 @@ function parseHash() {
 }
 
 function updateActiveNav() {
+  const target = APP_STATE.route === 'ch' ? `#ch/${APP_STATE.ch}` : `#${APP_STATE.route}`;
   document.querySelectorAll('.nav-link').forEach(a => {
-    const href = a.getAttribute('href');
-    const target = APP_STATE.route === 'ch' ? `#ch/${APP_STATE.ch}` : `#${APP_STATE.route}`;
-    a.classList.toggle('active', href === target);
+    a.classList.toggle('active', a.getAttribute('href') === target);
+  });
+  document.querySelectorAll('#mobBnav a[data-mb]').forEach(a => {
+    a.classList.toggle('on', a.getAttribute('data-mb') === target);
   });
 }
 
@@ -11134,6 +11212,28 @@ function bindGlobalEvents() {
     btnQuickDrawerEl.addEventListener('click', () => {
       if (DRAWER_STATE.open) closeSourceDrawer();
       else openSourceDrawer(DRAWER_STATE.type, DRAWER_STATE.key);
+    });
+  }
+  const mbDrawerBtn = document.getElementById('mbDrawerBtn');
+  if (mbDrawerBtn) {
+    mbDrawerBtn.addEventListener('click', () => {
+      if (DRAWER_STATE.open) closeSourceDrawer();
+      else openSourceDrawer(DRAWER_STATE.type, DRAWER_STATE.key);
+    });
+  }
+  const suiteWrap = document.getElementById('suiteWrap');
+  const suiteBtn = document.getElementById('suiteBtn');
+  if (suiteWrap && suiteBtn) {
+    suiteBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = suiteWrap.classList.toggle('open');
+      suiteBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', e => {
+      if (!suiteWrap.contains(e.target)) {
+        suiteWrap.classList.remove('open');
+        suiteBtn.setAttribute('aria-expanded', 'false');
+      }
     });
   }
 
