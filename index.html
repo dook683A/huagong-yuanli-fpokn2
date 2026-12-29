@@ -1000,6 +1000,17 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 .mt-stage-pill.feed { background: var(--phase-op-soft); color: var(--phase-op); }
 .mt-stage-pill.reboil { background: var(--phase-liquid-soft); color: var(--phase-liquid); }
 .mt-stage-pill.warn { background: var(--phase-warn-soft); color: var(--phase-warn); }
+.mt-pts-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+}
+.mt-pt-chip {
+  padding: 5px 8px; border-radius: var(--radius-sm);
+  background: var(--surface-subtle); border: 1px solid var(--border);
+  font-size: 11.5px; line-height: 1.45; color: var(--ink-2);
+}
+.mt-pt-chip strong { color: var(--ink); font-weight: 800; }
+.mt-pt-chip .mt-pt-k { display: block; font-size: 10.5px; color: var(--ink-muted); }
+@media (max-width: 640px) { .mt-pts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 </style>
 </head>
@@ -7085,9 +7096,8 @@ function renderDistTowerSVG(p, sol) {
 
 function renderDistChartSVG(p, sol) {
   // True 1:1 square McCabe-Thiele plot (pw = ph = 416) so y=x is an exact 45° diagonal!
-  // Generous margins around the square frame so ZERO labels (xW, stage 1, stage 11, b) ever clip!
-  const W = 604, H = 548, L = 86, T = 32, S = 416;
-  const Rt = W - L - S; // 102px right margin for curve legends & a(xD,xD)
+  // Generous right margin (126px) so intersection coordinate badges a(xD,xD)=(...) & legends never crowd!
+  const W = 628, H = 548, L = 86, T = 32, S = 416;
   const px = x => L + x * S;
   const py = y => T + (1 - y) * S;
   const st = p.rulerStep; // 0=all, 1..6
@@ -7143,21 +7153,28 @@ function renderDistChartSVG(p, sol) {
         ${svgTag(xdX, py(0) + 36, `${svgSub('x', 'D')}=${p.xD.toFixed(3).replace(/0$/, '')}`, { anchor: 'middle', size: 10.5, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--phase-vapor-soft)', padX: 5, padY: 2 })}
       </g>
     `;
-    // Textbook diagonal anchor points a, e, c (placed neatly BELOW diagonal; e adapts when q=0 so it never collides with Q!)
+    // Textbook diagonal anchor points a, e, c — EVERY point shows BOTH symbol AND exact numeric coordinates!
     const eAbove = Math.abs(p.q) < 0.08;
+    const xwStr = p.xW < 0.05 ? p.xW.toFixed(3) : p.xW.toFixed(2);
+    const xdStr = p.xD.toFixed(3).replace(/0$/, '');
+    const cTagX = px(p.xW) + 26;
+    const cTagY = py(p.xW) - 10;
     diagDotsSvg = `
       <g data-sym="W">
-        <circle cx="${px(p.xW).toFixed(1)}" cy="${py(p.xW).toFixed(1)}" r="4.2" fill="var(--phase-liquid)" stroke="var(--canvas-bg)" stroke-width="1.5"/>
-        <text x="${(px(p.xW) + 9).toFixed(1)}" y="${(py(p.xW) - 2).toFixed(1)}" font-size="10.5" font-weight="800" fill="var(--phase-liquid)" style="paint-order:stroke;stroke:var(--canvas-bg);stroke-width:3px">c</text>
+        <circle cx="${px(p.xW).toFixed(1)}" cy="${py(p.xW).toFixed(1)}" r="4.4" fill="var(--phase-liquid)" stroke="var(--canvas-bg)" stroke-width="1.5"/>
+        <line x1="${(px(p.xW) + 4).toFixed(1)}" y1="${(py(p.xW) - 1).toFixed(1)}" x2="${(cTagX - 3).toFixed(1)}" y2="${(cTagY - 3).toFixed(1)}" stroke="var(--phase-liquid)" stroke-width="1" opacity="0.7"/>
+        ${svgTag(cTagX, cTagY, `c(${svgSub('x', 'W')},${svgSub('x', 'W')})=(${xwStr},${xwStr})`, { size: 9.2, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.3 })}
       </g>
       <g data-sym="F">
         <circle cx="${px(p.xF).toFixed(1)}" cy="${py(p.xF).toFixed(1)}" r="4.5" fill="var(--phase-op)" stroke="var(--canvas-bg)" stroke-width="1.5"/>
-        ${svgTag(px(p.xF) + 10, py(p.xF) + (eAbove ? -10 : 14), `e(${p.xF.toFixed(2)},${p.xF.toFixed(2)})`, { size: 9.6, color: 'var(--phase-op)', padX: 3.5, padY: 1.5 })}
+        ${svgTag(px(p.xF) + 10, py(p.xF) + (eAbove ? -10 : 15), `e(${svgSub('x', 'F')},${svgSub('x', 'F')})=(${p.xF.toFixed(2)},${p.xF.toFixed(2)})`, { size: 9.3, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.4 })}
       </g>
       <g data-sym="D">
         <circle cx="${px(p.xD).toFixed(1)}" cy="${py(p.xD).toFixed(1)}" r="4.5" fill="var(--phase-vapor)" stroke="var(--canvas-bg)" stroke-width="1.5"/>
-        <line x1="${(px(p.xD) + 5).toFixed(1)}" y1="${py(p.xD).toFixed(1)}" x2="${(L + S + 12).toFixed(1)}" y2="${(T + 18).toFixed(1)}" stroke="var(--phase-vapor)" stroke-width="1" opacity="0.7"/>
-        ${svgTag(L + S + 14, T + 22, `a(${svgSub('x', 'D')},${svgSub('x', 'D')})`, { size: 10, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--phase-vapor-soft)', padX: 4, padY: 1.8 })}
+        <line x1="${(px(p.xD) + 5).toFixed(1)}" y1="${py(p.xD).toFixed(1)}" x2="${(L + S + 11).toFixed(1)}" y2="${(T + 20).toFixed(1)}" stroke="var(--phase-vapor)" stroke-width="1" opacity="0.75"/>
+        <rect x="${(L + S + 12).toFixed(1)}" y="${(T + 4).toFixed(1)}" width="106" height="34" rx="4.5" fill="var(--phase-vapor-soft)" stroke="var(--phase-vapor)" stroke-width="1"/>
+        <text x="${(L + S + 18).toFixed(1)}" y="${(T + 17.5).toFixed(1)}" font-size="9.8" font-weight="800" fill="var(--phase-vapor)">a(${svgSub('x', 'D')}, ${svgSub('x', 'D')})</text>
+        <text x="${(L + S + 18).toFixed(1)}" y="${(T + 31.5).toFixed(1)}" font-size="9.4" font-weight="700" fill="var(--ink)">=(${xdStr}, ${xdStr})</text>
       </g>
     `;
   }
@@ -7181,20 +7198,20 @@ function renderDistChartSVG(p, sol) {
       <line x1="${px(0).toFixed(1)}" y1="${py(sol.yq).toFixed(1)}" x2="${px(sol.xq).toFixed(1)}" y2="${py(sol.yq).toFixed(1)}" stroke="var(--phase-op)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
       <line x1="${px(sol.xq).toFixed(1)}" y1="${py(sol.yq).toFixed(1)}" x2="${px(sol.xq).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="var(--phase-op)" stroke-width="1" stroke-dasharray="3 3" opacity="0.65"/>
     ` : '';
-    // Smart non-overlapping q-point callout anchored in the open top-left region above the equilibrium curve!
-    const qTagX = clamp(px(sol.xq) - 18, L + 12, L + S - 132);
+    // Smart non-overlapping q-point callout with BOTH symbols (x_q, y_q) AND exact coordinates!
+    const qTagX = clamp(px(sol.xq) - 26, L + 10, L + S - 168);
     const qTagY = clamp(py(sol.yq) - 28, T + 20, T + S - 80);
     qAnnotSvg = `
       ${qProj}
       <g data-sym="q">
         <circle cx="${px(sol.xq).toFixed(1)}" cy="${py(sol.yq).toFixed(1)}" r="4.8" fill="var(--phase-op)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-        <line x1="${px(sol.xq).toFixed(1)}" y1="${(py(sol.yq) - 5).toFixed(1)}" x2="${(qTagX + 36).toFixed(1)}" y2="${(qTagY + 5).toFixed(1)}" stroke="var(--phase-op)" stroke-width="1" opacity="0.75"/>
-        ${svgTag(qTagX, qTagY, `d / q点(${sol.xq.toFixed(2)}, ${sol.yq.toFixed(2)})`, { anchor: 'start', size: 10, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4.5, padY: 1.8 })}
+        <line x1="${px(sol.xq).toFixed(1)}" y1="${(py(sol.yq) - 5).toFixed(1)}" x2="${(qTagX + 46).toFixed(1)}" y2="${(qTagY + 5).toFixed(1)}" stroke="var(--phase-op)" stroke-width="1" opacity="0.75"/>
+        ${svgTag(qTagX, qTagY, `d(${svgSub('x', 'q')},${svgSub('y', 'q')})=(${sol.xq.toFixed(3)},${sol.yq.toFixed(3)})`, { anchor: 'start', size: 9.6, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4.5, padY: 1.8 })}
       </g>
     `;
   }
 
-  // Step 4: Minimum reflux R_min line + slope right-triangle (PPT P29) + inside-left intercept b_min (never overlaps ticks!)
+  // Step 4: Minimum reflux R_min line + slope right-triangle (PPT P29) + inside-left intercept b_min(0, ...)
   let rminLineSvg = '';
   let rminAnnotSvg = '';
   if (show(4) && Number.isFinite(sol.Rmin) && Number.isFinite(sol.bMin)) {
@@ -7209,7 +7226,7 @@ function renderDistChartSVG(p, sol) {
     const bMinAbove = !show(5) || sol.bMin >= sol.bR;
     rminAnnotSvg = `<g data-sym="R">
       <circle cx="${px(0).toFixed(1)}" cy="${py(sol.bMin).toFixed(1)}" r="3.8" fill="var(--phase-op)" stroke="var(--canvas-bg)" stroke-width="1.3"/>
-      ${showBMinTag ? svgTag(L + 8, py(sol.bMin) + (bMinAbove ? -10 : 14), `${svgSub('b', 'min')}=${sol.bMin.toFixed(2)}`, { anchor: 'start', size: 9.4, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--phase-op-soft)', padX: 3.5, padY: 1.3 }) : ''}
+      ${showBMinTag ? svgTag(L + 8, py(sol.bMin) + (bMinAbove ? -10 : 14), `${svgSub('b', 'min')}(0, ${sol.bMin.toFixed(3)})`, { anchor: 'start', size: 9.3, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--phase-op-soft)', padX: 3.5, padY: 1.3 }) : ''}
       ${st === 4 ? `
         ${svgTag(px((sol.xq + p.xD) / 2), py(sol.yq) + 15, `${svgSub('x', 'D')} − ${svgSub('x', 'q')} = ${(p.xD - sol.xq).toFixed(3)}`, { anchor: 'middle', size: 9.8, color: 'var(--phase-warn)', border: 'var(--phase-warn)', bg: 'var(--canvas-bg)' })}
         ${svgTag(px(p.xD) - 8, py((p.xD + sol.yq) / 2) + 4, `${svgSub('x', 'D')}−${svgSub('y', 'q')}=${(p.xD - sol.yq).toFixed(3)}`, { anchor: 'end', size: 9.6, color: 'var(--phase-warn)', border: 'var(--phase-warn)', bg: 'var(--canvas-bg)' })}
@@ -7217,7 +7234,7 @@ function renderDistChartSVG(p, sol) {
     </g>`;
   }
 
-  // Step 5: Rectifying & Stripping operating lines + crisp inside-left intercept b (never overlaps ticks!) + intersection Q(xi, yi)
+  // Step 5: Rectifying & Stripping operating lines + y-intercept b(0, xD/(R+1)) + intersection Q(x_Q, y_Q)
   let opLineSvg = '';
   let opAnnotSvg = '';
   if (show(5)) {
@@ -7232,24 +7249,24 @@ function renderDistChartSVG(p, sol) {
     `;
     const bAbove = !Number.isFinite(sol.bMin) || sol.bR >= sol.bMin;
     const bY = clamp(py(sol.bR) + (bAbove ? -10 : 14), T + 18, T + S - 10);
-    const qIntX = clamp(px(sol.xi) + 18, L + 90, L + S - 126);
+    const qIntX = clamp(px(sol.xi) + 16, L + 90, L + S - 165);
     const qIntY = clamp(py(sol.yi) + 22, T + 40, T + S - 24);
     opAnnotSvg = `
       <g data-sym="rect">
         <circle cx="${px(0).toFixed(1)}" cy="${py(sol.bR).toFixed(1)}" r="4.2" fill="var(--phase-vapor)" stroke="var(--canvas-bg)" stroke-width="1.4"/>
-        ${svgTag(L + 8, bY, `b=${sol.bR.toFixed(3)}`, { anchor: 'start', size: 9.5, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--phase-vapor-soft)', padX: 3.5, padY: 1.3 })}
+        ${svgTag(L + 8, bY, `b(0, ${sol.bR.toFixed(3)})`, { anchor: 'start', size: 9.4, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--phase-vapor-soft)', padX: 3.5, padY: 1.3 })}
       </g>
       <g data-sym="q">
         <circle cx="${px(sol.xi).toFixed(1)}" cy="${py(sol.yi).toFixed(1)}" r="4.8" fill="var(--ink)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
         <line x1="${(px(sol.xi) + 4).toFixed(1)}" y1="${(py(sol.yi) + 4).toFixed(1)}" x2="${(qIntX - 2).toFixed(1)}" y2="${(qIntY - 4).toFixed(1)}" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
-        ${svgTag(qIntX, qIntY, `交点 Q(${sol.xi.toFixed(2)}, ${sol.yi.toFixed(2)})`, { size: 9.6, color: 'var(--ink)', border: 'var(--border-strong)', bg: 'var(--surface)', padX: 4, padY: 1.6 })}
+        ${svgTag(qIntX, qIntY, `Q(${svgSub('x', 'Q')},${svgSub('y', 'Q')})=(${sol.xi.toFixed(3)},${sol.yi.toFixed(3)})`, { size: 9.4, color: 'var(--ink)', border: 'var(--border-strong)', bg: 'var(--surface)', padX: 4, padY: 1.6 })}
       </g>
     `;
   }
 
-  // Right-side clean legend / curve labels OUTSIDE the plot box, starting below a(xD,xD) so ZERO collision!
+  // Right-side clean legend / curve labels OUTSIDE the plot box, starting below two-line a(xD,xD) box!
   const rightLegendSvg = `
-    <g transform="translate(${L + S + 14}, ${T + 52})">
+    <g transform="translate(${L + S + 14}, ${T + 56})">
       <text x="0" y="0" font-size="10.2" font-weight="800" fill="var(--ink-2)">图线对照</text>
       <line x1="0" y1="15" x2="18" y2="15" stroke="var(--phase-eq)" stroke-width="2.6"/>
       <text x="23" y="18.5" font-size="9.8" font-weight="700" fill="var(--phase-eq)">相平衡线</text>
@@ -7316,14 +7333,28 @@ function renderDistChartSVG(p, sol) {
         lastLblY = clampedY;
       }
 
-      // Feed stage crisp callout
-      if (s.isFeed) {
+      // Feed stage crisp callout (hide static pill while feed stage itself is selected, so selected-corner coords never overlap!)
+      if (s.isFeed && !hl) {
         const fxTag = clamp(px(s.x) - 18, L + 8, L + S - 150);
         const fyTag = clamp(py(s.y) - 14, T + 34, T + S - 60);
-        // Only draw explicit pointer if it won't collide with q-point tag
-        if (Math.abs(fyTag - (py(sol.yq) - 24)) > 20 || Math.abs(fxTag - (px(sol.xq) - 22)) > 85) {
+        if (Math.abs(fyTag - (py(sol.yq) - 28)) > 20 || Math.abs(fxTag - (px(sol.xq) - 26)) > 85) {
           feedCalloutSvg = svgTag(fxTag, fyTag, `进料板=第${s.num}块`, { anchor: 'end', size: 9.8, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--phase-op-soft)', padX: 4, padY: 1.5 });
         }
+      }
+      // If this stage is currently clicked/selected, render exact intersection coordinate tags right at BOTH its corners!
+      if (hl) {
+        const subN = String(s.num);
+        const subNext = String(s.num + 1);
+        const eqTagX = clamp(px(s.x) - 12, L + 125, L + S - 10);
+        const eqTagY = clamp(py(s.y) - 12, T + 18, T + S - 24);
+        stairsLabelSvg += `
+          <circle cx="${px(s.x).toFixed(1)}" cy="${py(s.y).toFixed(1)}" r="5.2" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
+          ${svgTag(eqTagX, eqTagY, `(${svgSub('x', subN)},${svgSub('y', subN)})=(${s.x.toFixed(3)},${s.y.toFixed(3)})`, { anchor: 'end', size: 9.4, color: 'var(--phase-warn)', border: 'var(--phase-warn)', bg: 'var(--surface)', padX: 4, padY: 1.5 })}
+          ${!s.isReboil ? `
+            <circle cx="${px(s.x).toFixed(1)}" cy="${py(s.yNext).toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--canvas-bg)" stroke-width="1.4"/>
+            ${svgTag(clamp(px(s.x) + 10, L + 12, L + S - 140), clamp(py(s.yNext) + 14, T + 26, T + S - 8), `(${svgSub('x', subN)},${svgSub('y', subNext)})=(${s.x.toFixed(3)},${s.yNext.toFixed(3)})`, { anchor: 'start', size: 9.3, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--surface)', padX: 4, padY: 1.5 })}
+          ` : ''}
+        `;
       }
     });
   }
@@ -7408,6 +7439,19 @@ function renderDistChartSVG(p, sol) {
         </g>
       `;
     }
+  }
+
+  let ptsGridHtml = '';
+  if (!sol.err) {
+    const xwF = p.xW < 0.05 ? p.xW.toFixed(4) : p.xW.toFixed(3);
+    ptsGridHtml = `<div class="mt-pts-grid" aria-label="图解法关键交点符号与坐标">
+      <div class="mt-pt-chip"><span class="mt-pt-k">塔顶对角线交点</span><strong>a(x<sub>D</sub>, x<sub>D</sub>)</strong> = (${p.xD}, ${p.xD})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">进料对角线交点</span><strong>e(x<sub>F</sub>, x<sub>F</sub>)</strong> = (${p.xF}, ${p.xF})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">塔底对角线交点</span><strong>c(x<sub>W</sub>, x<sub>W</sub>)</strong> = (${xwF}, ${xwF})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">q 线与平衡线交点</span><strong>d(x<sub>q</sub>, y<sub>q</sub>)</strong> = (${sol.xq.toFixed(4)}, ${sol.yq.toFixed(4)})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">两操作线与 q 线交点</span><strong>Q(x<sub>Q</sub>, y<sub>Q</sub>)</strong> = (${sol.xi.toFixed(4)}, ${sol.yi.toFixed(4)})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">纵轴截距交点</span><strong>b(0, ${fr('x<sub>D</sub>', 'R+1')})</strong> = (0, ${sol.bR.toFixed(3)})${Number.isFinite(sol.bMin) ? ` · b<sub>min</sub>=(0, ${sol.bMin.toFixed(3)})` : ''}</div>
+    </div>`;
   }
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="McCabe-Thiele 1:1 标准坐标 x-y 图解法">
@@ -7536,6 +7580,19 @@ function renderDistLabHTML() {
     }
   }
 
+  let ptsGridHtml = '';
+  if (!sol.err) {
+    const xwF = p.xW < 0.05 ? p.xW.toFixed(4) : p.xW.toFixed(3);
+    ptsGridHtml = `<div class="mt-pts-grid" aria-label="图解法关键交点符号与坐标">
+      <div class="mt-pt-chip"><span class="mt-pt-k">塔顶对角线交点</span><strong>a(x<sub>D</sub>, x<sub>D</sub>)</strong> = (${p.xD}, ${p.xD})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">进料对角线交点</span><strong>e(x<sub>F</sub>, x<sub>F</sub>)</strong> = (${p.xF}, ${p.xF})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">塔底对角线交点</span><strong>c(x<sub>W</sub>, x<sub>W</sub>)</strong> = (${xwF}, ${xwF})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">q 线与平衡线交点</span><strong>d(x<sub>q</sub>, y<sub>q</sub>)</strong> = (${sol.xq.toFixed(4)}, ${sol.yq.toFixed(4)})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">两操作线与 q 线交点</span><strong>Q(x<sub>Q</sub>, y<sub>Q</sub>)</strong> = (${sol.xi.toFixed(4)}, ${sol.yi.toFixed(4)})</div>
+      <div class="mt-pt-chip"><span class="mt-pt-k">纵轴截距交点</span><strong>b(0, ${fr('x<sub>D</sub>', 'R+1')})</strong> = (0, ${sol.bR.toFixed(3)})${Number.isFinite(sol.bMin) ? ` · b<sub>min</sub>=(0, ${sol.bMin.toFixed(3)})` : ''}</div>
+    </div>`;
+  }
+
   return `
     <section class="lab-shell" id="distLab">
       <div class="lab-toolbar">
@@ -7590,6 +7647,7 @@ function renderDistLabHTML() {
             </div>
             <div class="svg-stage">${chartSvg || '<p style="padding:20px;color:var(--phase-warn)">请修正参数</p>'}</div>
             ${stageStripHtml}
+            ${ptsGridHtml}
             <div class="ruler-bar">
               <div class="seg-group" role="group" aria-label="考场尺规分步作图">
                 <button type="button" class="seg-btn ${p.rulerStep === 0 ? 'active' : ''}" data-dist-ruler="0">全图</button>
@@ -7971,27 +8029,30 @@ function renderAbsChartSVG(p, sol) {
 
   // Unclipped pill-halo annotations (ZERO text touches any line!)
   let annotSvg = '';
-  // Equilibrium line label cleanly BELOW equilibrium line at 62% of X1star
-  const eqLblX = px(sol.X1star * 0.68), eqLblY = py(p.m * sol.X1star * 0.68) + 22;
-  annotSvg += svgTag(Math.min(L + pw - 10, eqLblX + 10), Math.min(T + ph - 14, eqLblY), `平衡线 Y* = ${p.m}X`, { anchor: 'start', size: 10.5, color: 'var(--phase-eq)', border: 'var(--phase-eq)', bg: 'var(--canvas-bg)', padX: 4.5, padY: 1.8 });
+  // Equilibrium line label cleanly BELOW equilibrium line at 42% of X1star (well clear of (X1, Y1*)!)
+  const eqLblX = px(sol.X1star * 0.42), eqLblY = py(p.m * sol.X1star * 0.42) + 28;
+  annotSvg += svgTag(Math.min(L + pw - 10, eqLblX + 10), Math.min(T + ph - 14, eqLblY), `平衡线 Y* = ${p.m}X`, { anchor: 'start', size: 10.2, color: 'var(--phase-eq)', border: 'var(--phase-eq)', bg: 'var(--canvas-bg)', padX: 4.5, padY: 1.8 });
 
   if (show(2)) {
     annotSvg += `<circle cx="${px(p.X2).toFixed(1)}" cy="${py(sol.Y2).toFixed(1)}" r="4.8" fill="var(--accent)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
       <line x1="${(px(p.X2) + 5).toFixed(1)}" y1="${(py(sol.Y2) - 4).toFixed(1)}" x2="${(px(p.X2) + 26).toFixed(1)}" y2="${(py(sol.Y2) - 24).toFixed(1)}" stroke="var(--accent)" stroke-width="1"/>
-      ${svgTag(px(p.X2) + 26, py(sol.Y2) - 26, `塔顶(${p.X2}, ${sol.Y2.toFixed(4)})`, { size: 10, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--surface)', padX: 4, padY: 1.6 })}`;
+      ${svgTag(px(p.X2) + 26, py(sol.Y2) - 26, `塔顶(${svgSub('X', '2')},${svgSub('Y', '2')})=(${p.X2}, ${sol.Y2.toFixed(4)})`, { size: 9.6, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--surface)', padX: 4, padY: 1.5 })}`;
   }
   if (show(3)) {
     annotSvg += `<circle cx="${px(sol.X1star).toFixed(1)}" cy="${py(sol.Y1).toFixed(1)}" r="4.8" fill="var(--phase-op)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-      ${svgTag(Math.min(L + pw - 6, px(sol.X1star) + 6), py(sol.Y1) - 11, `极限(${svgSub('X', '1')}*=${sol.X1star.toFixed(3)}, ${svgSub('Y', '1')})`, { anchor: 'end', size: 10, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.6 })}
-      ${svgTag(px(sol.X1star), py(0) + 34, `${svgSub('X', '1')}*`, { anchor: 'middle', size: 10.2, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--phase-op-soft)', padX: 4, padY: 1.2 })}`;
+      ${svgTag(Math.min(L + pw - 4, px(sol.X1star) + 12), py(sol.Y1) - 11, `极限(${svgSub('X', '1')}*,${svgSub('Y', '1')})=(${sol.X1star.toFixed(3)},${sol.Y1.toFixed(4)})`, { anchor: 'end', size: 9.5, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 3.8, padY: 1.5 })}
+      ${svgTag(px(sol.X1star), py(0) + 34, `${svgSub('X', '1')}*=${sol.X1star.toFixed(3)}`, { anchor: 'middle', size: 9.6, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--phase-op-soft)', padX: 4, padY: 1.2 })}`;
   }
   if (show(4)) {
-    const midOpX = px((p.X2 + sol.X1) * 0.45), midOpY = py((sol.Y2 + sol.Y1) * 0.45) - 16;
+    const midOpX = px((p.X2 + sol.X1) * 0.42), midOpY = py((sol.Y2 + sol.Y1) * 0.42) - 18;
+    const y1Star = p.m * sol.X1;
     annotSvg += `<circle cx="${px(sol.X1).toFixed(1)}" cy="${py(sol.Y1).toFixed(1)}" r="5" fill="var(--phase-liquid)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-      ${svgTag(px(sol.X1) - 10, py(sol.Y1) - 11, `塔底(${svgSub('X', '1')}=${sol.X1.toFixed(3)}, ${svgSub('Y', '1')})`, { anchor: 'end', size: 10, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.6 })}
-      ${svgTag(Math.max(L + 8, midOpX - 8), Math.max(T + 18, midOpY), `实际操作线 (斜率 L/V=${sol.LV.toFixed(3)})`, { anchor: 'start', size: 9.8, color: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
-      ${svgTag(px(sol.X1) - 8, (py(sol.Y1) + py(p.m * sol.X1)) / 2 + 4, `Δ${svgSub('Y', '1')}=${sol.dY1.toFixed(4)}`, { anchor: 'end', size: 10, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
-      ${svgTag(px(sol.X1), py(0) + 34, svgSub('X', '1'), { anchor: 'middle', size: 10.2, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--phase-liquid-soft)', padX: 4.5, padY: 1.2 })}`;
+      <circle cx="${px(sol.X1).toFixed(1)}" cy="${py(y1Star).toFixed(1)}" r="4.2" fill="var(--phase-eq)" stroke="var(--canvas-bg)" stroke-width="1.4"/>
+      ${svgTag(px(sol.X1) - 10, py(sol.Y1) - 11, `塔底(${svgSub('X', '1')},${svgSub('Y', '1')})=(${sol.X1.toFixed(3)},${sol.Y1.toFixed(4)})`, { anchor: 'end', size: 9.5, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 3.8, padY: 1.5 })}
+      ${svgTag(Math.max(L + 8, midOpX - 8), Math.max(T + 18, midOpY), `实际操作线 (斜率 L/V=${sol.LV.toFixed(3)})`, { anchor: 'start', size: 9.6, color: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
+      ${svgTag(px(sol.X1) - 8, (py(sol.Y1) + py(y1Star)) / 2 + 4, `Δ${svgSub('Y', '1')}=${sol.dY1.toFixed(4)}`, { anchor: 'end', size: 9.8, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.4 })}
+      ${svgTag(px(sol.X1) + 8, py(y1Star) + 15, `(${svgSub('X', '1')},${svgSub('Y', '1')}*)=(${sol.X1.toFixed(3)},${y1Star.toFixed(4)})`, { anchor: 'start', size: 9.2, color: 'var(--phase-eq)', border: 'var(--phase-eq)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.3 })}
+      ${svgTag(px(sol.X1), py(0) + 34, `${svgSub('X', '1')}=${sol.X1.toFixed(3)}`, { anchor: 'middle', size: 9.6, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--phase-liquid-soft)', padX: 4, padY: 1.2 })}`;
   }
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吸收塔 Y-X 操作线与推动力图">
@@ -8422,8 +8483,10 @@ function renderLoadChartSVG(p, mode, flex) {
       <line x1="${px(0).toFixed(1)}" y1="${py(flex.vmin).toFixed(1)}" x2="${px(flex.pMin[0]).toFixed(1)}" y2="${py(flex.vmin).toFixed(1)}" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
     `;
     flexTagsSvg = `
-      ${svgTag(L + 6, py(flex.vmax) - 6, `${svgSub('V', 'max')}=${flex.vmax.toFixed(1)}`, { anchor: 'start', size: 9.2, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--accent-soft)', padX: 3.5, padY: 1.2 })}
-      ${svgTag(L + 6, py(flex.vmin) - 6, `${svgSub('V', 'min')}=${flex.vmin.toFixed(1)}`, { anchor: 'start', size: 9.2, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--accent-soft)', padX: 3.5, padY: 1.2 })}
+      ${svgTag(L + 6, py(flex.vmax) - 6, `${svgSub('V', 'max')}=${flex.vmax.toFixed(2)}`, { anchor: 'start', size: 9.2, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--accent-soft)', padX: 3.5, padY: 1.2 })}
+      ${svgTag(L + 6, py(flex.vmin) - 6, `${svgSub('V', 'min')}=${flex.vmin.toFixed(2)}`, { anchor: 'start', size: 9.2, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--accent-soft)', padX: 3.5, padY: 1.2 })}
+      ${svgTag(px(flex.pMax[0]) - 10, py(flex.pMax[1]) + 16, `上限 A(${flex.pMax[0].toFixed(2)}, ${flex.vmax.toFixed(2)})`, { anchor: 'end', size: 9.4, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--surface)', padX: 3.8, padY: 1.3 })}
+      ${svgTag(px(flex.pMin[0]) + 10, py(flex.pMin[1]) - 10, `下限 B(${flex.pMin[0].toFixed(2)}, ${flex.vmin.toFixed(2)})`, { anchor: 'start', size: 9.4, color: 'var(--accent-ink)', border: 'var(--accent)', bg: 'var(--surface)', padX: 3.8, padY: 1.3 })}
     `;
   }
 
@@ -8456,7 +8519,7 @@ function renderLoadChartSVG(p, mode, flex) {
     </g>
 
     <!-- Unclipped Collision-Free Pill Annotations -->
-    ${svgTag(px(3.25), py(3.55), '正常稳定操作区', { anchor: 'middle', size: 13.5, color: 'var(--phase-eq)', bg: 'var(--phase-eq-soft)', padX: 8, padY: 2.5, opacity: 0.92 })}
+    ${svgTag(px(2.75), py(3.45), '正常稳定操作区', { anchor: 'middle', size: 13.2, color: 'var(--phase-eq)', bg: 'var(--phase-eq-soft)', padX: 8, padY: 2.5, opacity: 0.92 })}
     ${svgTag(px(1.2), py(TOWER_BOUNDS.vsEntrain(1.2)) - 13, '① 过量雾沫夹带线', { size: 10.5, color: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
     ${svgTag(px(3.8), py(TOWER_BOUNDS.vsWeep(3.8)) + 19, '② 漏液线（气相下限）', { anchor: 'middle', size: 10.5, color: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
     ${svgTag(px(TOWER_BOUNDS.lsMin) + 8, py(4.35), '③ 液相下限', { size: 10.2, color: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.5 })}
@@ -8958,10 +9021,10 @@ function renderTernarySVG(p, sol) {
     const [minx, miny] = pt(sol.sMinBound.s, sol.sMinBound.a);
     const [maxx, maxy] = pt(sol.sMaxBound.s, sol.sMaxBound.a);
     sBoundsSvg = `
-      <circle cx="${minx.toFixed(1)}" cy="${miny.toFixed(1)}" r="3.4" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1.2"/>
-      <circle cx="${maxx.toFixed(1)}" cy="${maxy.toFixed(1)}" r="3.4" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1.2"/>
-      ${svgTag(minx + 8, miny - 9, `${svgSub('S', 'min')}界`, { size: 9, color: 'var(--phase-warn)', padX: 3, padY: 1 })}
-      ${svgTag(maxx - 2, maxy - 10, `${svgSub('S', 'max')}界`, { anchor: 'end', size: 9, color: 'var(--phase-warn)', padX: 3, padY: 1 })}
+      <circle cx="${minx.toFixed(1)}" cy="${miny.toFixed(1)}" r="3.6" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1.2"/>
+      <circle cx="${maxx.toFixed(1)}" cy="${maxy.toFixed(1)}" r="3.6" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1.2"/>
+      ${svgTag(minx + 8, miny - 9, `${svgSub('S', 'min')}(${sol.sMinBound.s.toFixed(2)},${sol.sMinBound.a.toFixed(2)})`, { size: 9, color: 'var(--phase-warn)', border: 'var(--phase-warn)', bg: 'var(--canvas-bg)', padX: 3, padY: 1 })}
+      ${svgTag(maxx - 4, maxy - 10, `${svgSub('S', 'max')}(${sol.sMaxBound.s.toFixed(2)},${sol.sMaxBound.a.toFixed(2)})`, { anchor: 'end', size: 9, color: 'var(--phase-warn)', border: 'var(--phase-warn)', bg: 'var(--canvas-bg)', padX: 3, padY: 1 })}
     `;
   }
 
@@ -8975,18 +9038,19 @@ function renderTernarySVG(p, sol) {
         const [kx, ky] = pt(sol.ptE.s, sol.ptR.a);
         auxElbow = `
           <polyline points="${rx.toFixed(1)},${ry.toFixed(1)} ${kx.toFixed(1)},${ky.toFixed(1)} ${ex.toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="var(--phase-warn)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
-          <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="3" fill="var(--phase-warn)"/>
+          <circle cx="${kx.toFixed(1)}" cy="${ky.toFixed(1)}" r="3.4" fill="var(--phase-warn)" stroke="var(--canvas-bg)" stroke-width="1"/>
+          ${svgTag(kx - 8, ky - 8, `K(${sol.ptE.s.toFixed(2)},${sol.ptR.a.toFixed(2)})`, { anchor: 'end', size: 8.8, color: 'var(--phase-warn)', bg: 'var(--canvas-bg)', padX: 3, padY: 1 })}
         `;
       }
       activeER = `
         <line x1="${rx.toFixed(1)}" y1="${ry.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--phase-eq)" stroke-width="2.8"/>
         <g data-sym="R_ext">
           <circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="5" fill="var(--phase-liquid)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-          ${svgTag(rx + 10, ry - 9, `R(${sol.ptR.a.toFixed(2)})`, { size: 10.2, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.5 })}
+          ${svgTag(rx + 10, ry - 9, `R(${sol.ptR.s.toFixed(2)},${sol.ptR.a.toFixed(2)})`, { size: 9.8, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.4 })}
         </g>
         <g data-sym="E_ext">
           <circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="5" fill="var(--phase-vapor)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-          ${svgTag(ex + 10, ey - 7, `E(${sol.ptE.a.toFixed(2)})`, { size: 10.2, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.5 })}
+          ${svgTag(ex + 10, ey - 7, `E(${sol.ptE.s.toFixed(2)},${sol.ptE.a.toFixed(2)})`, { size: 9.8, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.4 })}
         </g>
       `;
     }
@@ -9027,7 +9091,7 @@ function renderTernarySVG(p, sol) {
     <polyline points="${domePts.join(' ')}" fill="none" stroke="var(--phase-op)" stroke-width="2.2" opacity="${p.mode === 'analytic' ? '0.45' : '1'}"/>
     ${p.mode !== 'analytic' ? bgTies : ''}
     ${auxCurveSvg}
-    ${p.mode !== 'analytic' ? `<circle cx="${pxP.toFixed(1)}" cy="${pyP.toFixed(1)}" r="4" fill="var(--ink)" stroke="var(--canvas-bg)" stroke-width="1.3"/>${svgTag(pxP - 6, pyP - 10, '临界点 P', { anchor: 'end', size: 10.5, color: 'var(--ink)', padX: 4, padY: 1.5 })}` : ''}
+    ${p.mode !== 'analytic' ? `<circle cx="${pxP.toFixed(1)}" cy="${pyP.toFixed(1)}" r="4" fill="var(--ink)" stroke="var(--canvas-bg)" stroke-width="1.3"/>${svgTag(pxP - 6, pyP - 10, '临界点 P(0.22,0.44)', { anchor: 'end', size: 10, color: 'var(--ink)', padX: 4, padY: 1.5 })}` : ''}
 
     <!-- Segment FS -->
     ${show(1) ? `<line x1="${fx.toFixed(1)}" y1="${fy.toFixed(1)}" x2="${sx}" y2="${sy}" stroke="var(--accent)" stroke-width="2.2"/>` : ''}
@@ -9047,7 +9111,7 @@ function renderTernarySVG(p, sol) {
     </g>
     ${show(2) ? `<g data-sym="M_ext">
       <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="5.5" fill="${sol.inTwoPhase ? 'var(--phase-eq)' : 'var(--phase-warn)'}" stroke="var(--canvas-bg)" stroke-width="1.8"/>
-      ${svgTag(mx, my - 12, 'M', { anchor: 'middle', size: 11.5, color: sol.inTwoPhase ? 'var(--phase-eq)' : 'var(--phase-warn)', border: sol.inTwoPhase ? 'var(--phase-eq)' : 'var(--phase-warn)', bg: 'var(--canvas-bg)', padX: 5, padY: 1.5 })}
+      ${svgTag(mx, my - 12, `M(${sol.ptM.s.toFixed(2)},${sol.ptM.a.toFixed(2)})`, { anchor: 'middle', size: 10, color: sol.inTwoPhase ? 'var(--phase-eq)' : 'var(--phase-warn)', border: sol.inTwoPhase ? 'var(--phase-eq)' : 'var(--phase-warn)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
     </g>` : ''}
 
     ${rightInfoCard}
@@ -9515,13 +9579,14 @@ function renderPsychroHISVG(p, sol) {
 
   const pathTags = `
     ${show(1) ? `<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="5" fill="var(--phase-liquid)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-      ${svgTag(x0 + 14, y0 - 12, `点0 (${p.t0}°C, ${svgSub('t', 'd')}≈${sol.st0.td.toFixed(0)}°)`, { size: 10, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}` : ''}
+      ${svgTag(x0 + 14, y0 - 12, `点0 (${svgSub('H', '0')}=${p.H0}, ${svgSub('t', '0')}=${p.t0}°C)`, { size: 9.8, color: 'var(--phase-liquid)', border: 'var(--phase-liquid)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}` : ''}
     ${show(2) ? `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5" fill="var(--phase-vapor)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
-      ${svgTag(x1 + 12, y1 + 4, `点1 (${p.t1}°C, I=${sol.st1.I.toFixed(0)})`, { size: 10, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
+      ${svgTag(x1 + 12, y1 + 4, `点1 (${svgSub('H', '1')}=${p.H0}, ${svgSub('t', '1')}=${p.t1}°C, I=${sol.st1.I.toFixed(0)})`, { size: 9.8, color: 'var(--phase-vapor)', border: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
       ${svgTag(x0 + 12, (y0 + y1) / 2, '0→1 等H预热', { size: 10, color: 'var(--phase-vapor)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}` : ''}
     ${show(3) ? `<circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.5" fill="var(--phase-op)" stroke="var(--canvas-bg)" stroke-width="1.6"/>
+      ${hTas <= Hmax * 1.02 && hTas > p.H2 ? `<circle cx="${xAs.toFixed(1)}" cy="${yAs.toFixed(1)}" r="4" fill="var(--phase-eq)" stroke="var(--canvas-bg)" stroke-width="1.3"/>${svgTag(xAs + 8, yAs + 15, `饱和交点(${hTas.toFixed(3)}, ${svgSub('t', 'as')}≈${sol.tas.toFixed(0)}°)`, { size: 9.2, color: 'var(--phase-eq)', border: 'var(--phase-eq)', bg: 'var(--canvas-bg)', padX: 3.5, padY: 1.3 })}` : ''}
       ${svgTag((x1 + x2) / 2 + 12, (y1 + y2) / 2 - 8, '1→2 等I干燥', { size: 10.2, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}
-      ${svgTag(x2 - 8, y2 - 14, `点2 (${svgSub('t', '2')}≈${sol.t2.toFixed(1)}°, ${svgSub('t', 'as')}≈${sol.tas.toFixed(0)}°)`, { anchor: 'end', size: 10, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}` : ''}
+      ${svgTag(x2 - 8, y2 - 14, `点2 (${svgSub('H', '2')}=${p.H2}, ${svgSub('t', '2')}≈${sol.t2.toFixed(1)}°)`, { anchor: 'end', size: 9.8, color: 'var(--phase-op)', border: 'var(--phase-op)', bg: 'var(--canvas-bg)', padX: 4, padY: 1.5 })}` : ''}
   `;
 
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="湿空气 H-I 湿度图五组线群与干燥路径">
@@ -10992,6 +11057,9 @@ function refreshLabSmart(chId, preserveFocusId) {
     const oldStrip = mount.querySelector('.mt-stage-strip');
     const newStrip = tmp.querySelector('.mt-stage-strip');
     if (oldStrip && newStrip) oldStrip.outerHTML = newStrip.outerHTML;
+    const oldPts = mount.querySelector('.mt-pts-grid');
+    const newPts = tmp.querySelector('.mt-pts-grid');
+    if (oldPts && newPts) oldPts.outerHTML = newPts.outerHTML;
     const oldCalc = mount.querySelector('.lab-calc-col');
     const newCalc = tmp.querySelector('.lab-calc-col');
     if (oldCalc && newCalc) oldCalc.innerHTML = newCalc.innerHTML;
