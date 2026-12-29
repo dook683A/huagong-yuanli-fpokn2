@@ -954,6 +954,39 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 }
 
 </style>
+<style>
+/* Clean step cards & one-line-per-step layout (mobile friendly) */
+.ex-step { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); margin-bottom: 0; }
+.ex-step summary { position: relative; padding: 11px 40px 11px 14px; font-weight: 700; font-size: 14.5px; line-height: 1.55; background: var(--surface-subtle); color: var(--ink); list-style: none; display: block; }
+.ex-step summary::-webkit-details-marker { display: none; }
+.ex-step summary::after { content: '\25B8'; position: absolute; right: 14px; top: 11px; font-size: 14px; color: var(--ink-muted); font-weight: 700; }
+.ex-step[open] > summary { border-bottom: 1px solid var(--border); }
+.ex-step[open] > summary::after { content: '\25BE'; }
+.ex-step-body { padding: 12px 14px; font-size: 15px; color: var(--ink-2); line-height: 1.78; background: var(--surface); border-top: 0; overflow-wrap: break-word; }
+.s-line { display: block; line-height: 1.72; overflow-wrap: break-word; }
+.s-line + .s-line { margin-top: 6px; padding-top: 7px; border-top: 1px dashed var(--border); }
+.s-line .frac { vertical-align: middle; margin: 1px 3px; }
+.s-steps-list { list-style: none; margin: 0; padding: 0; }
+.s-steps-list > li { position: relative; padding: 9px 0 2px 16px; margin: 0; border-top: 1px dashed var(--border); line-height: 1.75; }
+.s-steps-list > li:first-child { border-top: 0; padding-top: 0; }
+.s-steps-list > li::before { content: ''; position: absolute; left: 2px; top: 16px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+.s-steps-list > li:first-child::before { top: 7px; }
+.s-steps-list .s-line + .s-line { border-top: 0; margin-top: 4px; padding-top: 0; }
+.m-nw { white-space: nowrap; }
+.step-result-box { margin-top: 12px; padding: 10px 13px; border-radius: 8px; background: var(--surface-subtle); border-left: 3px solid var(--accent); font-size: 14.5px; line-height: 1.72; color: var(--ink); }
+.step-result-title { font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+.step-explain-box { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--ink-2); background: var(--surface-subtle); border-radius: 8px; padding: 10px 12px; border-left: 3px solid var(--border); }
+.step-explain-box.ok { border-left-color: var(--phase-eq, #16a34a); }
+.step-explain-box.bad { border-left-color: var(--phase-warn, #d97706); }
+.step-explain-head { font-weight: 700; margin-bottom: 4px; color: var(--ink); }
+.ex-pitfall ul { margin: 6px 0 0; padding-left: 18px; }
+.ex-pitfall li { margin: 6px 0; line-height: 1.72; }
+@media (max-width: 640px) {
+  .ex-step summary { padding: 10px 36px 10px 12px; font-size: 14px; }
+  .ex-step summary::after { right: 12px; top: 10px; }
+  .ex-step-body { padding: 10px 12px; font-size: 14.5px; }
+}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -4998,6 +5031,91 @@ function mathHtml(input, isPlain) {
   }
   return parts.join('');
 }
+
+function nowrapMathHtml(html) {
+  return String(html || '').split(/(<\/?[a-zA-Z][^>]*>)/g).map((part, idx) => {
+    if (idx % 2 === 1 || !part) return part;
+    return part.replace(/([A-Za-z\u03B1-\u03C9\u0391-\u03A9][A-Za-z0-9]*(?:\([^()]{0,14}\))?\s*=\s*[+\u2212\-]?\d*\.?\d+(?:\s*(?:\u2103|\u00B0C|kPa|MPa|kW|K|kmol(?:\/h)?))?|[A-Za-z]\s*=\s*\([0-9.,\s\u2212+-]+\)|[+\u2212\-\u00B1]?\d+(?:\.\d+)?\s*(?:\u2103|\u00B0C))/g, (m) => {
+      if (m.length > 32) return m;
+      return '<span class="m-nw">' + m + '</span>';
+    });
+  }).join('');
+}
+
+function stepBodyHTML(raw, isPlain) {
+  const src = String(raw == null ? '' : raw);
+  if (!src) return '';
+  const hasBlockHtml = /<div\b|<table\b|<ul\b|<ol\b|<p\b/i.test(src);
+  const tokens = src.split(/(<\/?[a-zA-Z][^>]*>)/g);
+  const stack = [];
+  const lines = [];
+  let cur = '';
+  const flush = () => {
+    const t = cur.trim().replace(/[\uFF1B\u3002\s]+(?=(?:<\/[^>]+>\s*)*$)/, '').trim();
+    if (t) lines.push(t);
+    cur = '';
+  };
+  for (let i = 0; i < tokens.length; i++) {
+    const tk = tokens[i];
+    if (!tk) continue;
+    if (/^<\/?[a-zA-Z]/.test(tk)) {
+      const isClose = /^<\//.test(tk);
+      const mName = tk.match(/^<\/?([a-zA-Z0-9]+)/);
+      const name = mName ? mName[1].toLowerCase() : '';
+      const selfClose = /\/>$/.test(tk) || /^(br|img|hr|input)$/.test(name);
+      if (name === 'br') { flush(); continue; }
+      cur += tk;
+      if (isClose) { const p = stack.lastIndexOf(name); if (p >= 0) stack.splice(p); }
+      else if (!selfClose && name) stack.push(name);
+      continue;
+    }
+    if (hasBlockHtml) { cur += tk; continue; }
+    for (let k = 0; k < tk.length; k++) {
+      const ch = tk[k];
+      cur += ch;
+      if (stack.length === 0 && (ch === '\uFF1B' || ch === '\u3002')) flush();
+    }
+  }
+  flush();
+  // Also break before inline numbered steps ①②③ when separated by '；' or after ':' lead-in handled above; further split long comma chains
+  const expandedLines = [];
+  for (const ln of lines) {
+    if (ln.length < 22 || ln.indexOf('\uFF0C') < 0) { expandedLines.push(ln); continue; }
+    const parts = ln.split(/(<\/?[a-zA-Z][^>]*>)/g);
+    const st = [];
+    let buf = '';
+    const subLines = [];
+    for (const tk of parts) {
+      if (!tk) continue;
+      if (/^<\/?[a-zA-Z]/.test(tk)) {
+        const mN = tk.match(/^<\/?([a-zA-Z0-9]+)/);
+        const nm = mN ? mN[1].toLowerCase() : '';
+        const sc = /\/>$/.test(tk) || /^(br|img|hr)$/.test(nm);
+        if (/^<\//.test(tk)) { const p = st.lastIndexOf(nm); if (p >= 0) st.splice(p); }
+        else if (!sc && nm) st.push(nm);
+        buf += tk;
+        continue;
+      }
+      for (let q = 0; q < tk.length; q++) {
+        const c = tk[q];
+        if (c === '\uFF0C' && st.length === 0) {
+          const rest = tk.slice(q + 1).replace(/^\s+/, '');
+          if (/^(\u6536\u655B|\u6B64\u65F6|\u5E73\u8861\u6C14\u76F8|\u5E73\u8861\u6DB2\u76F8|\u7531\u6B64|\u4EE3\u5165|\u6C42\u5F97)/.test(rest)) {
+            const t1 = buf.replace(/[\uFF0C\uFF1B\s]+$/, '').trim();
+            if (t1) subLines.push(t1);
+            buf = '';
+            continue;
+          }
+        }
+        buf += c;
+      }
+    }
+    if (buf.trim()) subLines.push(buf.trim());
+    expandedLines.push(...(subLines.length > 1 ? subLines : [ln]));
+  }
+  return expandedLines.map(l => '<span class="s-line">' + nowrapMathHtml(mathHtml(l, isPlain)) + '</span>').join('');
+}
+
 
 /* SVG 内绘制真正横向分数线的微型辅助函数（用于 2D 工程图上的公式标注） */
 function svgFrac(cx, cy, num, den, opts) {
@@ -9367,12 +9485,12 @@ function renderChapterExamples(chId) {
           ${(ex.steps || []).map((st, idx) => `
             <details class="ex-step" ${idx === 0 ? 'open' : ''}>
               <summary>${mathHtml(st.title, true)}</summary>
-              <div class="ex-step-body">${mathHtml(st.body, false)}</div>
+              <div class="ex-step-body">${stepBodyHTML(st.body, false)}</div>
             </details>
           `).join('')}
         </div>
-        ${ex.answer ? `<div class="panel-subtle" style="margin-top:10px;font-size:var(--text-sm);line-height:1.8"><strong>最终结论：</strong>${mathHtml(ex.answer, false)}</div>` : ''}
-        ${pitfalls.length ? `<div class="ex-pitfall"><strong>易错提醒：</strong>${pitfalls.length === 1 ? mathHtml(pitfalls[0], false) : `<ul style="margin:4px 0 0">${pitfalls.map(p => `<li>${mathHtml(p, false)}</li>`).join('')}</ul>`}</div>` : ''}
+        ${ex.answer ? `<div class="step-result-box"><div class="step-result-title">最终结论</div>${stepBodyHTML(ex.answer, false)}</div>` : ''}
+        ${pitfalls.length ? `<div class="ex-pitfall"><div style="font-weight:700;margin-bottom:2px">易错提醒</div>${pitfalls.length === 1 ? stepBodyHTML(pitfalls[0], false) : `<ul class="s-steps-list" style="margin:4px 0 0">${pitfalls.map(p => `<li>${stepBodyHTML(p, false)}</li>`).join('')}</ul>`}</div>` : ''}
       </article>
     `;
     }).join('')}
@@ -9398,7 +9516,7 @@ function renderChapterShorts(chId) {
         <div class="quote-callout ${sh.styleTone === 'warn' ? 'warn' : ''}"><strong>答题提示：</strong>${esc(sh.mustQuote)}</div>
         <details class="ex-step" style="margin-top:8px" open>
           <summary>采分要点</summary>
-          <div class="ex-step-body"><ul style="margin:0">${sh.points.map(pt => `<li>${mathHtml(pt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)}</li>`).join('')}</ul></div>
+          <div class="ex-step-body"><ul class="s-steps-list">${sh.points.map(pt => `<li>${stepBodyHTML(pt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)}</li>`).join('')}</ul></div>
         </details>
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">关联公式：</span>${renderFormulaChips(sh.formulaIds, true)}
@@ -9429,7 +9547,7 @@ function renderChapterConcepts(chId, showExcluded) {
           ${c.hook ? `<div class="concept-hook">${mathHtml(c.hook, false)}</div>` : ''}
           <div>${mathHtml(c.body || '', false)}</div>
           ${fList.length ? `<div class="deriv-eq" style="margin-top:10px">${mathHtml(fList.join(''), false)}</div>` : ''}
-          ${pitfalls.length ? `<div class="ex-pitfall"><strong>易错提醒：</strong>${pitfalls.length === 1 ? mathHtml(pitfalls[0], false) : `<ul style="margin:4px 0 0">${pitfalls.map(p => `<li>${mathHtml(p, false)}</li>`).join('')}</ul>`}</div>` : ''}
+          ${pitfalls.length ? `<div class="ex-pitfall"><div style="font-weight:700;margin-bottom:2px">易错提醒</div>${pitfalls.length === 1 ? stepBodyHTML(pitfalls[0], false) : `<ul class="s-steps-list" style="margin:4px 0 0">${pitfalls.map(p => `<li>${stepBodyHTML(p, false)}</li>`).join('')}</ul>`}</div>` : ''}
         </div>
       </details>
     `;
@@ -9737,7 +9855,7 @@ function renderBigBankHTML() {
           <details class="ex-step" style="margin-top:10px">
             <summary>展开标准采分要点（先在脑中复述一遍再核对）</summary>
             <div class="ex-step-body">
-              <ul style="margin:0">${sh.points.map(pt => `<li>${mathHtml(pt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)}</li>`).join('')}</ul>
+              <ul class="s-steps-list">${sh.points.map(pt => `<li>${stepBodyHTML(pt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)}</li>`).join('')}</ul>
             </div>
           </details>
 
@@ -9868,7 +9986,7 @@ function renderMockPaperHTML() {
             return `<button type="button" class="${cls}" data-mp-choice="${paper.id}:${q.id}:${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${mathHtml(opt, false)}</button>`;
           }).join('')}
         </div>
-        ${done ? `<div class="q-fb"><strong style="color:${picked === q.ans ? 'var(--phase-eq)' : 'var(--phase-warn)'}">${picked === q.ans ? '正确（+2 分）' : `正确答案：${String.fromCharCode(65 + q.ans)}`}</strong> · ${mathHtml(q.explain, false)}</div>` : ''}
+        ${done ? `<div class="step-explain-box ${picked === q.ans ? 'ok' : 'bad'}"><div class="step-explain-head">${picked === q.ans ? '正确（+2 分）' : `正确答案：${String.fromCharCode(65 + q.ans)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
         </div>
@@ -9888,7 +10006,7 @@ function renderMockPaperHTML() {
           <input type="text" class="search-input" id="mpf-${q.id}" value="${esc(val)}" placeholder="填写答案">
           <button type="button" class="action-btn primary" data-mp-fill="${paper.id}:${q.id}">判分</button>
         </div>
-        ${done ? `<div class="q-fb"><strong style="color:${ok ? 'var(--phase-eq)' : 'var(--phase-warn)'}">${ok ? '正确（+1 分）' : `参考答案：${esc(q.answers[0])}`}</strong> · ${mathHtml(q.explain, false)}</div>` : ''}
+        ${done ? `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '正确（+1 分）' : `参考答案：${esc(q.answers[0])}`}</div>${stepBodyHTML(q.explain || '', false)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
           <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
         </div>
@@ -9908,7 +10026,7 @@ function renderMockPaperHTML() {
         <details class="ex-step">
           <summary>展开参考采分要点（共 ${q.score} 分）</summary>
           <div class="ex-step-body">
-            <ul style="margin:0 0 10px">${q.points.map(pt => `<li>${mathHtml(pt, true)}</li>`).join('')}</ul>
+            <ul class="s-steps-list" style="margin-bottom:10px">${q.points.map(pt => `<li>${stepBodyHTML(pt, true)}</li>`).join('')}</ul>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <span style="font-size:var(--text-sm);color:var(--ink-muted)">自评记分：</span>
               ${[0, 2, 3, 4, 5].map(v => `<button type="button" class="action-btn ${myScore === v ? 'primary' : ''}" style="padding:4px 10px" data-mp-score="${paper.id}:${q.id}:${v}">${v} 分</button>`).join('')}
@@ -9946,7 +10064,7 @@ function renderMockPaperHTML() {
         <details class="ex-step">
           <summary>展开分步标准解与采分点（共 ${q.score} 分）</summary>
           <div class="ex-step-body">
-            <ul style="margin:0 0 10px">${q.points.map(pt => `<li>${mathHtml(pt, true)}</li>`).join('')}</ul>
+            <ul class="s-steps-list" style="margin-bottom:10px">${q.points.map(pt => `<li>${stepBodyHTML(pt, true)}</li>`).join('')}</ul>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
               <span style="font-size:var(--text-sm);color:var(--ink-muted)">自评记分：</span>
               ${scoreBtns.map(v => `<button type="button" class="action-btn ${myScore === v ? 'primary' : ''}" style="padding:4px 10px" data-mp-score="${paper.id}:${q.id}:${v}">${v} 分</button>`).join('')}
@@ -10007,7 +10125,7 @@ function renderVariantTrainerHTML() {
         <details class="ex-step">
           <summary>自己拿计算器算完后，点击核对精确步骤与数值</summary>
           <div class="ex-step-body">
-            <ul style="margin:0">${v.steps.map(st => `<li>${mathHtml(st, true)}</li>`).join('')}</ul>
+            <ul class="s-steps-list">${v.steps.map(st => `<li>${stepBodyHTML(st, true)}</li>`).join('')}</ul>
           </div>
         </details>
       </article>
@@ -10088,7 +10206,7 @@ function renderQuizBankHTML() {
         </div>`;
         if (done) {
           const ok = picked === ansIdx;
-          body += `<div class="q-fb"><strong style="color:${ok ? 'var(--phase-eq)' : 'var(--phase-warn)'}">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</strong> · ${mathHtml(q.explain || '', false)}</div>`;
+          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>`;
         }
       } else if (q.type === 'fill') {
         const val = s.ans[q.id] !== undefined && s.ans[q.id] !== null ? s.ans[q.id] : '';
@@ -10099,15 +10217,15 @@ function renderQuizBankHTML() {
         </div>`;
         if (done) {
           const ok = evalFillAnswer(q, val);
-          body += `<div class="q-fb"><strong style="color:${ok ? 'var(--phase-eq)' : 'var(--phase-warn)'}">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</strong> · ${mathHtml(q.explain || '', false)}</div>`;
+          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</div>${stepBodyHTML(q.explain || '', false)}</div>`;
         }
       } else {
         const selfVal = s.self[q.id];
         body = `<details class="ex-step" style="margin-top:10px" ${selfVal ? 'open' : ''}>
           <summary>展开参考要点与解答思路（再点击下方自评归档）</summary>
           <div class="ex-step-body">
-            ${modelHtml ? `<div>${mathHtml(modelHtml, false)}</div>` : ''}
-            ${q.explain ? `<p style="margin:8px 0 0;color:var(--ink-muted)">${mathHtml(q.explain, false)}</p>` : ''}
+            ${modelHtml ? `<div>${stepBodyHTML(modelHtml, false)}</div>` : ''}
+            ${q.explain ? `<div style="margin-top:8px;color:var(--ink-muted)">${stepBodyHTML(q.explain, false)}</div>` : ''}
             <div style="display:flex;gap:8px;margin-top:10px">
               <button type="button" class="action-btn ${selfVal === 'ok' ? 'primary' : ''}" data-qself="${q.id}:ok">已掌握</button>
               <button type="button" class="action-btn" data-qself="${q.id}:wrong" style="${selfVal === 'wrong' ? 'border-color:var(--phase-warn);color:var(--phase-warn)' : ''}">记入错题本</button>
