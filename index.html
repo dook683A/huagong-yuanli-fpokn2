@@ -1132,6 +1132,43 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 .concept-hl{box-shadow:0 0 0 3px var(--accent,#0e5a8a),0 10px 26px rgba(14,90,138,.22)!important;border-color:var(--accent,#0e5a8a)!important}
 </style>
 
+
+<style id="v11-yuanli-fold-style">
+.ch-sec-hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0 10px;padding:9px 14px;border-radius:10px;background:var(--accent-soft,#e1eff8);border-left:4px solid var(--accent,#0e5a8a)}
+.ch-sec-hdr:first-child{margin-top:4px}
+.ch-sec-title{font-size:15px;font-weight:800;color:var(--ink,#0f1c2a);display:flex;align-items:center;gap:8px}
+.ch-sec-meta{font-size:12px;color:var(--ink-muted,#586d84);font-weight:600}
+.mother-group{margin-bottom:14px}
+.mother-group > .q-card{margin-bottom:0!important}
+.mother-group.has-dups > .q-card{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom-style:dashed}
+.dup-fold{border:1px solid var(--border,#d4dfea);border-top:none;border-radius:0 0 12px 12px;background:color-mix(in srgb,var(--accent,#0e5a8a) 5%,var(--surface-subtle,#edf2f7));overflow:hidden}
+.dup-fold[open]{background:color-mix(in srgb,var(--accent,#0e5a8a) 7%,var(--surface-subtle,#edf2f7))}
+.dup-fold-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 14px;font-size:12.5px;color:var(--ink,#0f1c2a);user-select:none;transition:background .14s}
+.dup-fold-sum::-webkit-details-marker{display:none}
+.dup-fold-sum:hover{background:color-mix(in srgb,var(--accent,#0e5a8a) 11%,transparent)}
+.dup-fold-left{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.dup-fold-cnt{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;background:var(--accent,#0e5a8a);color:#fff}
+.dup-fold-title{font-weight:700;color:var(--ink,#0f1c2a)}
+.dup-fold-meta{font-size:11.5px;color:var(--ink-muted,#586d84)}
+.dup-fold-cta{font-size:12px;font-weight:700;color:var(--accent-ink,#0b466c);white-space:nowrap}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta{font-size:0}
+.dup-fold[open] > .dup-fold-sum .dup-fold-cta::after{content:"收起 ▴";font-size:12px}
+.dup-fold:not([open]) > .dup-fold-sum .dup-fold-cta::after{content:" ▾"}
+.dup-fold-body{padding:10px 12px 12px 16px;border-top:1px dashed var(--border,#d4dfea);border-left:3px solid var(--accent,#0e5a8a);margin:0 10px 10px;border-radius:0 0 8px 8px;background:var(--surface,#fff)}
+.dup-fold-body .q-card{margin-bottom:10px;box-shadow:none}
+.dup-fold-body .q-card:last-child{margin-bottom:0}
+.prio-pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.35;margin-right:6px;vertical-align:middle}
+.prio-pill.p3{background:rgba(196,43,55,.12);color:#b91c1c;border:1px solid rgba(196,43,55,.30)}
+.prio-pill.p2{background:rgba(176,114,8,.12);color:#9a5b04;border:1px solid rgba(176,114,8,.28)}
+[data-theme="dark"] .prio-pill.p3{background:rgba(248,113,113,.16);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+[data-theme="dark"] .prio-pill.p2{background:rgba(251,191,36,.16);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+.fold-bar-tip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:10px;font-size:12.5px;background:var(--surface-subtle,#edf2f7);border:1px solid var(--border,#d4dfea);color:var(--ink-2,#334155)}
+@media (max-width:640px){
+  .dup-fold-body{padding:8px 8px 10px 10px;margin:0 6px 8px}
+  .ch-sec-hdr{padding:8px 10px}
+}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -10400,6 +10437,8 @@ const QUIZ_STATE = {
   status: 'all',
   hideExcluded: true,
   topicFilter: null,
+  fold: true,
+  prioSort: true,
   store: loadQuizStore(),
   mockStore: loadMockStore()
 };
@@ -10994,6 +11033,204 @@ function renderVariantTrainerHTML() {
 }
 
 /* ===== 视图 E：选择/填空专项自测与错题本 ===== */
+
+const YUANLI_FOLD_MAP = {"q-d-k1":{"gid":"yl_d_flow","title":"连续精馏全流程计算、全塔物料衡算与操作线（25 分核心 · 4 题）","gorder":0,"qpos":0},"q-d-k2":{"gid":"yl_d_flow","title":"连续精馏全流程计算、全塔物料衡算与操作线（25 分核心 · 4 题）","gorder":0,"qpos":1},"q-d-f3":{"gid":"yl_d_flow","title":"连续精馏全流程计算、全塔物料衡算与操作线（25 分核心 · 4 题）","gorder":0,"qpos":2},"q-d-f1":{"gid":"yl_d_flow","title":"连续精馏全流程计算、全塔物料衡算与操作线（25 分核心 · 4 题）","gorder":0,"qpos":3},"q-d-s2":{"gid":"yl_d_q","title":"进料热状态参数 q 定义、五类进料范围与 q 线（3 题同考）","gorder":1,"qpos":0},"q-d-c2":{"gid":"yl_d_q","title":"进料热状态参数 q 定义、五类进料范围与 q 线（3 题同考）","gorder":1,"qpos":1},"q-d-f4":{"gid":"yl_d_q","title":"进料热状态参数 q 定义、五类进料范围与 q 线（3 题同考）","gorder":1,"qpos":2},"q-d-s1":{"gid":"yl_d_r","title":"回流比 R、全回流极限与适宜回流比（2 题同考）","gorder":2,"qpos":0},"q-d-c3":{"gid":"yl_d_r","title":"回流比 R、全回流极限与适宜回流比（2 题同考）","gorder":2,"qpos":1},"q-d-s3":{"gid":"yl_d_eq","title":"相对挥发度 α、相平衡方程与 M-T 图解法步骤（3 题）","gorder":3,"qpos":0},"q-d-f2":{"gid":"yl_d_eq","title":"相对挥发度 α、相平衡方程与 M-T 图解法步骤（3 题）","gorder":3,"qpos":1},"q-d-c1":{"gid":"yl_d_eq","title":"相对挥发度 α、相平衡方程与 M-T 图解法步骤（3 题）","gorder":3,"qpos":2},"q-a-k1":{"gid":"yl_a_calc","title":"逆流填料塔设计计算（L/G_min、脱吸因数 S、N_OG、H_OG 与塔高 Z · 4 题）","gorder":4,"qpos":0},"q-a-k2":{"gid":"yl_a_calc","title":"逆流填料塔设计计算（L/G_min、脱吸因数 S、N_OG、H_OG 与塔高 Z · 4 题）","gorder":4,"qpos":1},"q-a-f2":{"gid":"yl_a_calc","title":"逆流填料塔设计计算（L/G_min、脱吸因数 S、N_OG、H_OG 与塔高 Z · 4 题）","gorder":4,"qpos":2},"q-a-f3":{"gid":"yl_a_calc","title":"逆流填料塔设计计算（L/G_min、脱吸因数 S、N_OG、H_OG 与塔高 Z · 4 题）","gorder":4,"qpos":3},"q-a-s2":{"gid":"yl_a_film","title":"双膜理论要点与气膜控制/液膜控制（4 题同考）","gorder":5,"qpos":0},"q-a-s1":{"gid":"yl_a_film","title":"双膜理论要点与气膜控制/液膜控制（4 题同考）","gorder":5,"qpos":1},"q-a-f4":{"gid":"yl_a_film","title":"双膜理论要点与气膜控制/液膜控制（4 题同考）","gorder":5,"qpos":2},"q-a-c1":{"gid":"yl_a_film","title":"双膜理论要点与气膜控制/液膜控制（4 题同考）","gorder":5,"qpos":3},"q-a-c2":{"gid":"yl_a_henry","title":"亨利定律与温压对 E、H、m 的影响（2 题同考）","gorder":6,"qpos":0},"q-a-f1":{"gid":"yl_a_henry","title":"亨利定律与温压对 E、H、m 的影响（2 题同考）","gorder":6,"qpos":1},"q-a-c3":{"gid":"yl_a_op","title":"逆流吸收操作线与吸收剂选择原则（2 题）","gorder":7,"qpos":0},"q-a-s3":{"gid":"yl_a_op","title":"逆流吸收操作线与吸收剂选择原则（2 题）","gorder":7,"qpos":1},"q-t-s2":{"gid":"yl_t_flood","title":"液泛机理、板式塔负荷性能图、压降与漏液/雾沫夹带（5 题同考）","gorder":8,"qpos":0},"q-t-c1":{"gid":"yl_t_flood","title":"液泛机理、板式塔负荷性能图、压降与漏液/雾沫夹带（5 题同考）","gorder":8,"qpos":1},"q-t-f1":{"gid":"yl_t_flood","title":"液泛机理、板式塔负荷性能图、压降与漏液/雾沫夹带（5 题同考）","gorder":8,"qpos":2},"q-t-f5":{"gid":"yl_t_flood","title":"液泛机理、板式塔负荷性能图、压降与漏液/雾沫夹带（5 题同考）","gorder":8,"qpos":3},"q-t-f2":{"gid":"yl_t_flood","title":"液泛机理、板式塔负荷性能图、压降与漏液/雾沫夹带（5 题同考）","gorder":8,"qpos":4},"q-t-c3":{"gid":"yl_t_pack","title":"填料塔载点、泛点气速与等板高度 HETP（3 题同考）","gorder":9,"qpos":0},"q-t-f3":{"gid":"yl_t_pack","title":"填料塔载点、泛点气速与等板高度 HETP（3 题同考）","gorder":9,"qpos":1},"q-t-f4":{"gid":"yl_t_pack","title":"填料塔载点、泛点气速与等板高度 HETP（3 题同考）","gorder":9,"qpos":2},"q-t-s1":{"gid":"yl_t_type","title":"泡罩/筛孔/浮阀塔板比较与板式塔/填料塔选型（3 题同考）","gorder":10,"qpos":0},"q-t-c2":{"gid":"yl_t_type","title":"泡罩/筛孔/浮阀塔板比较与板式塔/填料塔选型（3 题同考）","gorder":10,"qpos":1},"q-t-s3":{"gid":"yl_t_type","title":"泡罩/筛孔/浮阀塔板比较与板式塔/填料塔选型（3 题同考）","gorder":10,"qpos":2},"q-e-k1":{"gid":"yl_e_stage","title":"单级萃取解析/图解法与杠杆规则（10 分计算核心 · 4 题）","gorder":11,"qpos":0},"q-e-s2":{"gid":"yl_e_stage","title":"单级萃取解析/图解法与杠杆规则（10 分计算核心 · 4 题）","gorder":11,"qpos":1},"q-e-c3":{"gid":"yl_e_stage","title":"单级萃取解析/图解法与杠杆规则（10 分计算核心 · 4 题）","gorder":11,"qpos":2},"q-e-f2":{"gid":"yl_e_stage","title":"单级萃取解析/图解法与杠杆规则（10 分计算核心 · 4 题）","gorder":11,"qpos":3},"q-e-s3":{"gid":"yl_e_beta","title":"分配系数 k_A 与选择性系数 β 关系（3 题同考）","gorder":12,"qpos":0},"q-e-c1":{"gid":"yl_e_beta","title":"分配系数 k_A 与选择性系数 β 关系（3 题同考）","gorder":12,"qpos":1},"q-e-f1":{"gid":"yl_e_beta","title":"分配系数 k_A 与选择性系数 β 关系（3 题同考）","gorder":12,"qpos":2},"q-e-s1":{"gid":"yl_e_tri","title":"三元相图两相区、联结线与萃取剂选择原则（3 题）","gorder":13,"qpos":0},"q-e-c2":{"gid":"yl_e_tri","title":"三元相图两相区、联结线与萃取剂选择原则（3 题）","gorder":13,"qpos":1},"q-e-f3":{"gid":"yl_e_tri","title":"三元相图两相区、联结线与萃取剂选择原则（3 题）","gorder":13,"qpos":2},"q-y-k1":{"gid":"yl_y_bal","title":"干燥物料衡算（W、L、G_c）与湿基/干基含水量换算（10 分核心 · 4 题）","gorder":14,"qpos":0},"q-y-c1":{"gid":"yl_y_bal","title":"干燥物料衡算（W、L、G_c）与湿基/干基含水量换算（10 分核心 · 4 题）","gorder":14,"qpos":1},"q-y-f3":{"gid":"yl_y_bal","title":"干燥物料衡算（W、L、G_c）与湿基/干基含水量换算（10 分核心 · 4 题）","gorder":14,"qpos":2},"q-y-c2":{"gid":"yl_y_bal","title":"干燥物料衡算（W、L、G_c）与湿基/干基含水量换算（10 分核心 · 4 题）","gorder":14,"qpos":3},"q-y-s1":{"gid":"yl_y_air","title":"湿空气湿度 H、湿焓 I、三温度关系与 H–I 图五组线群（4 题同考）","gorder":15,"qpos":0},"q-y-c3":{"gid":"yl_y_air","title":"湿空气湿度 H、湿焓 I、三温度关系与 H–I 图五组线群（4 题同考）","gorder":15,"qpos":1},"q-y-f1":{"gid":"yl_y_air","title":"湿空气湿度 H、湿焓 I、三温度关系与 H–I 图五组线群（4 题同考）","gorder":15,"qpos":2},"q-y-f2":{"gid":"yl_y_air","title":"湿空气湿度 H、湿焓 I、三温度关系与 H–I 图五组线群（4 题同考）","gorder":15,"qpos":3},"q-y-s2":{"gid":"yl_y_eq","title":"平衡水分/自由水分、结合/非结合水分与 φ 对 X* 影响（2 题同考）","gorder":16,"qpos":0},"q-y-f4":{"gid":"yl_y_eq","title":"平衡水分/自由水分、结合/非结合水分与 φ 对 X* 影响（2 题同考）","gorder":16,"qpos":1},"q-y-s3":{"gid":"yl_y_rate","title":"恒速/降速干燥速率曲线与临界含水量（标注不考参考）","gorder":17,"qpos":0}};
+const YUANLI_OPEN_FOLDS = {};
+const YUANLI_CH_ORDER = { dist: 1, abs: 2, tower: 3, ext: 4, dry: 5 };
+function yuanliPrioInfo(q) {
+  var score = 0, tier = 1;
+  if (q.type === 'calc') { score += 55; tier = 3; }
+  else if (q.type === 'short') { score += 36; tier = 2; }
+  else if (q.type === 'fill') { score += 22; tier = 2; }
+  else { score += 18; }
+  var gm = YUANLI_FOLD_MAP[q.id];
+  if (gm) {
+    score += Math.max(0, 12 - gm.qpos * 3);
+    if (gm.qpos === 0 && (q.type === 'calc' || q.type === 'short')) tier = 3;
+  }
+  if (q.excluded) { score -= 40; tier = 1; }
+  // Core high-score topics get explicit boost
+  if (gm && (gm.gid === 'yl_d_flow' || gm.gid === 'yl_d_q' || gm.gid === 'yl_a_calc' || gm.gid === 'yl_a_film' || gm.gid === 'yl_t_flood' || gm.gid === 'yl_e_stage' || gm.gid === 'yl_y_bal')) {
+    score += 12;
+    if (gm.qpos === 0) tier = 3;
+  }
+  return { tier: tier, score: score };
+}
+function yuanliPrioBadge(q) {
+  var p = yuanliPrioInfo(q);
+  if (p.tier === 3) return '<span class="prio-pill p3">🔥 本章必考</span>';
+  if (p.tier === 2) return '<span class="prio-pill p2">⭐ 高频重点</span>';
+  return '';
+}
+function yuanliFoldTypeSummary(dups) {
+  var c = { calc: 0, short: 0, fill: 0, choice: 0 };
+  dups.forEach(function (q) { c[q.type] = (c[q.type] || 0) + 1; });
+  var parts = [];
+  if (c.calc) parts.push('计算 ' + c.calc);
+  if (c.short) parts.push('简答 ' + c.short);
+  if (c.fill) parts.push('填空 ' + c.fill);
+  if (c.choice) parts.push('选择 ' + c.choice);
+  return parts.join(' · ');
+}
+function renderSingleYuanliQuizCard(q, i, s) {
+  const chName = WORKBENCH_CH_MAP[q.ch] ? WORKBENCH_CH_MAP[q.ch].short : '';
+  const fav = !!s.fav[q.id];
+  const stemHtml = q.q || q.stem || '';
+  const ansIdx = q.ans !== undefined ? q.ans : q.answer;
+  const srcs = q.sources || q.src || [];
+  const fIds = inferQuizFormulas(q);
+  const fillRef = Array.isArray(q.answers) && q.answers.length ? q.answers[0] : (q.answer || '');
+  const modelHtml = q.model || q.answer || '';
+  let body = '';
+
+  if (q.type === 'choice') {
+    const picked = s.ans[q.id];
+    const done = picked !== undefined;
+    body = `<div class="q-opts">
+      ${(q.options || []).map((opt, idx) => {
+        let cls = 'q-opt';
+        if (done) {
+          if (idx === ansIdx) cls += ' correct';
+          else if (idx === picked) cls += ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-qchoice="${q.id}:${idx}"><strong>${String.fromCharCode(65 + idx)}.</strong> ${mathHtml(opt, false)}</button>`;
+      }).join('')}
+    </div>`;
+    if (done) {
+      const ok = picked === ansIdx;
+      body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
+    }
+  } else if (q.type === 'fill') {
+    const val = s.ans[q.id] !== undefined && s.ans[q.id] !== null ? s.ans[q.id] : '';
+    const done = s.ans[q.id] !== undefined;
+    body = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+      <input type="text" class="search-input" id="fill-${q.id}" value="${esc(val)}" placeholder="输入答案后点击判分">
+      <button type="button" class="action-btn primary" data-qfill="${q.id}">提交判分</button>
+    </div>`;
+    if (done) {
+      const ok = evalFillAnswer(q, val);
+      body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
+    }
+  } else {
+    const selfVal = s.self[q.id];
+    body = `<details class="ex-step" style="margin-top:10px" ${selfVal ? 'open' : ''}>
+      <summary>展开参考要点与解答思路（再点击下方自评归档）</summary>
+      <div class="ex-step-body">
+        ${modelHtml ? `<div>${annotateFormulaVars(stepBodyHTML(modelHtml, false), q.ch)}</div>` : ''}
+        ${q.explain ? `<div style="margin-top:8px;color:var(--ink-muted)">${annotateFormulaVars(stepBodyHTML(q.explain, false), q.ch)}</div>` : ''}
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button type="button" class="action-btn ${selfVal === 'ok' ? 'primary' : ''}" data-qself="${q.id}:ok">已掌握</button>
+          <button type="button" class="action-btn" data-qself="${q.id}:wrong" style="${selfVal === 'wrong' ? 'border-color:var(--phase-warn);color:var(--phase-warn)' : ''}">记入错题本</button>
+        </div>
+      </div>
+    </details>`;
+  }
+
+  return `<article class="q-card" id="yl-qcard-${esc(q.id)}">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <div style="font-size:var(--text-sm);font-weight:700;color:var(--ink-muted)">
+        ${yuanliPrioBadge(q)}第 ${i + 1} 题 · ${esc(chName)} · ${esc(QTYPE_LABELS[q.type] || q.type)}
+        ${q.excluded ? `<span style="color:var(--phase-warn);margin-left:6px">[已标不考]</span>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+        ${renderSrcLinks(srcs)}
+        <button type="button" class="action-btn" style="padding:3px 9px" data-qfav="${q.id}">${fav ? '已收藏 ★' : '收藏 ☆'}</button>
+      </div>
+    </div>
+    <div style="font-size:var(--text-body);font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(stemHtml, false), q.ch)}</div>
+    ${body}
+    <div class="formula-link-row" style="margin-top:8px">
+      <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
+    </div>
+  </article>`;
+}
+function renderYuanliQuizBankBody(rawFiltered, s) {
+  if (!rawFiltered.length) {
+    return '<div class="panel panel-pad" style="color:var(--ink-muted)">当前筛选条件下没有题目，请切换筛选按钮。</div>';
+  }
+  const origIdx = {};
+  QUIZ.forEach(function (q, i) { origIdx[q.id] = i; });
+  const list = rawFiltered.slice().sort(function (a, b) {
+    const ca = YUANLI_CH_ORDER[a.ch] || 99;
+    const cb = YUANLI_CH_ORDER[b.ch] || 99;
+    if (ca !== cb) return ca - cb;
+    if (QUIZ_STATE.prioSort) {
+      const pa = yuanliPrioInfo(a).score;
+      const pb = yuanliPrioInfo(b).score;
+      if (pa !== pb) return pb - pa;
+    }
+    return origIdx[a.id] - origIdx[b.id];
+  });
+  const showChHdr = (QUIZ_STATE.ch === 'all' && !QUIZ_STATE.topicFilter);
+  if (!QUIZ_STATE.fold) {
+    let lastCh = '', parts = [];
+    list.forEach(function (q, idx) {
+      if (showChHdr && q.ch !== lastCh) {
+        lastCh = q.ch;
+        const chObj = WORKBENCH_CH_MAP[lastCh];
+        const chCnt = list.filter(function (x) { return x.ch === lastCh; }).length;
+        parts.push('<div class="ch-sec-hdr"><span class="ch-sec-title">📘 ' + esc(chObj ? chObj.short : lastCh) + '</span><span class="ch-sec-meta">共 ' + chCnt + ' 题' + (QUIZ_STATE.prioSort ? ' · 重点已排前' : '') + '</span></div>');
+      }
+      parts.push(renderSingleYuanliQuizCard(q, idx, s));
+    });
+    return parts.join('');
+  }
+  const gMap = {}, groups = [];
+  list.forEach(function (q) {
+    const meta = YUANLI_FOLD_MAP[q.id];
+    const gid = meta ? meta.gid : ('solo_' + q.id);
+    if (!gMap[gid]) {
+      gMap[gid] = { gid: gid, ch: q.ch, title: meta ? meta.title : '', items: [] };
+      groups.push(gMap[gid]);
+    }
+    gMap[gid].items.push(q);
+  });
+  groups.sort(function (a, b) {
+    const ca = YUANLI_CH_ORDER[a.ch] || 99;
+    const cb = YUANLI_CH_ORDER[b.ch] || 99;
+    if (ca !== cb) return ca - cb;
+    if (QUIZ_STATE.prioSort) {
+      const pa = yuanliPrioInfo(a.items[0]).score;
+      const pb = yuanliPrioInfo(b.items[0]).score;
+      if (pa !== pb) return pb - pa;
+      if (b.items.length !== a.items.length) return b.items.length - a.items.length;
+    }
+    return 0;
+  });
+  const foldedCnt = list.length - groups.length;
+  const out = [];
+  if (foldedCnt > 0) {
+    out.push('<div class="fold-bar-tip"><span>📦 <b>同考法母题折叠已开启</b>：已将 ' + list.length + ' 题精简为 <b>' + groups.length + ' 组母题</b>（折叠 ' + foldedCnt + ' 道同考法重复题），每章计算与必考重点排最前。</span><button type="button" class="action-btn" data-qfold="1">展开全部 ' + list.length + ' 题</button></div>');
+  }
+  let lastCh = '', dispIdx = 0;
+  groups.forEach(function (g) {
+    if (showChHdr && g.ch !== lastCh) {
+      lastCh = g.ch;
+      const chObj = WORKBENCH_CH_MAP[lastCh];
+      const chGs = groups.filter(function (x) { return x.ch === lastCh; });
+      const chQs = chGs.reduce(function (acc, x) { return acc + x.items.length; }, 0);
+      out.push('<div class="ch-sec-hdr"><span class="ch-sec-title">📘 ' + esc(chObj ? chObj.short : lastCh) + '</span><span class="ch-sec-meta">' + chGs.length + ' 组母题（原 ' + chQs + ' 题）' + (QUIZ_STATE.prioSort ? ' · 重点必考排最前' : '') + '</span></div>');
+    }
+    const lead = g.items[0], dups = g.items.slice(1);
+    const leadHtml = renderSingleYuanliQuizCard(lead, dispIdx++, s);
+    if (!dups.length) {
+      out.push('<div class="mother-group">' + leadHtml + '</div>');
+    } else {
+      const doneDup = dups.filter(function (x) { return getQuizStatus(x) !== 'todo'; }).length;
+      const isOpen = !!YUANLI_OPEN_FOLDS[g.gid];
+      out.push('<div class="mother-group has-dups">' + leadHtml +
+        '<details class="dup-fold" data-yl-fold-gid="' + esc(g.gid) + '"' + (isOpen ? ' open' : '') + '>' +
+        '<summary class="dup-fold-sum"><span class="dup-fold-left"><span class="dup-fold-cnt">同考法 +' + dups.length + ' 题</span>' +
+        '<span class="dup-fold-title">' + esc(g.title) + '</span>' +
+        '<span class="dup-fold-meta">（含 ' + esc(yuanliFoldTypeSummary(dups)) + ' · 已做 ' + doneDup + '/' + dups.length + '）</span></span>' +
+        '<span class="dup-fold-cta">展开对比</span></summary>' +
+        '<div class="dup-fold-body">' + dups.map(function (dq, di) { return renderSingleYuanliQuizCard(dq, di, s); }).join('') + '</div>' +
+        '</details></div>');
+    }
+  });
+  return out.join('');
+}
+
 function renderQuizBankHTML() {
   const s = QUIZ_STATE.store;
   const allActive = QUIZ.filter(q => !(QUIZ_STATE.hideExcluded && q.excluded));
@@ -11038,6 +11275,8 @@ function renderQuizBankHTML() {
         <input type="checkbox" id="chkHideExclQuiz" ${QUIZ_STATE.hideExcluded ? 'checked' : ''} style="accent-color:var(--accent)">
         隐藏已确认不考题目
       </label>
+      <button type="button" class="action-btn ${QUIZ_STATE.fold ? 'primary' : ''}" data-qfold="1">${QUIZ_STATE.fold ? '📦 已按母题折叠' : '📄 已展开全部'}</button>
+      <button type="button" class="action-btn ${QUIZ_STATE.prioSort ? 'primary' : ''}" data-qprio="1">${QUIZ_STATE.prioSort ? '🔥 重点已置顶' : '🔢 原题序'}</button>
       <button type="button" class="action-btn" id="btnResetQuiz">重置记录</button>
     </div>
 
@@ -11060,78 +11299,7 @@ function renderQuizBankHTML() {
     })() : ''}
     <p style="font-size:var(--text-sm);color:var(--ink-muted);margin:0 0 12px">已做 ${doneCnt}/${allActive.length} · 掌握 ${okCnt} · 错题 ${wrongCnt}（提示：大题建议优先刷上方「完整大题总库」与「全真模拟卷」，无需额外刷过多杂题）</p>
 
-    ${filtered.length ? filtered.map((q, i) => {
-      const chName = WORKBENCH_CH_MAP[q.ch] ? WORKBENCH_CH_MAP[q.ch].short : '';
-      const fav = !!s.fav[q.id];
-      const stemHtml = q.q || q.stem || '';
-      const ansIdx = q.ans !== undefined ? q.ans : q.answer;
-      const srcs = q.sources || q.src || [];
-      const fIds = inferQuizFormulas(q);
-      const fillRef = Array.isArray(q.answers) && q.answers.length ? q.answers[0] : (q.answer || '');
-      const modelHtml = q.model || q.answer || '';
-      let body = '';
-
-      if (q.type === 'choice') {
-        const picked = s.ans[q.id];
-        const done = picked !== undefined;
-        body = `<div class="q-opts">
-          ${(q.options || []).map((opt, idx) => {
-            let cls = 'q-opt';
-            if (done) {
-              if (idx === ansIdx) cls += ' correct';
-              else if (idx === picked) cls += ' wrong';
-            }
-            return `<button type="button" class="${cls}" data-qchoice="${q.id}:${idx}"><strong>${String.fromCharCode(65 + idx)}.</strong> ${mathHtml(opt, false)}</button>`;
-          }).join('')}
-        </div>`;
-        if (done) {
-          const ok = picked === ansIdx;
-          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '回答正确' : `正确答案：${String.fromCharCode(65 + ansIdx)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
-        }
-      } else if (q.type === 'fill') {
-        const val = s.ans[q.id] !== undefined && s.ans[q.id] !== null ? s.ans[q.id] : '';
-        const done = s.ans[q.id] !== undefined;
-        body = `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-          <input type="text" class="search-input" id="fill-${q.id}" value="${esc(val)}" placeholder="输入答案后点击判分">
-          <button type="button" class="action-btn primary" data-qfill="${q.id}">提交判分</button>
-        </div>`;
-        if (done) {
-          const ok = evalFillAnswer(q, val);
-          body += `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '判分通过' : `参考答案：${esc(fillRef)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>`;
-        }
-      } else {
-        const selfVal = s.self[q.id];
-        body = `<details class="ex-step" style="margin-top:10px" ${selfVal ? 'open' : ''}>
-          <summary>展开参考要点与解答思路（再点击下方自评归档）</summary>
-          <div class="ex-step-body">
-            ${modelHtml ? `<div>${annotateFormulaVars(stepBodyHTML(modelHtml, false), q.ch)}</div>` : ''}
-            ${q.explain ? `<div style="margin-top:8px;color:var(--ink-muted)">${annotateFormulaVars(stepBodyHTML(q.explain, false), q.ch)}</div>` : ''}
-            <div style="display:flex;gap:8px;margin-top:10px">
-              <button type="button" class="action-btn ${selfVal === 'ok' ? 'primary' : ''}" data-qself="${q.id}:ok">已掌握</button>
-              <button type="button" class="action-btn" data-qself="${q.id}:wrong" style="${selfVal === 'wrong' ? 'border-color:var(--phase-warn);color:var(--phase-warn)' : ''}">记入错题本</button>
-            </div>
-          </div>
-        </details>`;
-      }
-
-      return `<article class="q-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px">
-          <div style="font-size:var(--text-sm);font-weight:700;color:var(--ink-muted)">
-            第 ${i + 1} 题 · ${esc(chName)} · ${esc(QTYPE_LABELS[q.type] || q.type)}
-            ${q.excluded ? `<span style="color:var(--phase-warn);margin-left:6px">[已标不考]</span>` : ''}
-          </div>
-          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-            ${renderSrcLinks(srcs)}
-            <button type="button" class="action-btn" style="padding:3px 9px" data-qfav="${q.id}">${fav ? '已收藏 ★' : '收藏 ☆'}</button>
-          </div>
-        </div>
-        <div style="font-size:var(--text-body);font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(stemHtml, false), q.ch)}</div>
-        ${body}
-        <div class="formula-link-row" style="margin-top:8px">
-          <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
-        </div>
-      </article>`;
-    }).join('') : `<div class="panel panel-pad" style="color:var(--ink-muted)">当前筛选条件下没有题目，请切换筛选按钮。</div>`}
+    ${renderYuanliQuizBankBody(filtered, s)}
   `;
 }
 
@@ -11890,6 +12058,10 @@ function bindGlobalEvents() {
     }
 
     // ---- Quiz Interactions ----
+    const ylFoldSum = t.closest('details.dup-fold > summary');
+    if (ylFoldSum) { const _d = ylFoldSum.parentElement; const _g = _d && _d.getAttribute('data-yl-fold-gid'); if (_g) setTimeout(() => { YUANLI_OPEN_FOLDS[_g] = _d.open; }, 0); return; }
+    if (t.closest('[data-qfold]')) { QUIZ_STATE.fold = !QUIZ_STATE.fold; renderApp(true); return; }
+    if (t.closest('[data-qprio]')) { QUIZ_STATE.prioSort = !QUIZ_STATE.prioSort; renderApp(true); return; }
     const qch = t.closest('[data-qch]');
     if (qch) { QUIZ_STATE.ch = qch.dataset.qch; renderApp(true); return; }
     const qty = t.closest('[data-qtype]');
