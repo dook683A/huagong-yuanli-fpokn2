@@ -1112,6 +1112,26 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 }
 
 </style>
+
+<style id="v10-yuanli-klinks-style">
+.klink-bar{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px;padding:7px 10px;border-radius:9px;background:var(--surface-subtle,#edf2f7);border:1px solid var(--border,#d4dfea)}
+.klink-lbl{font-size:11.5px;font-weight:800;color:var(--ink-muted,#586d84);margin-right:2px;white-space:nowrap}
+.klink-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid transparent;cursor:pointer;line-height:1.35;transition:transform .12s,filter .12s;text-decoration:none}
+.klink-chip:hover{transform:translateY(-1px);filter:brightness(.95)}
+.klink-chip.kl-c{background:rgba(196,43,55,.09);border-color:rgba(196,43,55,.28);color:var(--phase-warn,#c42b37)}
+.klink-chip.kl-f{background:rgba(14,90,138,.09);border-color:rgba(14,90,138,.28);color:var(--accent-ink,#0b466c)}
+.klink-chip.kl-q{background:rgba(12,130,99,.10);border-color:rgba(12,130,99,.30);color:var(--phase-eq,#0c8263)}
+.klink-chip.kl-b{background:rgba(176,114,8,.10);border-color:rgba(176,114,8,.30);color:var(--phase-op,#b07208)}
+[data-theme="dark"] .klink-chip.kl-c{background:rgba(242,104,115,.16);border-color:rgba(242,104,115,.36);color:#fda4af}
+[data-theme="dark"] .klink-chip.kl-f{background:rgba(76,168,235,.16);border-color:rgba(76,168,235,.36);color:#93c5fd}
+[data-theme="dark"] .klink-chip.kl-q{background:rgba(50,207,164,.15);border-color:rgba(50,207,164,.36);color:#6ee7b7}
+[data-theme="dark"] .klink-chip.kl-b{background:rgba(242,181,68,.16);border-color:rgba(242,181,68,.36);color:#fcd34d}
+.topic-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 14px;margin-bottom:14px;border-radius:12px;background:var(--accent-soft,#e1eff8);border:1.5px solid var(--accent,#0e5a8a)}
+.topic-banner-main{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.topic-banner-title{font-size:14px;color:var(--ink,#0f1c2a)}
+.concept-hl{box-shadow:0 0 0 3px var(--accent,#0e5a8a),0 10px 26px rgba(14,90,138,.22)!important;border-color:var(--accent,#0e5a8a)!important}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -10141,14 +10161,19 @@ function renderFormulaPanel(chId) {
                 <div class="f-src-cap"><strong>原图出处（${(f.src || []).length} 张）</strong><span>点缩略图看整页大图</span></div>
                 ${renderSrcThumbs(f.src)}
               </div>
-              ${linkedProblems.length ? `
-                <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-                  <span style="font-size:12px;color:var(--ink-muted);font-weight:700">关联大题：</span>
-                  ${linkedProblems.slice(0, 3).map((mb, mi) => `
-                    <button type="button" class="src-link" data-go-bigbank="${mb.id}">母题${mi + 1} →</button>
-                  `).join('')}
-                </div>
-              ` : ''}
+              ${(() => {
+                const kg = typeof getYuanliKG === 'function' ? getYuanliKG() : null;
+                const fm = kg && kg.fMeta[f.id];
+                const qCnt = fm ? fm.qids.length : 0;
+                const cList = fm ? fm.cids.slice(0, 2).map(cid => kg.cMeta[cid]).filter(Boolean) : [];
+                if (!linkedProblems.length && !qCnt && !cList.length) return '';
+                return `<div class="klink-bar" style="width:100%;margin-top:4px">
+                  <span class="klink-lbl">🔗 题点联动</span>
+                  ${qCnt ? `<button type="button" class="klink-chip kl-q" data-go-qtopic="formula:${esc(chId)}:${esc(f.id)}">📝 专项刷自测（${qCnt} 题）</button>` : ''}
+                  ${cList.map(cm => `<button type="button" class="klink-chip kl-c" data-jump-concept="${esc(cm.ch)}:${esc(cm.id)}">🚩 考点 ${esc(cm.num)} · ${esc(cm.short)}</button>`).join('')}
+                  ${linkedProblems.slice(0, 3).map((mb, mi) => `<button type="button" class="klink-chip kl-b" data-go-bigbank="${mb.id}">⭐ 关联母题${mi + 1} →</button>`).join('')}
+                </div>`;
+              })()}
             </div>
           </article>
         `;
@@ -10257,10 +10282,22 @@ function renderChapterConcepts(chId, showExcluded) {
       const srcs = c.sources || c.src || [];
       const fList = Array.isArray(c.formulas) ? c.formulas : (c.formula ? [c.formula] : []);
       const pitfalls = Array.isArray(c.pitfalls) ? c.pitfalls : (c.pitfall ? [c.pitfall] : []);
+      const kg = (!showExcluded && typeof getYuanliKG === 'function') ? getYuanliKG() : null;
+      const cm = kg && kg.cMeta[c.id];
+      const kBar = (cm && (cm.qids.length || cm.fids.length || cm.bigIds.length)) ? `
+        <div class="klink-bar">
+          <span class="klink-lbl">🔗 考点连题</span>
+          ${cm.qids.length ? `<button type="button" class="klink-chip kl-q" data-go-qtopic="concept:${esc(c.ch)}:${esc(c.id)}">📝 专项刷本考点（${cm.qids.length} 题）</button>` : ''}
+          ${cm.fids.slice(0, 2).map(fid => {
+            const fm = kg.fMeta[fid];
+            return fm ? `<button type="button" class="klink-chip kl-f" data-jump-formula="${esc(fm.ch)}:${esc(fid)}">✍️ ${esc(fm.name.slice(0, 14))}</button>` : '';
+          }).join('')}
+          ${cm.bigIds.slice(0, 2).map((bid, bi) => `<button type="button" class="klink-chip kl-b" data-go-bigbank="${esc(bid)}">⭐ 关联大题${bi + 1} →</button>`).join('')}
+        </div>` : '';
       return `
-      <details class="concept-item">
+      <details class="concept-item" id="concept-${esc(c.id)}">
         <summary>
-          <span>${esc(c.num)} · ${esc(c.title)}</span>
+          <span>${esc(c.num)} · ${esc(c.title)}${cm && cm.qids.length ? `<span class="tag-pill subtle" style="margin-left:8px;font-size:11px">连题 ${cm.qids.length}</span>` : ''}</span>
           <span style="display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap">${renderSrcLinks(srcs)}</span>
         </summary>
         <div class="concept-body">
@@ -10269,6 +10306,7 @@ function renderChapterConcepts(chId, showExcluded) {
           <div>${mathHtml(c.body || '', false)}</div>
           ${fList.length ? `<div class="deriv-eq" style="margin-top:10px">${mathHtml(fList.join(''), false)}</div>` : ''}
           ${pitfalls.length ? `<div class="ex-pitfall"><div style="font-weight:700;margin-bottom:2px">易错提醒</div>${pitfalls.length === 1 ? stepBodyHTML(pitfalls[0], false) : `<ul class="s-steps-list" style="margin:4px 0 0">${pitfalls.map(p => `<li>${stepBodyHTML(p, false)}</li>`).join('')}</ul>`}</div>` : ''}
+          ${kBar}
         </div>
       </details>
     `;
@@ -10361,6 +10399,7 @@ const QUIZ_STATE = {
   type: 'all',
   status: 'all',
   hideExcluded: true,
+  topicFilter: null,
   store: loadQuizStore(),
   mockStore: loadMockStore()
 };
@@ -10431,6 +10470,106 @@ function inferQuizFormulas(q) {
   }
   return out.slice(0, 3);
 }
+
+/* ===== V10 化工原理：必考考点(CONCEPTS) ↔ 24条公式 ↔ 56自测题 ↔ 11母题四向图谱 ===== */
+var YUANLI_KG_CACHE = null;
+function getYuanliKG() {
+  if (YUANLI_KG_CACHE) return YUANLI_KG_CACHE;
+  var cMeta = {}; // cid -> { id, ch, num, title, short, fids:[], qids:[], bigIds:[] }
+  var fMeta = {}; // fid -> { id, ch, name, cids:[], qids:[], bigIds:[] }
+  var CF_MAP = {
+    'dist-1': ['dist-f1', 'dist-f2'], 'dist-2': ['dist-f1'], 'dist-3': ['dist-f2'],
+    'dist-4': ['dist-f8'], 'dist-5': ['dist-f6', 'dist-f3'], 'dist-6': ['dist-f3'],
+    'dist-7': ['dist-f6'], 'dist-8': ['dist-f4', 'dist-f6'], 'dist-9': ['dist-f6', 'dist-f2'],
+    'dist-10': ['dist-f5', 'dist-f8'], 'dist-11': ['dist-f7'],
+    'abs-1': ['abs-f1', 'abs-f3'], 'abs-2': ['abs-f1'], 'abs-3': ['abs-f1'], 'abs-4': ['abs-f2'], 'abs-5': ['abs-f2'],
+    'abs-6': ['abs-f3'], 'abs-7': ['abs-f4'], 'abs-8': ['abs-f5'], 'abs-9': ['abs-f6'], 'abs-10': ['abs-f3', 'abs-f6'],
+    'tower-1': ['tw-f1'], 'tower-2': ['tw-f1'], 'tower-3': ['tw-f1'], 'tower-4': ['tw-f1'],
+    'tower-5': ['tw-f2'], 'tower-6': ['tw-f2'], 'tower-7': ['tw-f2', 'tw-f1'],
+    'ext-1': ['ext-f1', 'ext-f4'], 'ext-2': ['ext-f1'], 'ext-3': ['ext-f1'], 'ext-4': ['ext-f4'],
+    'ext-5': ['ext-f2', 'ext-f3'], 'ext-6': ['ext-f1', 'ext-f3'], 'ext-7': ['ext-f4'],
+    'dry-1': ['dry-f1', 'dry-f3'], 'dry-2': ['dry-f1'], 'dry-3': ['dry-f2'], 'dry-4': ['dry-f1', 'dry-f2'],
+    'dry-5': ['dry-f2'], 'dry-6': ['dry-f3'], 'dry-7': ['dry-f4'], 'dry-8': ['dry-f2', 'dry-f4'],
+    'dry-9': ['dry-f3'], 'dry-10': ['dry-f3', 'dry-f4'], 'dry-11': ['dry-f4']
+  };
+  function pushUniq(arr, v) { if (v && arr.indexOf(v) === -1) arr.push(v); }
+  function shortLbl(s, maxLen) {
+    var t = String(s || '').replace(/（[^）]*）/g, '').trim();
+    return t.length > maxLen ? t.slice(0, maxLen) + '…' : t;
+  }
+
+  Object.keys(FORMULA_BOOK || {}).forEach(function (ch) {
+    (FORMULA_BOOK[ch] || []).forEach(function (f) {
+      fMeta[f.id] = { id: f.id, ch: ch, name: f.name, cids: [], qids: [], bigIds: [] };
+    });
+  });
+
+  (CONCEPTS || []).forEach(function (c) {
+    if (!c || !c.id || c.excluded) return;
+    cMeta[c.id] = { id: c.id, ch: c.ch, num: c.num || '', title: c.title || c.id, short: shortLbl(c.title || c.id, 15), fids: [], qids: [], bigIds: [] };
+    (CF_MAP[c.id] || []).forEach(function (fid) {
+      if (fMeta[fid]) {
+        pushUniq(cMeta[c.id].fids, fid);
+        pushUniq(fMeta[fid].cids, c.id);
+      }
+    });
+  });
+
+  (MERGED_BIG_PROBLEMS || []).forEach(function (mb) {
+    (mb.formulaIds || []).forEach(function (fid) {
+      if (fMeta[fid]) {
+        pushUniq(fMeta[fid].bigIds, mb.id);
+        fMeta[fid].cids.forEach(function (cid) { if (cMeta[cid]) pushUniq(cMeta[cid].bigIds, mb.id); });
+      }
+    });
+  });
+
+  (QUIZ || []).forEach(function (q) {
+    if (q.excluded) return;
+    var fIds = inferQuizFormulas(q);
+    fIds.forEach(function (fid) {
+      if (fMeta[fid]) {
+        pushUniq(fMeta[fid].qids, q.id);
+        fMeta[fid].cids.forEach(function (cid) { if (cMeta[cid]) pushUniq(cMeta[cid].qids, q.id); });
+      }
+    });
+  });
+
+  // Fallback so every active concept/formula has chapter practice questions
+  Object.keys(fMeta).forEach(function (fid) {
+    if (!fMeta[fid].qids.length) {
+      (QUIZ || []).forEach(function (q) {
+        if (!q.excluded && q.ch === fMeta[fid].ch && fMeta[fid].qids.length < 4) pushUniq(fMeta[fid].qids, q.id);
+      });
+    }
+  });
+  Object.keys(cMeta).forEach(function (cid) {
+    if (!cMeta[cid].qids.length) {
+      cMeta[cid].fids.forEach(function (fid) {
+        (fMeta[fid] ? fMeta[fid].qids : []).forEach(function (qid) { pushUniq(cMeta[cid].qids, qid); });
+      });
+    }
+  });
+
+  YUANLI_KG_CACHE = { cMeta: cMeta, fMeta: fMeta };
+  return YUANLI_KG_CACHE;
+}
+
+function renderConceptChipsForFormulas(fIds) {
+  var kg = getYuanliKG();
+  var cids = [];
+  (fIds || []).forEach(function (fid) {
+    var fm = kg.fMeta[fid];
+    if (fm && fm.cids.length) {
+      fm.cids.slice(0, 2).forEach(function (cid) { if (cids.indexOf(cid) === -1) cids.push(cid); });
+    }
+  });
+  return cids.slice(0, 2).map(function (cid) {
+    var cm = kg.cMeta[cid];
+    return cm ? `<button type="button" class="klink-chip kl-c" data-jump-concept="${esc(cm.ch)}:${esc(cm.id)}" title="${esc('查看必考考点 ' + cm.num + '：' + cm.title)}">🚩 考点 ${esc(cm.num)} · ${esc(cm.short)}</button>` : '';
+  }).join('');
+}
+
 
 function normFillAnswer(s) {
   return String(s || '').trim().toLowerCase()
@@ -10532,8 +10671,8 @@ function renderBigBankHTML() {
           <div class="playbook-tip"><strong>通用套路口诀：</strong>${annotateFormulaVars(mathHtml(mb.patternNote, true), mb.ch)}</div>
 
           <div class="formula-link-row">
-            <span class="formula-link-lbl">调用公式（点击看符号与原图）：</span>
-            ${renderFormulaChips(mb.formulaIds, false)}
+            <span class="formula-link-lbl">关联考点与调用公式：</span>
+            ${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(mb.formulaIds) : ''}${renderFormulaChips(mb.formulaIds, false)}
           </div>
 
           <div class="variant-grid">
@@ -10709,7 +10848,7 @@ function renderMockPaperHTML() {
         </div>
         ${done ? `<div class="step-explain-box ${picked === q.ans ? 'ok' : 'bad'}"><div class="step-explain-head">${picked === q.ans ? '正确（+2 分）' : `正确答案：${String.fromCharCode(65 + q.ans)}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
-          <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
+          <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
         </div>
       </article>`;
     }).join('')}
@@ -10729,7 +10868,7 @@ function renderMockPaperHTML() {
         </div>
         ${done ? `<div class="step-explain-box ${ok ? 'ok' : 'bad'}"><div class="step-explain-head">${ok ? '正确（+1 分）' : `参考答案：${esc(q.answers[0])}`}</div>${annotateFormulaVars(stepBodyHTML(q.explain || '', false), q.ch)}</div>` : ''}
         <div class="formula-link-row" style="margin-top:8px">
-          <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
+          <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
         </div>
       </article>`;
     }).join('')}
@@ -10755,7 +10894,7 @@ function renderMockPaperHTML() {
           </div>
         </details>
         <div class="formula-link-row" style="margin-top:8px">
-          <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
+          <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
         </div>
       </article>`;
     }).join('')}
@@ -10858,7 +10997,10 @@ function renderVariantTrainerHTML() {
 function renderQuizBankHTML() {
   const s = QUIZ_STATE.store;
   const allActive = QUIZ.filter(q => !(QUIZ_STATE.hideExcluded && q.excluded));
+  const tf = QUIZ_STATE.topicFilter;
+  const tfSet = (tf && Array.isArray(tf.qids)) ? new Set(tf.qids) : null;
   const filtered = allActive.filter(q => {
+    if (tfSet && !tfSet.has(q.id)) return false;
     if (QUIZ_STATE.ch !== 'all' && q.ch !== QUIZ_STATE.ch) return false;
     if (QUIZ_STATE.type !== 'all' && q.type !== QUIZ_STATE.type) return false;
     const st = getQuizStatus(q);
@@ -10899,6 +11041,23 @@ function renderQuizBankHTML() {
       <button type="button" class="action-btn" id="btnResetQuiz">重置记录</button>
     </div>
 
+    ${tf ? (() => {
+      const doneInT = (tf.qids || []).filter(qid => {
+        const qObj = QUIZ.find(x => x.id === qid);
+        return qObj && getQuizStatus(qObj) !== 'todo';
+      }).length;
+      return `<div class="topic-banner">
+        <div class="topic-banner-main">
+          <span class="tag-pill accent">🎯 ${esc(tf.badge)}</span>
+          <strong class="topic-banner-title">${esc(tf.title)}</strong>
+          <span style="font-size:var(--text-sm);color:var(--ink-2)">关联共 <strong>${tf.qids.length}</strong> 题 · 已做 ${doneInT}/${tf.qids.length}</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${tf.backAttr ? `<button type="button" class="action-btn primary" ${tf.backAttr}>← 返回该${tf.kind === 'formula' ? '公式' : '考点'}</button>` : ''}
+          <button type="button" class="action-btn" data-clear-qtopic="1">显示全部 ${allActive.length} 题</button>
+        </div>
+      </div>`;
+    })() : ''}
     <p style="font-size:var(--text-sm);color:var(--ink-muted);margin:0 0 12px">已做 ${doneCnt}/${allActive.length} · 掌握 ${okCnt} · 错题 ${wrongCnt}（提示：大题建议优先刷上方「完整大题总库」与「全真模拟卷」，无需额外刷过多杂题）</p>
 
     ${filtered.length ? filtered.map((q, i) => {
@@ -10969,7 +11128,7 @@ function renderQuizBankHTML() {
         <div style="font-size:var(--text-body);font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(stemHtml, false), q.ch)}</div>
         ${body}
         <div class="formula-link-row" style="margin-top:8px">
-          <span class="formula-link-lbl">对应公式与出处：</span>${renderFormulaChips(fIds, true)}
+          <span class="formula-link-lbl">关联考点与公式：</span>${typeof renderConceptChipsForFormulas === 'function' ? renderConceptChipsForFormulas(fIds) : ''}${renderFormulaChips(fIds, true)}
         </div>
       </article>`;
     }).join('') : `<div class="panel panel-pad" style="color:var(--ink-muted)">当前筛选条件下没有题目，请切换筛选按钮。</div>`}
@@ -11393,6 +11552,63 @@ function bindGlobalEvents() {
         const card = document.getElementById(`formula-${fid}`);
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }, 60);
+      return;
+    }
+
+    // Jump from any quiz/formula card -> target chapter concept card (switches subTab to 'concepts', opens & highlights!)
+    const jc = t.closest('[data-jump-concept]');
+    if (jc) {
+      if (DRAWER_STATE.open && typeof closeSourceDrawer === 'function') closeSourceDrawer();
+      const parts = jc.dataset.jumpConcept.split(':');
+      const targetCh = parts[0], cid = parts[1];
+      CH_VIEW_STATE.subTab = 'concepts';
+      if (APP_STATE.route !== 'ch' || APP_STATE.ch !== targetCh) {
+        location.hash = `#ch/${targetCh}`;
+      } else {
+        renderApp(true);
+      }
+      setTimeout(() => {
+        const el = document.getElementById('concept-' + cid);
+        if (el) {
+          el.open = true;
+          el.classList.add('concept-hl');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => el.classList.remove('concept-hl'), 2400);
+        }
+      }, 80);
+      return;
+    }
+
+    // Topic-focused quiz practice (from Concept or Formula card -> #quiz bank mode!)
+    const gt = t.closest('[data-go-qtopic]');
+    if (gt) {
+      const parts = gt.dataset.goQtopic.split(':');
+      const kind = parts[0], ch = parts[1], id = parts[2];
+      const kg = getYuanliKG();
+      let tf = null;
+      if (kind === 'concept' && kg.cMeta[id]) {
+        const cm = kg.cMeta[id];
+        tf = { kind: 'concept', badge: '考点专项刷题', title: cm.num + ' · ' + cm.title, qids: cm.qids, backAttr: `data-jump-concept="${esc(cm.ch)}:${esc(cm.id)}"` };
+      } else if (kind === 'formula' && kg.fMeta[id]) {
+        const fm = kg.fMeta[id];
+        tf = { kind: 'formula', badge: '公式专项刷题', title: fm.name, qids: fm.qids, backAttr: `data-jump-formula="${esc(fm.ch)}:${esc(fm.id)}"` };
+      }
+      if (tf) {
+        QUIZ_STATE.mode = 'bank';
+        QUIZ_STATE.topicFilter = tf;
+        QUIZ_STATE.ch = 'all';
+        QUIZ_STATE.type = 'all';
+        QUIZ_STATE.status = 'all';
+        if (APP_STATE.route !== 'quiz') location.hash = '#quiz';
+        else renderApp(false);
+        safeScrollTop(true);
+      }
+      return;
+    }
+
+    if (t.closest('[data-clear-qtopic]')) {
+      QUIZ_STATE.topicFilter = null;
+      renderApp(true);
       return;
     }
 
