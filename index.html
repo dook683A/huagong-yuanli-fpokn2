@@ -1169,6 +1169,124 @@ svg .cv-box { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; 
 }
 </style>
 
+
+<style id="v12-yuanli-fullguide-style">
+.fg-open-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #1f6fd0;background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 100%);color:#fff;cursor:pointer;line-height:1.35;box-shadow:0 2px 6px rgba(26,85,176,.22);transition:transform .12s,filter .12s;white-space:nowrap}
+.fg-open-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+body.fg-lock{overflow:hidden!important}
+.fg-overlay{position:fixed;inset:0;z-index:320;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#eef2f7;color:#17212e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.fg-overlay.open{display:block}
+.fg-topbar{position:sticky;top:0;z-index:330;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #d9e3ee}
+.fg-top-title{font-size:13.5px;font-weight:800;color:#1a55b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fg-tbtn{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:12.5px;font-weight:700;border:1px solid #cbd9ea;background:#f3f8fe;color:#1a55b0;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:background .12s}
+.fg-tbtn:hover{background:#e1effc}
+.fg-tbtn.ghost{background:#fff;color:#334155}
+.fg-tbtn.icon{width:32px;height:32px;padding:0;justify-content:center;font-size:15px}
+@media (max-width:480px){.fg-topbar{padding:7px 10px;gap:6px}.fg-tbtn{padding:5px 9px;font-size:12px}.fg-top-title{font-size:12.5px}}
+.fg-wrap{max-width:620px;margin:0 auto;padding:0 12px 48px}
+.fg-hero{background:linear-gradient(135deg,#1a55b0 0%,#2a7fdc 55%,#3aa6d8 100%);color:#fff;padding:20px 18px 18px;border-radius:0 0 22px 22px;box-shadow:0 8px 24px rgba(26,85,176,.22);margin-bottom:12px}
+.fg-kicker{font-size:12px;font-weight:700;opacity:.92;letter-spacing:.02em;margin-bottom:6px}
+.fg-hero h1{margin:0;font-size:20px;line-height:1.38;font-weight:800;color:#fff}
+.fg-sub{margin:7px 0 0;font-size:12.5px;line-height:1.55;opacity:.92;color:#f0f8ff}
+.fg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.fg-chip{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.20);border:1px solid rgba(255,255,255,.32);color:#fff;backdrop-filter:blur(4px)}
+.fg-toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:4px 0}
+.fg-toc-btn{padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid #d3e3f6;background:#fff;color:#1a55b0;cursor:pointer;transition:all .12s}
+.fg-toc-btn:hover{background:#1a55b0;color:#fff;border-color:#1a55b0}
+.fg-card,.fg-qcard{background:#fff;border:1px solid #e3eaf3;border-radius:16px;padding:15px 15px 14px;margin-bottom:12px;box-shadow:0 4px 14px rgba(23,33,46,.06)}
+.fg-qcard{border-top:4px solid #2f7fd0}
+.fg-card h2,.fg-qcard h2{margin:0 0 10px;font-size:16px;line-height:1.4;font-weight:800;color:#122032;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fg-no{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:7px;background:#1f6fd0;color:#fff;font-size:12.5px;font-weight:800;flex-shrink:0}
+.fg-no.alt{background:#0e7490}
+.fg-no.warn{background:#d9534f}
+.fg-tt{flex:1;min-width:140px}
+.fg-ans{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#eaf8f0;color:#15803d;border:1px solid #bbf7d0}
+.fg-lead{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#273649}
+.fg-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+.fg-tbl{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.55}
+.fg-tbl th{background:#eef4fb;color:#12315a;font-weight:800;text-align:left;padding:7px 9px;border:1px solid #d9e3ee;white-space:nowrap}
+.fg-tbl td{padding:7px 9px;border:1px solid #d9e3ee;color:#1e293b;vertical-align:top}
+.fg-formula{background:#f3f8fe;border-left:4px solid #2f7fd0;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.95;color:#12315a;overflow-x:auto}
+.fg-formula.sm{font-size:12.5px;padding:8px 10px;line-height:1.8}
+.fg-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.15;font-size:.94em}
+.fg-num{padding:0 4px 2px;border-bottom:1.4px solid currentColor;text-align:center}
+.fg-den{padding:2px 4px 0;text-align:center}
+.fg-ov{text-decoration:overline;font-weight:700}
+.fg-ok{background:#eaf8f0;border-left:4px solid #16a36a;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#14532d}
+.fg-tip{background:#fff7e2;border-left:4px solid #e8a91c;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#78350f}
+.fg-bad{background:#fdeeec;border-left:4px solid #d9534f;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13px;line-height:1.68;color:#7f1d1d}
+.fg-note{background:#f1f5f9;border-left:4px solid #94a3b8;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:12.8px;line-height:1.68;color:#334155}
+.fg-optblock{background:#faf8ff;border:1.5px dashed #c9b5f3;border-radius:12px;padding:11px 12px;margin:12px 0}
+.fg-pill-alt{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800;background:#efe9fd;color:#5b32b0}
+.fg-bu-card{padding:0;overflow:hidden}
+.fg-bu-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;font-size:14.5px;color:#122032;user-select:none}
+.fg-bu-sum::-webkit-details-marker{display:none}
+.fg-bu-sum:hover{background:#f6fafe}
+.fg-bu-cta{font-size:12px;font-weight:700;color:#0e7490;white-space:nowrap}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta{font-size:0}
+.fg-bu-fold[open] > .fg-bu-sum .fg-bu-cta::after{content:"收起补课 ▴";font-size:12px}
+.fg-bu-body{padding:2px 15px 15px;border-top:1px dashed #e2eaf3}
+.fg-bl{margin:8px 0 0;padding-left:18px;font-size:13.2px;line-height:1.72;color:#273649}
+.fg-bl li{margin:5px 0}
+.fg-bl li::marker{color:#1f6fd0}
+.fg-given{list-style:none;margin:0;padding:0;font-size:13.5px;line-height:1.75;color:#1e293b}
+.fg-given li{position:relative;padding-left:16px;margin:6px 0}
+.fg-given li::before{content:"▸";position:absolute;left:0;top:0;color:#1f6fd0;font-weight:800}
+.fg-stpw{display:flex;flex-direction:column;gap:10px}
+.fg-stpc{border:1px solid #d3e3f6;border-radius:12px;padding:10px 10px 8px;background:#fbfdff}
+.fg-stph{display:flex;align-items:center;gap:7px;font-size:14.5px;color:#122032;margin-bottom:4px}
+.fg-stpn{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#1a5fb0;color:#fff;font-size:12px;font-weight:800;flex-shrink:0}
+.fg-stpt{margin:0 0 6px;font-size:13px;line-height:1.65;color:#334155}
+.fg-svgbox,.fg-fig{margin:8px 0;text-align:center}
+.fg-svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:10px;border:1px solid #e2eaf3}
+.fg-hl{paint-order:stroke;stroke:#ffffff;stroke-width:3px;stroke-linejoin:round}
+.fg-cap{font-size:12px;color:#64748b;margin-top:5px}
+.fg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fg-step{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.72;color:#1e293b}
+.fg-sn{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-top:2px;border-radius:50%;background:#e1effc;color:#1a55b0;font-size:11.5px;font-weight:800;flex-shrink:0}
+.fg-opt-ok{display:inline-block;padding:1px 7px;border-radius:6px;background:#eaf8f0;color:#15803d;font-weight:800;font-size:12px}
+.fg-opt-bad{display:inline-block;padding:1px 7px;border-radius:6px;background:#fdeeec;color:#b91c1c;font-weight:700;font-size:12px}
+.fg-srcbox{border:1px solid #d9e3ee;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fbfdff}
+.fg-srchead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#122032}
+.fg-fid{display:inline-flex;padding:2px 8px;border-radius:6px;background:#1a55b0;color:#fff;font-size:11.5px;font-weight:800}
+.fg-thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fg-th{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px;width:82px;border:1px solid #cbd9ea;border-radius:8px;background:#fff;cursor:pointer;transition:transform .12s,border-color .12s}
+.fg-th:hover{transform:translateY(-2px);border-color:#1f6fd0}
+.fg-th img{width:72px;height:94px;object-fit:cover;border-radius:5px;display:block;background:#eef2f7}
+.fg-tc{font-size:11px;font-weight:700;color:#334155;text-align:center;line-height:1.25}
+.fg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding:12px 4px;font-size:12px;color:#64748b;border-top:1px solid #d9e3ee}
+.fg-lb{position:fixed;inset:0;z-index:420;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(8,14,23,.95);padding:16px;cursor:zoom-out}
+.fg-lb.open{display:flex}
+.fg-lb-top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(8,14,23,.82);color:#e2e8f0;font-size:12.5px}
+.fg-lbx{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.fg-lb img{max-width:96vw;max-height:80vh;object-fit:contain;border-radius:8px;box-shadow:0 12px 36px rgba(0,0,0,.55)}
+.fg-lb-cap{margin-top:10px;color:#cbd5e1;font-size:13px;font-weight:700;text-align:center}
+/* Dark mode harmony */
+[data-theme="dark"] .fg-overlay{background:#0b131e;color:#e2e8f0}
+[data-theme="dark"] .fg-topbar{background:rgba(15,23,36,.94);border-bottom-color:#223247}
+[data-theme="dark"] .fg-top-title{color:#7dd3fc}
+[data-theme="dark"] .fg-tbtn{background:#162436;border-color:#2a405c;color:#93c5fd}
+[data-theme="dark"] .fg-tbtn.ghost{background:#111c2b;color:#cbd5e1}
+[data-theme="dark"] .fg-toc-btn{background:#132030;border-color:#253a54;color:#93c5fd}
+[data-theme="dark"] .fg-card,[data-theme="dark"] .fg-qcard{background:#131f2e;border-color:#223247;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+[data-theme="dark"] .fg-card h2,[data-theme="dark"] .fg-qcard h2,[data-theme="dark"] .fg-stph,[data-theme="dark"] .fg-srchead,[data-theme="dark"] .fg-bu-sum{color:#f1f5f9}
+[data-theme="dark"] .fg-lead,[data-theme="dark"] .fg-bl,[data-theme="dark"] .fg-given,[data-theme="dark"] .fg-step,[data-theme="dark"] .fg-stpt{color:#cbd5e1}
+[data-theme="dark"] .fg-tbl th{background:#1b2c42;color:#93c5fd;border-color:#2a405c}
+[data-theme="dark"] .fg-tbl td{border-color:#25374e;color:#e2e8f0}
+[data-theme="dark"] .fg-formula{background:#102238;border-left-color:#38bdf8;color:#dbeafe}
+[data-theme="dark"] .fg-ok{background:#0d291e;border-left-color:#22c55e;color:#bbf7d0}
+[data-theme="dark"] .fg-tip{background:#2d220d;border-left-color:#f59e0b;color:#fde68a}
+[data-theme="dark"] .fg-bad{background:#2d1417;border-left-color:#f87171;color:#fecaca}
+[data-theme="dark"] .fg-note{background:#182433;border-left-color:#64748b;color:#cbd5e1}
+[data-theme="dark"] .fg-optblock{background:#1d1630;border-color:#6d4db8}
+[data-theme="dark"] .fg-pill-alt{background:#31215a;color:#ddd6fe}
+[data-theme="dark"] .fg-stpc,[data-theme="dark"] .fg-srcbox{background:#0f1a28;border-color:#253850}
+[data-theme="dark"] .fg-th{background:#131f2e;border-color:#2a405c}
+[data-theme="dark"] .fg-tc{color:#cbd5e1}
+[data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
+[data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
+</style>
+
 </head>
 <body>
 <header class="topbar">
@@ -10255,6 +10373,7 @@ function renderChapterExamples(chId) {
             <span style="font-size:var(--text-sm);color:var(--ink-muted)">${esc(ex.score || '典型计算题')}</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="fg-open-btn" data-open-guide="ex:${esc(ex.id)}">📖 全面精讲</button>
             ${ex.preset ? `<button type="button" class="action-btn primary" data-load-example="${ex.id}">载入上方实验台与右栏计算 ↑</button>` : ''}
             ${renderSrcLinks(srcs)}
           </div>
@@ -10293,7 +10412,7 @@ function renderChapterShorts(chId) {
             <span class="tag-pill ${sh.styleTone === 'warn' ? 'warn' : 'accent'}">${esc(sh.styleTag)}</span>
             <span style="font-size:var(--text-sm);color:var(--ink-2)">${esc(sh.origin)}</span>
           </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">${renderSrcLinks(sh.sources)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="fg-open-btn" data-open-guide="bs:${esc(sh.id)}">📖 全面精讲</button>${renderSrcLinks(sh.sources)}</div>
         </div>
         <div style="font-weight:700;color:var(--ink);margin-bottom:8px">${idx + 1}. ${esc(sh.q)}</div>
         <div class="quote-callout ${sh.styleTone === 'warn' ? 'warn' : ''}"><strong>答题提示：</strong>${esc(sh.mustQuote)}</div>
@@ -10698,7 +10817,7 @@ function renderBigBankHTML() {
               <span class="tag-pill subtle">已合并 ${mb.mergedFrom.length} 处同类题</span>
               <h3 style="font-size:1.0625rem;margin-top:6px">${esc(mb.title)}</h3>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">${renderSrcLinks(mb.sources)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="fg-open-btn" data-open-guide="big:${esc(mb.id)}">📖 全面精讲</button>${renderSrcLinks(mb.sources)}</div>
           </div>
 
           <div class="merged-sources-row">
@@ -10743,7 +10862,7 @@ function renderBigBankHTML() {
               <span style="font-size:var(--text-sm);font-weight:700;color:var(--ink-muted)">简答 ${idx + 1} · ${esc(WORKBENCH_CH_MAP[sh.ch].short)}</span>
               <span style="font-size:var(--text-sm);color:var(--ink-2)">出处批注：${esc(sh.origin)}</span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">${renderSrcLinks(sh.sources)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="fg-open-btn" data-open-guide="bs:${esc(sh.id)}">📖 全面精讲</button>${renderSrcLinks(sh.sources)}</div>
           </div>
 
           <div style="font-size:var(--text-body);font-weight:700;color:var(--ink);margin-bottom:8px">${esc(sh.q)}</div>
@@ -10876,7 +10995,7 @@ function renderMockPaperHTML() {
       const done = picked !== undefined;
       const fIds = inferQuizFormulas(q);
       return `<article class="q-card">
-        <div style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700;margin-bottom:6px">第 ${idx + 1} 题 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700">第 ${idx + 1} 题 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</span><button type="button" class="fg-open-btn" data-open-guide="mock:${esc(paper.id)}:choice:${esc(q.id)}">📖 全面精讲</button></div>
         <div style="font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(q.q, false), q.ch)}</div>
         <div class="q-opts">
           ${q.options.map((opt, oi) => {
@@ -10899,7 +11018,7 @@ function renderMockPaperHTML() {
       const ok = done && evalFillAnswer(q, val);
       const fIds = inferQuizFormulas(q);
       return `<article class="q-card">
-        <div style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700;margin-bottom:6px">第 ${idx + 1} 空 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><span style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700">第 ${idx + 1} 空 · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</span><button type="button" class="fg-open-btn" data-open-guide="mock:${esc(paper.id)}:fill:${esc(q.id)}">📖 全面精讲</button></div>
         <div style="font-weight:600;color:var(--ink);line-height:1.75">${annotateFormulaVars(mathHtml(q.q, false), q.ch)}</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
           <input type="text" class="search-input" id="mpf-${q.id}" value="${esc(val)}" placeholder="填写答案">
@@ -10919,7 +11038,7 @@ function renderMockPaperHTML() {
       return `<article class="q-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
           <span style="font-size:var(--text-sm);color:var(--ink-muted);font-weight:700">简答 ${idx + 1} · ${esc(WORKBENCH_CH_MAP[q.ch].short)} · 原型：${esc(q.origin)}</span>
-          ${typeof myScore === 'number' ? `<span style="font-size:var(--text-sm);font-weight:700;color:var(--accent-ink)">自评 ${myScore} / ${q.score} 分</span>` : ''}
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="fg-open-btn" data-open-guide="mock:${esc(paper.id)}:short:${esc(q.id)}">📖 全面精讲</button>${typeof myScore === 'number' ? `<span style="font-size:var(--text-sm);font-weight:700;color:var(--accent-ink)">自评 ${myScore} / ${q.score} 分</span>` : ''}</div>
         </div>
         <div style="font-weight:600;color:var(--ink);margin-bottom:8px">${q.q}</div>
         <details class="ex-step">
@@ -10952,6 +11071,7 @@ function renderMockPaperHTML() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <span style="font-size:var(--text-sm);color:var(--accent-ink);font-weight:700">计算 ${idx + 1}（${q.score} 分）· 原型：${esc(q.origin)}</span>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="fg-open-btn" data-open-guide="mock:${esc(paper.id)}:calc:${esc(q.id)}">📖 全面精讲</button>
             ${presetWithCtx ? `<button type="button" class="action-btn primary" style="padding:4px 10px" data-load-preset='${esc(JSON.stringify(presetWithCtx))}' data-preset-title="${esc(q.origin)}">载入实验台与右栏计算 ↑</button>` : ''}
             ${typeof myScore === 'number' ? `<span style="font-size:var(--text-sm);font-weight:700;color:var(--phase-eq)">自评 ${myScore} / ${q.score} 分</span>` : ''}
           </div>
@@ -11012,6 +11132,7 @@ function renderVariantTrainerHTML() {
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
           <span style="font-size:var(--text-sm);font-weight:700;color:var(--accent-ink)">${esc(v.origin)} · 变式 #${VARIANT_STATE.seed + 1}</span>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="fg-open-btn" data-open-guide="var:${esc(VARIANT_STATE.ch)}">📖 全面精讲</button>
             <button type="button" class="action-btn primary" id="btnNextVariant">换一组数据微调 ↻</button>
             <button type="button" class="action-btn" data-load-preset='${esc(JSON.stringify(presetWithCtx))}' data-preset-title="${esc(v.origin)}">载入实验台与右栏计算 ↑</button>
           </div>
@@ -11134,6 +11255,7 @@ function renderSingleYuanliQuizCard(q, i, s) {
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
         ${renderSrcLinks(srcs)}
+        <button type="button" class="fg-open-btn" data-open-guide="quiz:${esc(q.id)}">📖 全面精讲</button>
         <button type="button" class="action-btn" style="padding:3px 9px" data-qfav="${q.id}">${fav ? '已收藏 ★' : '收藏 ☆'}</button>
       </div>
     </div>
@@ -12272,6 +12394,1996 @@ if (document.getElementById('appMain')) {
   bootApp();
 }
 window.addEventListener('load', bootApp);
+
+</script>
+
+<script id="v12-yuanli-fullguide-js">
+/* ==========================================================================
+   化工原理 v12 · 全景精讲高精度 SVG 图解库（严格对标 huagong-cuiqv 渐进画线风格）
+   ========================================================================== */
+const YL_GUIDE_SVGS = (function () {
+  function escS(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ----------------------------------------------------------------------
+     1. 萃取三角相图「一格一步」7 步渐进画线 SVG（复刻参考页核心体验！）
+     坐标系：直角三角形，横轴 S (0~1) x=42..322 (w=280)，纵轴 A (0~1) y=318..38 (h=280)
+     ---------------------------------------------------------------------- */
+  function extTriBase() {
+    var x0 = 42, y0 = 318, sz = 280;
+    function X(s) { return (x0 + s * sz).toFixed(1); }
+    function Y(a) { return (y0 - a * sz).toFixed(1); }
+    var grid = '';
+    for (var i = 1; i <= 9; i++) {
+      var v = i / 10;
+      grid += '<line x1="' + X(v) + '" y1="' + y0 + '" x2="' + X(v) + '" y2="' + Y(1 - v) + '" stroke="#dbe6f2" stroke-width="0.9" stroke-dasharray="3 3"/>';
+      grid += '<line x1="' + x0 + '" y1="' + Y(v) + '" x2="' + X(1 - v) + '" y2="' + Y(v) + '" stroke="#dbe6f2" stroke-width="0.9" stroke-dasharray="3 3"/>';
+      if (i % 2 === 0) {
+        grid += '<text x="' + X(v) + '" y="' + (y0 + 14) + '" text-anchor="middle" font-size="10" fill="#64748b">' + v.toFixed(1) + '</text>';
+        grid += '<text x="' + (x0 - 6) + '" y="' + (Number(Y(v)) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + v.toFixed(1) + '</text>';
+      }
+    }
+    // 溶解度曲线（左支萃余相 R 侧 + 临界点 P_c + 右支萃取相 E 侧）
+    var domePts = [[0.01,0.00],[0.01,0.10],[0.02,0.22],[0.05,0.34],[0.12,0.44],[0.24,0.49],[0.38,0.46],[0.54,0.39],[0.66,0.33],[0.78,0.21],[0.88,0.10],[0.96,0.00]];
+    var domeD = 'M' + domePts.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' L');
+    // 辅助曲线（斜穿相图内部用于水平+竖直接力找共轭 E）
+    var auxPts = [[0.24,0.49],[0.34,0.42],[0.45,0.32],[0.56,0.20],[0.66,0.10],[0.74,0.03]];
+    var auxD = 'M' + auxPts.map(function (p) { return X(p[0]) + ',' + Y(p[1]); }).join(' L');
+
+    return {
+      X: X, Y: Y, x0: x0, y0: y0, sz: sz,
+      base: grid +
+        '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + X(1) + '" y2="' + y0 + '" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + Y(1) + '" stroke="#334155" stroke-width="1.6"/>' +
+        '<line x1="' + x0 + '" y1="' + Y(1) + '" x2="' + X(1) + '" y2="' + y0 + '" stroke="#64748b" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+        '<path d="' + domeD + '" fill="rgba(59,130,246,.05)" stroke="#94a3b8" stroke-width="1.6"/>' +
+        '<path d="' + auxD + '" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<text x="' + X(1) + '" y="' + (y0 + 26) + '" text-anchor="end" font-size="11" font-weight="700" fill="#334155">萃取剂 S（质量分数 x_S）→</text>' +
+        '<text x="' + (x0 - 4) + '" y="' + (Y(1) - 10) + '" font-size="11" font-weight="700" fill="#334155">↑ 溶质 A（x_A）</text>' +
+        '<text x="' + (x0 - 12) + '" y="' + (y0 + 14) + '" font-size="10.5" font-weight="700" fill="#475569">B(100%)</text>' +
+        '<text x="' + (Number(X(1)) + 3) + '" y="' + (y0 + 4) + '" font-size="10.5" font-weight="700" fill="#1d4ed8">S</text>'
+    };
+  }
+
+  function svgCallout(x, y, w, h, lines, color) {
+    var c = color || '#1a5fb0';
+    var out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="8" fill="#ffffff" fill-opacity="0.95" stroke="' + c + '" stroke-width="1.3"/>';
+    lines.forEach(function (ln, idx) {
+      out += '<text x="' + (x + 8) + '" y="' + (y + 16 + idx * 15) + '" font-size="' + (idx === 0 ? '11.5' : '10.5') + '" font-weight="' + (idx === 0 ? '700' : '500') + '" fill="' + (idx === 0 ? c : '#334155') + '">' + escS(ln) + '</text>';
+    });
+    return out;
+  }
+
+  function svgStepBadge(cx, cy, num, fill) {
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="9.5" fill="' + (fill || '#1a5fb0') + '" stroke="#fff" stroke-width="1.8"/>' +
+      '<text x="' + cx + '" y="' + (Number(cy) + 3.8).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">' + num + '</text>';
+  }
+
+  function extTriStepSVG(stepNum) {
+    var t = extTriBase();
+    var X = t.X, Y = t.Y;
+    // Key points: F(0, 0.45), S(1, 0), R(0.01, 0.10), P(0.66, 0.10), E(0.66, 0.33), M(0.436, 0.254)
+    var Fx = X(0), Fy = Y(0.45);
+    var Sx = X(1), Sy = Y(0);
+    var Rx = X(0.01), Ry = Y(0.10);
+    var Px = X(0.66), Py = Y(0.10);
+    var Ex = X(0.66), Ey = Y(0.33);
+    var Mx = X(0.436), My = Y(0.254);
+
+    var prev = '', active = '', box = '';
+    if (stepNum > 1) {
+      prev += '<circle cx="' + Fx + '" cy="' + Fy + '" r="4" fill="#94a3b8"/>' +
+        '<text x="' + (Number(Fx) + 8) + '" y="' + (Number(Fy) - 6) + '" class="fg-hl" font-size="11" fill="#64748b">F</text>';
+    }
+    if (stepNum > 2) {
+      prev += '<line x1="' + Fx + '" y1="' + Fy + '" x2="' + Sx + '" y2="' + Sy + '" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    }
+    if (stepNum > 3) {
+      prev += '<circle cx="' + Rx + '" cy="' + Ry + '" r="4" fill="#94a3b8"/>' +
+        '<text x="' + (Number(Rx) + 8) + '" y="' + (Number(Ry) + 13) + '" class="fg-hl" font-size="11" fill="#64748b">R</text>';
+    }
+    if (stepNum > 4) {
+      prev += '<line x1="' + Rx + '" y1="' + Ry + '" x2="' + Px + '" y2="' + Py + '" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<circle cx="' + Px + '" cy="' + Py + '" r="4" fill="#94a3b8"/>' +
+        '<text x="' + (Number(Px) + 7) + '" y="' + (Number(Py) + 12) + '" class="fg-hl" font-size="11" fill="#64748b">P</text>';
+    }
+    if (stepNum > 5) {
+      prev += '<line x1="' + Px + '" y1="' + Py + '" x2="' + Ex + '" y2="' + Ey + '" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<circle cx="' + Ex + '" cy="' + Ey + '" r="4" fill="#94a3b8"/>' +
+        '<text x="' + (Number(Ex) + 8) + '" y="' + (Number(Ey) - 5) + '" class="fg-hl" font-size="11" fill="#64748b">E</text>';
+    }
+    if (stepNum > 6) {
+      prev += '<line x1="' + Rx + '" y1="' + Ry + '" x2="' + Ex + '" y2="' + Ey + '" stroke="#94a3b8" stroke-width="1.6"/>' +
+        '<circle cx="' + Mx + '" cy="' + My + '" r="4.5" fill="#7c3aed"/>' +
+        '<text x="' + (Number(Mx) - 4) + '" y="' + (Number(My) - 10) + '" class="fg-hl" font-size="11" font-weight="700" fill="#7c3aed">M</text>';
+    }
+
+    if (stepNum === 1) {
+      active = '<circle cx="' + Fx + '" cy="' + Fy + '" r="9" fill="rgba(29,78,216,.18)"/>' +
+        '<circle cx="' + Fx + '" cy="' + Fy + '" r="5" fill="#1d4ed8"/>' +
+        svgStepBadge(Number(Fx) + 18, Number(Fy) - 12, '1', '#1d4ed8') +
+        '<text x="' + (Number(Fx) + 30) + '" y="' + (Number(Fy) - 8) + '" class="fg-hl" font-size="12" font-weight="800" fill="#1d4ed8">F (S=0, A=0.45)</text>';
+      box = svgCallout(166, 46, 178, 56, ['① 定原料点 F', '不含溶剂 → 落在纵轴 AB 上', '横坐标 S=0，纵坐标 A=0.45'], '#1d4ed8');
+    } else if (stepNum === 2) {
+      active = '<line x1="' + Fx + '" y1="' + Fy + '" x2="' + Sx + '" y2="' + Sy + '" stroke="#1d4ed8" stroke-width="2.6"/>' +
+        '<circle cx="' + Sx + '" cy="' + Sy + '" r="5" fill="#1d4ed8"/>' +
+        svgStepBadge(182, 255, '2', '#1d4ed8');
+      box = svgCallout(162, 46, 182, 56, ['② 连混合线 FS', '原料 F + 纯溶剂 S 的一切混合点', '和点 M 必定落在线段 FS 上'], '#1d4ed8');
+    } else if (stepNum === 3) {
+      active = '<circle cx="' + Rx + '" cy="' + Ry + '" r="9" fill="rgba(220,38,38,.18)"/>' +
+        '<circle cx="' + Rx + '" cy="' + Ry + '" r="5" fill="#dc2626"/>' +
+        svgStepBadge(Number(Rx) + 20, Number(Ry) - 14, '3', '#dc2626') +
+        '<text x="' + (Number(Rx) + 33) + '" y="' + (Number(Ry) - 10) + '" class="fg-hl" font-size="11.5" font-weight="800" fill="#dc2626">R (A=0.10, S≈0.01)</text>';
+      box = svgCallout(162, 46, 182, 56, ['③ 定萃余相 R', '题设萃余相要求 x_A = 0.10', '在溶解度曲线左支取 A=0.10'], '#dc2626');
+    } else if (stepNum === 4) {
+      active = '<line x1="' + Rx + '" y1="' + Ry + '" x2="' + Px + '" y2="' + Py + '" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 3"/>' +
+        '<circle cx="' + Px + '" cy="' + Py + '" r="5.5" fill="#d97706"/>' +
+        svgStepBadge(140, Number(Py) - 12, '4', '#d97706') +
+        '<text x="' + (Number(Px) + 8) + '" y="' + (Number(Py) + 4) + '" class="fg-hl" font-size="11.5" font-weight="800" fill="#b45309">P</text>';
+      box = svgCallout(156, 46, 188, 56, ['④ 过 R 水平交辅助曲线得 P', '水平线保持 A=0.10 不变', '交辅助曲线于 P，读出 S≈0.66'], '#b45309');
+    } else if (stepNum === 5) {
+      active = '<line x1="' + Px + '" y1="' + Py + '" x2="' + Ex + '" y2="' + Ey + '" stroke="#059669" stroke-width="2.5" stroke-dasharray="6 3"/>' +
+        '<circle cx="' + Ex + '" cy="' + Ey + '" r="9" fill="rgba(5,150,105,.18)"/>' +
+        '<circle cx="' + Ex + '" cy="' + Ey + '" r="5.5" fill="#059669"/>' +
+        svgStepBadge(Number(Px) + 18, 258, '5', '#059669') +
+        '<text x="' + (Number(Ex) + 8) + '" y="' + (Number(Ey) - 6) + '" class="fg-hl" font-size="11.5" font-weight="800" fill="#047857">E (A≈0.33, S≈0.66)</text>';
+      box = svgCallout(154, 46, 190, 56, ['⑤ 过 P 竖直交右支得 E', '竖直线保持 S=0.66 不变', '交溶解度曲线右支即平衡萃取相 E'], '#047857');
+    } else if (stepNum === 6) {
+      active = '<line x1="' + Rx + '" y1="' + Ry + '" x2="' + Ex + '" y2="' + Ey + '" stroke="#7c3aed" stroke-width="2.6"/>' +
+        '<circle cx="' + Mx + '" cy="' + My + '" r="10" fill="rgba(124,58,237,.18)"/>' +
+        '<circle cx="' + Mx + '" cy="' + My + '" r="5.5" fill="#7c3aed"/>' +
+        svgStepBadge(Number(Mx) - 18, Number(My) - 16, '6', '#7c3aed') +
+        '<text x="' + (Number(Mx) + 9) + '" y="' + (Number(My) - 6) + '" class="fg-hl" font-size="11.5" font-weight="800" fill="#6d28d9">M (S≈0.436)</text>';
+      box = svgCallout(156, 46, 188, 56, ['⑥ 连 RE 联结线交 FS 于 M', 'M 同时在混合线 FS 与联结线 RE 上', '两线交点唯一锁定和点 M'], '#6d28d9');
+    } else {
+      active = '<line x1="' + Fx + '" y1="' + Fy + '" x2="' + Mx + '" y2="' + My + '" stroke="#1d4ed8" stroke-width="3.2"/>' +
+        '<line x1="' + Mx + '" y1="' + My + '" x2="' + Sx + '" y2="' + Sy + '" stroke="#059669" stroke-width="3.2"/>' +
+        svgStepBadge(102, 210, '7', '#1d4ed8') +
+        '<text x="80" y="228" class="fg-hl" font-size="11" font-weight="800" fill="#1d4ed8">MF ∝ S</text>' +
+        '<text x="246" y="276" class="fg-hl" font-size="11" font-weight="800" fill="#047857">MS ∝ F</text>';
+      box = svgCallout(154, 46, 190, 56, ['⑦ 杠杆规则量段算 S', 'S / F = MF / MS = x_SM / (1 − x_SM)', '直接读横坐标比，不用直尺量斜长!'], '#047857');
+    }
+
+    return '<svg viewBox="0 10 360 342" class="fg-svg" role="img" aria-label="萃取三角相图第' + stepNum + '步">' +
+      t.base + prev + active + box + '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     2. 杠杆规则水平标尺图 SVG（完全复刻参考页「把 FS / RE 当尺子」直观标尺！）
+     ---------------------------------------------------------------------- */
+  function leverRulerSVG(cfg) {
+    var leftLbl = cfg.leftLbl || 'F 0.000', midLbl = cfg.midLbl || 'M 0.436', rightLbl = cfg.rightLbl || 'S 1.000';
+    var leftSpan = cfg.leftSpan || 'MF = 0.436', rightSpan = cfg.rightSpan || 'MS = 0.564';
+    var ratio = cfg.ratio || 0.436;
+    var title = cfg.title || '把 FS 线段当尺子（读数 = S 的质量分数）';
+    var xL = 36, xR = 324, y = 56;
+    var xM = (xL + (xR - xL) * ratio).toFixed(1);
+    var xLM = ((xL + Number(xM)) / 2).toFixed(1);
+    var xMR = ((Number(xM) + xR) / 2).toFixed(1);
+    return '<svg viewBox="0 0 360 112" class="fg-svg" role="img" aria-label="' + escS(title) + '">' +
+      '<text x="180" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">' + escS(title) + '</text>' +
+      '<line x1="' + xL + '" y1="' + y + '" x2="' + xM + '" y2="' + y + '" stroke="#1d4ed8" stroke-width="4" stroke-linecap="round"/>' +
+      '<line x1="' + xM + '" y1="' + y + '" x2="' + xR + '" y2="' + y + '" stroke="#059669" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + xL + '" cy="' + y + '" r="6" fill="#1d4ed8"/><circle cx="' + xM + '" cy="' + y + '" r="6.5" fill="#7c3aed"/><circle cx="' + xR + '" cy="' + y + '" r="6" fill="#059669"/>' +
+      '<text x="' + xL + '" y="' + (y - 12) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">' + escS(leftLbl) + '</text>' +
+      '<text x="' + xM + '" y="' + (y - 12) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#6d28d9">' + escS(midLbl) + '</text>' +
+      '<text x="' + xR + '" y="' + (y - 12) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">' + escS(rightLbl) + '</text>' +
+      '<path d="M' + xL + ',' + (y + 12) + ' v8 H' + (Number(xM) - 2) + ' v-8" fill="none" stroke="#1d4ed8" stroke-width="1.3"/>' +
+      '<path d="M' + (Number(xM) + 2) + ',' + (y + 12) + ' v8 H' + xR + ' v-8" fill="none" stroke="#059669" stroke-width="1.3"/>' +
+      '<text x="' + xLM + '" y="' + (y + 36) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">' + escS(leftSpan) + '</text>' +
+      '<text x="' + xMR + '" y="' + (y + 36) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">' + escS(rightSpan) + '</text>' +
+      '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     3. 蒸馏 McCabe-Thiele 图解法「一格一步」5 步渐进画线 SVG
+     ---------------------------------------------------------------------- */
+  function mtStepSVG(stepNum) {
+    var x0 = 44, y0 = 296, sz = 250;
+    function X(x) { return (x0 + x * sz).toFixed(1); }
+    function Y(y) { return (y0 - y * sz).toFixed(1); }
+    var alpha = 2.5;
+    function eqY(x) { return (alpha * x) / (1 + (alpha - 1) * x); }
+    var eqPts = [];
+    for (var i = 0; i <= 25; i++) {
+      var xv = i / 25;
+      eqPts.push(X(xv) + ',' + Y(eqY(xv)));
+    }
+    var eqD = 'M' + eqPts.join(' L');
+    // xF=0.4, xD=0.9, xW=0.05, q=1, R=2 -> rect: y = 0.6667x + 0.3; Q=(0.4, 0.5667)
+    var xW = 0.05, xF = 0.40, xD = 0.90, yQ = 0.5667, yInt = 0.30, yEqF = eqY(xF);
+    var grid = '';
+    for (var g = 2; g <= 10; g += 2) {
+      var gv = g / 10;
+      grid += '<line x1="' + X(gv) + '" y1="' + y0 + '" x2="' + X(gv) + '" y2="' + Y(1) + '" stroke="#e2eaf3" stroke-width="0.9" stroke-dasharray="3 3"/>';
+      grid += '<line x1="' + x0 + '" y1="' + Y(gv) + '" x2="' + X(1) + '" y2="' + Y(gv) + '" stroke="#e2eaf3" stroke-width="0.9" stroke-dasharray="3 3"/>';
+      grid += '<text x="' + X(gv) + '" y="' + (y0 + 14) + '" text-anchor="middle" font-size="10" fill="#64748b">' + gv.toFixed(1) + '</text>';
+      grid += '<text x="' + (x0 - 6) + '" y="' + (Number(Y(gv)) + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + gv.toFixed(1) + '</text>';
+    }
+    var base = grid +
+      '<rect x="' + x0 + '" y="' + Y(1) + '" width="' + sz + '" height="' + sz + '" fill="none" stroke="#334155" stroke-width="1.4"/>' +
+      '<text x="' + X(1) + '" y="' + (y0 + 28) + '" text-anchor="end" font-size="11" font-weight="700" fill="#334155">液相组成 x →</text>' +
+      '<text x="' + (x0 - 8) + '" y="' + (Y(1) - 10) + '" font-size="11" font-weight="700" fill="#334155">↑ 气相组成 y</text>';
+
+    var prev = '', active = '', box = '';
+    if (stepNum > 1) {
+      prev += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 3"/>' +
+        '<path d="' + eqD + '" fill="none" stroke="#94a3b8" stroke-width="1.8"/>';
+    }
+    if (stepNum > 2) {
+      [xW, xF, xD].forEach(function (v, idx) {
+        var lb = ['x_W', 'x_F', 'x_D'][idx];
+        prev += '<line x1="' + X(v) + '" y1="' + Y(0) + '" x2="' + X(v) + '" y2="' + Y(v) + '" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+          '<circle cx="' + X(v) + '" cy="' + Y(v) + '" r="3.5" fill="#64748b"/>' +
+          '<text x="' + (Number(X(v)) + 5) + '" y="' + (Number(Y(v)) + 12) + '" font-size="10" fill="#64748b">' + lb + '</text>';
+      });
+    }
+    if (stepNum > 3) {
+      prev += '<line x1="' + X(xF) + '" y1="' + Y(xF) + '" x2="' + X(xF) + '" y2="' + Y(yEqF) + '" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3"/>';
+    }
+    if (stepNum > 4) {
+      prev += '<line x1="' + X(0) + '" y1="' + Y(yInt) + '" x2="' + X(xD) + '" y2="' + Y(xD) + '" stroke="#94a3b8" stroke-width="1.6"/>' +
+        '<line x1="' + X(xW) + '" y1="' + Y(xW) + '" x2="' + X(xF) + '" y2="' + Y(yQ) + '" stroke="#94a3b8" stroke-width="1.6"/>';
+    }
+
+    if (stepNum === 1) {
+      active = '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(1) + '" y2="' + Y(1) + '" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 3"/>' +
+        '<path d="' + eqD + '" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>' +
+        svgStepBadge(138, 128, '1', '#1d4ed8');
+      box = svgCallout(156, 206, 186, 56, ['① 画平衡线与对角线', 'y = αx / [1 + (α−1)x]', '平衡线永远在对角线 y=x 上方'], '#1d4ed8');
+    } else if (stepNum === 2) {
+      active = [[xW, 'x_W=0.05', '#dc2626'], [xF, 'x_F=0.40', '#d97706'], [xD, 'x_D=0.90', '#059669']].map(function (it) {
+        return '<line x1="' + X(it[0]) + '" y1="' + Y(0) + '" x2="' + X(it[0]) + '" y2="' + Y(it[0]) + '" stroke="' + it[2] + '" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+          '<circle cx="' + X(it[0]) + '" cy="' + Y(it[0]) + '" r="5" fill="' + it[2] + '"/>' +
+          '<text x="' + (Number(X(it[0])) + 6) + '" y="' + (Number(Y(it[0])) + 14) + '" class="fg-hl" font-size="10.5" font-weight="800" fill="' + it[2] + '">' + it[1] + '</text>';
+      }).join('') + svgStepBadge(162, 198, '2', '#1d4ed8');
+      box = svgCallout(54, 54, 178, 54, ['② 对角线上定三点', '标出塔釜 x_W、进料 x_F、塔顶 x_D', '三个基准点全落在 y=x 上'], '#1d4ed8');
+    } else if (stepNum === 3) {
+      active = '<line x1="' + X(xF) + '" y1="' + Y(xF) + '" x2="' + X(xF) + '" y2="' + Y(yEqF) + '" stroke="#d97706" stroke-width="2.8"/>' +
+        '<circle cx="' + X(xF) + '" cy="' + Y(yEqF) + '" r="5.5" fill="#d97706"/>' +
+        svgStepBadge(Number(X(xF)) + 16, Number(Y(0.54)), '3', '#d97706') +
+        '<text x="' + (Number(X(xF)) - 6) + '" y="' + (Number(Y(yEqF)) - 10) + '" class="fg-hl" font-size="11" font-weight="800" fill="#b45309">(x_q, y_q)</text>';
+      box = svgCallout(158, 206, 186, 56, ['③ 画进料 q 线定交点', '泡点 q=1 竖直向上；露点 q=0 水平', '交平衡线得 (x_q, y_q) → 算 R_min'], '#b45309');
+    } else if (stepNum === 4) {
+      active = '<line x1="' + X(0) + '" y1="' + Y(yInt) + '" x2="' + X(xD) + '" y2="' + Y(xD) + '" stroke="#1d4ed8" stroke-width="2.6"/>' +
+        '<line x1="' + X(xW) + '" y1="' + Y(xW) + '" x2="' + X(xF) + '" y2="' + Y(yQ) + '" stroke="#059669" stroke-width="2.6"/>' +
+        '<circle cx="' + X(0) + '" cy="' + Y(yInt) + '" r="4.5" fill="#1d4ed8"/>' +
+        '<circle cx="' + X(xF) + '" cy="' + Y(yQ) + '" r="5.5" fill="#7c3aed"/>' +
+        svgStepBadge(Number(X(0.65)), Number(Y(0.73)) - 14, '4', '#1d4ed8') +
+        '<text x="' + (Number(X(xF)) + 8) + '" y="' + (Number(Y(yQ)) + 14) + '" class="fg-hl" font-size="11" font-weight="800" fill="#6d28d9">交点 Q</text>';
+      box = svgCallout(150, 208, 194, 56, ['④ 画精馏段 + 提馏段线', '精馏段过 (x_D,x_D) 与截距 x_D/(R+1)', '与 q 线交于 Q，连 (x_W,x_W) 得提馏段'], '#1d4ed8');
+    } else {
+      // Draw crisp stepped stages from (xD, xD) down past Q to xW
+      var stairs = '';
+      var curY = xD, curX = xD;
+      var stepPts = [X(curX) + ',' + Y(curY)];
+      for (var st = 0; st < 7; st++) {
+        // Horizontal to equilibrium curve: x = y / (alpha - (alpha-1)*y)
+        var nextX = curY / (alpha - (alpha - 1) * curY);
+        stepPts.push(X(nextX) + ',' + Y(curY));
+        if (nextX <= xW) break;
+        // Vertical down to operating line (switch to stripping line once nextX < xF!)
+        var nextY = nextX >= xF ? (0.6667 * nextX + 0.30) : (((yQ - xW) / (xF - xW)) * (nextX - xW) + xW);
+        stepPts.push(X(nextX) + ',' + Y(nextY));
+        curX = nextX; curY = nextY;
+      }
+      stairs = '<polyline points="' + stepPts.join(' ') + '" fill="none" stroke="#dc2626" stroke-width="2.3"/>';
+      active = stairs + svgStepBadge(Number(X(0.75)), Number(Y(0.90)) - 12, '5', '#dc2626');
+      box = svgCallout(144, 210, 200, 56, ['⑤ 从 x_D 阶梯画板 + 过 Q 换线', '左碰平衡线、下碰操作线 = 1 块理论板', '越过交点 Q 立刻改碰提馏段线（最优进料板）'], '#dc2626');
+    }
+    return '<svg viewBox="0 16 360 318" class="fg-svg" role="img" aria-label="精馏MT图第' + stepNum + '步">' +
+      base + prev + active + box + '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     4. 吸收 Y-X 操作线与推动力「一格一步」4 步渐进画线 SVG
+     ---------------------------------------------------------------------- */
+  function absStepSVG(stepNum) {
+    var x0 = 46, y0 = 250, w = 276, h = 210;
+    function X(x) { return (x0 + (x / 0.08) * w).toFixed(1); }
+    function Y(y) { return (y0 - (y / 0.06) * h).toFixed(1); }
+    // m=0.8, Y1=0.0526, Y2=0.0026, X2=0, X1*=0.0658, X1=0.0439
+    var base = '<rect x="' + x0 + '" y="' + (y0 - h) + '" width="' + w + '" height="' + h + '" fill="none" stroke="#334155" stroke-width="1.4"/>' +
+      '<text x="' + (x0 + w) + '" y="' + (y0 + 22) + '" text-anchor="end" font-size="11" font-weight="700" fill="#334155">液相摩尔比 X →</text>' +
+      '<text x="' + (x0 - 8) + '" y="' + (y0 - h - 8) + '" font-size="11" font-weight="700" fill="#334155">↑ 气相摩尔比 Y</text>';
+    var prev = '', active = '', box = '';
+    if (stepNum > 1) {
+      prev += '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0.072) + '" y2="' + Y(0.0576) + '" stroke="#94a3b8" stroke-width="1.8"/>';
+    }
+    if (stepNum > 2) {
+      prev += '<line x1="' + X(0) + '" y1="' + Y(0.0026) + '" x2="' + X(0.0658) + '" y2="' + Y(0.0526) + '" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 3"/>';
+    }
+    if (stepNum > 3) {
+      prev += '<line x1="' + X(0) + '" y1="' + Y(0.0026) + '" x2="' + X(0.0439) + '" y2="' + Y(0.0526) + '" stroke="#1d4ed8" stroke-width="2.2"/>';
+    }
+    if (stepNum === 1) {
+      active = '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0.072) + '" y2="' + Y(0.0576) + '" stroke="#059669" stroke-width="2.8"/>' +
+        svgStepBadge(220, 118, '1', '#059669') +
+        '<text x="234" y="122" class="fg-hl" font-size="11.5" font-weight="800" fill="#047857">平衡线 Y* = mX</text>';
+      box = svgCallout(54, 48, 186, 52, ['① 画平衡线 Y* = mX', '稀溶液相平衡为过原点直线', '斜率 m 越小，气体越易溶'], '#047857');
+    } else if (stepNum === 2) {
+      active = '<line x1="' + X(0) + '" y1="' + Y(0.0526) + '" x2="' + X(0.0658) + '" y2="' + Y(0.0526) + '" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+        '<line x1="' + X(0) + '" y1="' + Y(0.0026) + '" x2="' + X(0.0658) + '" y2="' + Y(0.0526) + '" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 3"/>' +
+        '<circle cx="' + X(0.0658) + '" cy="' + Y(0.0526) + '" r="5" fill="#d97706"/>' +
+        svgStepBadge(195, 165, '2', '#d97706') +
+        '<text x="' + (Number(X(0.0658)) - 42) + '" y="' + (Number(Y(0.0526)) + 16) + '" class="fg-hl" font-size="10.5" font-weight="800" fill="#b45309">(X₁*, Y₁)</text>';
+      box = svgCallout(54, 48, 192, 52, ['② 连切线求最小液气比', '塔底极值 X₁* = Y₁ / m', '(L/V)_min = (Y₁−Y₂) / (X₁*−X₂)'], '#b45309');
+    } else if (stepNum === 3) {
+      active = '<line x1="' + X(0) + '" y1="' + Y(0.0026) + '" x2="' + X(0.0439) + '" y2="' + Y(0.0526) + '" stroke="#1d4ed8" stroke-width="2.8"/>' +
+        '<circle cx="' + X(0) + '" cy="' + Y(0.0026) + '" r="4.5" fill="#1d4ed8"/>' +
+        '<circle cx="' + X(0.0439) + '" cy="' + Y(0.0526) + '" r="5.5" fill="#1d4ed8"/>' +
+        svgStepBadge(138, 132, '3', '#1d4ed8') +
+        '<text x="' + (Number(X(0.0439)) + 8) + '" y="' + (Number(Y(0.0526)) + 4) + '" class="fg-hl" font-size="11" font-weight="800" fill="#1d4ed8">塔底 (X₁, Y₁)</text>';
+      box = svgCallout(154, 186, 166, 52, ['③ 画实际操作线', '斜率 = L/V = 1.5(L/V)_min', '位于平衡线上方 → 吸收成立'], '#1d4ed8');
+    } else {
+      active = '<line x1="' + X(0.0439) + '" y1="' + Y(0.0526) + '" x2="' + X(0.0439) + '" y2="' + Y(0.0351) + '" stroke="#dc2626" stroke-width="3.2"/>' +
+        '<line x1="' + X(0) + '" y1="' + Y(0.0026) + '" x2="' + X(0) + '" y2="' + Y(0) + '" stroke="#dc2626" stroke-width="3.2"/>' +
+        svgStepBadge(Number(X(0.0439)) + 16, Number(Y(0.044)), '4', '#dc2626') +
+        '<text x="' + (Number(X(0.0439)) + 29) + '" y="' + (Number(Y(0.044)) + 4) + '" class="fg-hl" font-size="11" font-weight="800" fill="#dc2626">ΔY₁ = Y₁−mX₁</text>';
+      box = svgCallout(54, 48, 198, 52, ['④ 读塔底/塔顶推动力求 N_OG', '竖直间距 = 气相传质推动力 ΔY', 'N_OG = (Y₁−Y₂)/ΔY_m（或脱吸因数式）'], '#dc2626');
+    }
+    return '<svg viewBox="0 16 360 264" class="fg-svg" role="img" aria-label="吸收YX图第' + stepNum + '步">' +
+      base + prev + active + box + '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     5. 板式塔气液负荷性能图「5 条边界线 + 操作弹性」SVG（必考简答/画图核心！）
+     ---------------------------------------------------------------------- */
+  function loadPerfSVG() {
+    return '<svg viewBox="0 0 360 250" class="fg-svg" role="img" aria-label="板式塔气液负荷性能图五条边界线">' +
+      '<line x1="44" y1="214" x2="334" y2="214" stroke="#334155" stroke-width="1.6"/>' +
+      '<line x1="44" y1="214" x2="44" y2="20" stroke="#334155" stroke-width="1.6"/>' +
+      // 适宜操作区淡绿填充
+      '<polygon points="88,162 270,152 270,84 220,56 88,68" fill="rgba(22,163,106,.12)"/>' +
+      // ① 过量雾沫夹带上限线 (顶部微降)
+      '<path d="M56,64 Q145,62 222,56" fill="none" stroke="#dc2626" stroke-width="2.4"/>' +
+      '<text x="72" y="52" class="fg-hl" font-size="10.5" font-weight="800" fill="#dc2626">① 过量雾沫夹带线（上限）</text>' +
+      // ② 液泛线 (右上急降)
+      '<path d="M222,56 Q256,70 278,105" fill="none" stroke="#7c3aed" stroke-width="2.5"/>' +
+      '<text x="234" y="54" class="fg-hl" font-size="10.5" font-weight="800" fill="#6d28d9">② 液泛线</text>' +
+      // ③ 液相负荷上限线 (右侧竖线)
+      '<line x1="270" y1="84" x2="270" y2="204" stroke="#d97706" stroke-width="2.3"/>' +
+      '<text x="275" y="138" class="fg-hl" font-size="10.5" font-weight="800" fill="#b45309">③ 液相上限</text>' +
+      // ④ 漏液线 (下方微斜)
+      '<path d="M58,164 Q165,158 270,152" fill="none" stroke="#1d4ed8" stroke-width="2.4"/>' +
+      '<text x="122" y="177" class="fg-hl" font-size="10.5" font-weight="800" fill="#1d4ed8">④ 漏液线（气相下限）</text>' +
+      // ⑤ 液相负荷下限线 (左侧竖线)
+      '<line x1="88" y1="54" x2="88" y2="204" stroke="#059669" stroke-width="2.3"/>' +
+      '<text x="50" y="198" class="fg-hl" font-size="10" font-weight="800" fill="#047857">⑤ 液相下限</text>' +
+      // 经原点操作线 + 操作点 P + 上下交点
+      '<line x1="44" y1="214" x2="245" y2="52" stroke="#0f172a" stroke-width="1.7" stroke-dasharray="5 3"/>' +
+      '<circle cx="110" cy="161" r="4" fill="#1d4ed8"/>' +
+      '<circle cx="176" cy="108" r="5.5" fill="#16a34a"/>' +
+      '<circle cx="228" cy="66" r="4" fill="#dc2626"/>' +
+      '<text x="184" y="114" class="fg-hl" font-size="11" font-weight="800" fill="#15803d">操作点 P(L_s,V_s)</text>' +
+      '<text x="120" y="112" font-size="11" font-weight="800" fill="#15803d" opacity=".8">适宜操作区</text>' +
+      '<text x="330" y="234" text-anchor="end" font-size="11" font-weight="700" fill="#334155">液相负荷 L_s →</text>' +
+      '<text x="36" y="14" font-size="11" font-weight="700" fill="#334155">↑ 气相负荷 V_s</text>' +
+      '<text x="180" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">操作弹性 = V_s,max / V_s,min（过原点连 P 交上下边界读值）</text>' +
+      '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     6. 湿空气 H-I 图「预热 → 理想绝热干燥」过程线 + 露点/湿球温度 SVG
+     ---------------------------------------------------------------------- */
+  function hiChartSVG() {
+    return '<svg viewBox="0 0 360 250" class="fg-svg" role="img" aria-label="湿空气H-I图预热与绝热干燥路径">' +
+      '<line x1="42" y1="214" x2="334" y2="214" stroke="#334155" stroke-width="1.6"/>' +
+      '<line x1="42" y1="214" x2="42" y2="20" stroke="#334155" stroke-width="1.6"/>' +
+      // 等 H 竖线 & 等 I 斜线背景
+      '<line x1="110" y1="214" x2="110" y2="30" stroke="#dbe6f2" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<line x1="230" y1="214" x2="230" y2="30" stroke="#dbe6f2" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<line x1="50" y1="54" x2="320" y2="176" stroke="#dbe6f2" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+      // φ=100% 饱和曲线
+      '<path d="M44,198 Q148,180 236,128 T316,38" fill="none" stroke="#0284c7" stroke-width="2.4"/>' +
+      '<text x="278" y="64" class="fg-hl" font-size="10.5" font-weight="800" fill="#0369a1">φ = 100% 饱和线</text>' +
+      // 预热过程 A -> B (等 H 竖直向上)
+      '<line x1="110" y1="158" x2="110" y2="74" stroke="#dc2626" stroke-width="2.8"/>' +
+      '<polygon points="110,70 105,81 115,81" fill="#dc2626"/>' +
+      // 理想干燥过程 B -> C (等 I 斜向下，H↑ t↓ φ↑)
+      '<line x1="110" y1="74" x2="218" y2="123" stroke="#16a34a" stroke-width="2.8"/>' +
+      '<polygon points="222,125 210,125 215,116" fill="#16a34a"/>' +
+      // 露点向下虚线 A -> t_d
+      '<line x1="110" y1="158" x2="110" y2="188" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="4 2"/>' +
+      '<circle cx="110" cy="188" r="4" fill="#7c3aed"/>' +
+      '<text x="118" y="196" class="fg-hl" font-size="10.5" font-weight="700" fill="#6d28d9">露点 t_d（等 H 降温结露）</text>' +
+      // A, B, C 点
+      '<circle cx="110" cy="158" r="5" fill="#1d4ed8"/><text x="52" y="162" class="fg-hl" font-size="11" font-weight="800" fill="#1d4ed8">A 新鲜空气</text>' +
+      '<circle cx="110" cy="74" r="5" fill="#dc2626"/><text x="118" y="68" class="fg-hl" font-size="11" font-weight="800" fill="#dc2626">B 预热后 (t₁, H₀)</text>' +
+      '<circle cx="218" cy="123" r="5" fill="#16a34a"/><text x="226" y="128" class="fg-hl" font-size="11" font-weight="800" fill="#15803d">C 废气 (t₂, H₂)</text>' +
+      '<text x="50" y="114" class="fg-hl" font-size="10.5" font-weight="700" fill="#dc2626">① 等 H 预热</text>' +
+      '<text x="150" y="88" class="fg-hl" font-size="10.5" font-weight="700" fill="#15803d">② 等 I 绝热干燥</text>' +
+      '<text x="330" y="232" text-anchor="end" font-size="11" font-weight="700" fill="#334155">湿度 H（kg水/kg干气）→</text>' +
+      '<text x="34" y="14" font-size="11" font-weight="700" fill="#334155">↑ 湿焓 I / 温度 t</text>' +
+      '</svg>';
+  }
+
+  /* ----------------------------------------------------------------------
+     7. 通用工艺/控制体流向框图（精馏塔 / 吸收塔 / 干燥器 / 萃取解析 / 二级错流 / 双膜理论 / 相邻塔板）
+     ---------------------------------------------------------------------- */
+  function processFlowSVG(kind) {
+    if (kind === 'dist_col') {
+      return '<svg viewBox="0 0 360 205" class="fg-svg" role="img" aria-label="连续精馏塔全塔控制体流股图">' +
+        '<rect x="135" y="24" width="76" height="156" rx="18" fill="#f0f7ff" stroke="#1d4ed8" stroke-width="2"/>' +
+        '<line x1="135" y1="102" x2="211" y2="102" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '<text x="173" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">精馏段</text>' +
+        '<text x="173" y="83" text-anchor="middle" font-size="9.5" fill="#475569">L = RD, V = (R+1)D</text>' +
+        '<text x="173" y="138" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">提馏段</text>' +
+        '<text x="173" y="153" text-anchor="middle" font-size="9.5" fill="#475569">L′=L+qF, V′=V−(1−q)F</text>' +
+        // F in
+        '<line x1="22" y1="102" x2="132" y2="102" stroke="#d97706" stroke-width="2.6"/>' +
+        '<polygon points="135,102 126,97 126,107" fill="#d97706"/>' +
+        '<text x="20" y="92" font-size="11" font-weight="800" fill="#b45309">进料 F, x_F, q</text>' +
+        // D out
+        '<path d="M173,24 V12 H270 V34" fill="none" stroke="#1d4ed8" stroke-width="2.2"/>' +
+        '<circle cx="270" cy="44" r="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/><text x="270" y="48" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">冷</text>' +
+        '<line x1="280" y1="44" x2="340" y2="44" stroke="#1d4ed8" stroke-width="2.4"/>' +
+        '<text x="286" y="34" font-size="11" font-weight="800" fill="#1d4ed8">塔顶 D, x_D</text>' +
+        '<path d="M270,54 V68 H212" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-dasharray="4 2"/><text x="220" y="64" font-size="9.5" font-weight="700" fill="#1d4ed8">回流 L=RD</text>' +
+        // W out
+        '<path d="M173,180 V192 H338" fill="none" stroke="#059669" stroke-width="2.4"/>' +
+        '<text x="242" y="186" font-size="11" font-weight="800" fill="#047857">塔釜 W, x_W</text>' +
+        '</svg>';
+    }
+    if (kind === 'tray_streams') {
+      return '<svg viewBox="0 0 360 190" class="fg-svg" role="img" aria-label="同板平衡与相邻板操作线关系图">' +
+        '<rect x="76" y="34" width="208" height="28" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>' +
+        '<text x="180" y="52" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">第 n−1 块理论板（上一板）</text>' +
+        '<rect x="76" y="96" width="208" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>' +
+        '<text x="180" y="114" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">第 n 块理论板 → (x_n, y_n) 走平衡线！</text>' +
+        '<rect x="76" y="156" width="208" height="28" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>' +
+        '<text x="180" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">第 n+1 块理论板（下一板）</text>' +
+        // Downward liquid x_{n-1} & Upward vapor y_n between n-1 and n
+        '<line x1="126" y1="62" x2="126" y2="94" stroke="#1d4ed8" stroke-width="2.2"/><text x="116" y="82" text-anchor="end" font-size="11" font-weight="800" fill="#1d4ed8">↓ x_{n−1}</text>' +
+        '<line x1="234" y1="96" x2="234" y2="64" stroke="#dc2626" stroke-width="2.2"/><text x="242" y="82" font-size="11" font-weight="800" fill="#dc2626">↑ y_n</text>' +
+        '<text x="180" y="82" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">相遇走操作线</text>' +
+        // Between n and n+1
+        '<line x1="126" y1="124" x2="126" y2="154" stroke="#1d4ed8" stroke-width="2.2"/><text x="116" y="144" text-anchor="end" font-size="11" font-weight="800" fill="#1d4ed8">↓ x_n</text>' +
+        '<line x1="234" y1="156" x2="234" y2="126" stroke="#dc2626" stroke-width="2.2"/><text x="242" y="144" font-size="11" font-weight="800" fill="#dc2626">↑ y_{n+1}</text>' +
+        '<text x="180" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#6d28d9">相遇走操作线</text>' +
+        '</svg>';
+    }
+    if (kind === 'abs_col') {
+      return '<svg viewBox="0 0 360 190" class="fg-svg" role="img" aria-label="逆流填料吸收塔流股图">' +
+        '<rect x="136" y="24" width="88" height="142" rx="14" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>' +
+        '<line x1="136" y1="48" x2="224" y2="142" stroke="#86efac" stroke-width="1.2"/><line x1="224" y1="48" x2="136" y2="142" stroke="#86efac" stroke-width="1.2"/>' +
+        '<text x="180" y="96" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">填料层高度 Z</text>' +
+        '<text x="180" y="113" text-anchor="middle" font-size="10" fill="#065f46">Z = H_OG · N_OG</text>' +
+        // Top liquid in L, X2
+        '<line x1="28" y1="42" x2="134" y2="42" stroke="#1d4ed8" stroke-width="2.4"/><polygon points="136,42 127,37 127,47" fill="#1d4ed8"/>' +
+        '<text x="22" y="34" font-size="11" font-weight="800" fill="#1d4ed8">塔顶进液 L, X₂</text>' +
+        // Top gas out V, Y2
+        '<line x1="224" y1="42" x2="334" y2="42" stroke="#dc2626" stroke-width="2.4"/><polygon points="336,42 327,37 327,47" fill="#dc2626"/>' +
+        '<text x="234" y="34" font-size="11" font-weight="800" fill="#dc2626">塔顶排气 V, Y₂</text>' +
+        // Bottom gas in V, Y1
+        '<line x1="28" y1="150" x2="134" y2="150" stroke="#dc2626" stroke-width="2.4"/><polygon points="136,150 127,145 127,155" fill="#dc2626"/>' +
+        '<text x="22" y="142" font-size="11" font-weight="800" fill="#dc2626">塔底进气 V, Y₁</text>' +
+        // Bottom liquid out L, X1
+        '<line x1="224" y1="150" x2="334" y2="150" stroke="#1d4ed8" stroke-width="2.4"/><polygon points="336,150 327,145 327,155" fill="#1d4ed8"/>' +
+        '<text x="234" y="142" font-size="11" font-weight="800" fill="#1d4ed8">塔底出液 L, X₁</text>' +
+        '<text x="180" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">全塔溶质守恒：V(Y₁ − Y₂) = L(X₁ − X₂) · 逆流下标 1=底、2=顶</text>' +
+        '</svg>';
+    }
+    if (kind === 'two_film') {
+      return '<svg viewBox="0 0 360 176" class="fg-svg" role="img" aria-label="双膜理论气膜与液膜阻力示意">' +
+        '<rect x="116" y="22" width="64" height="120" fill="#eff6ff"/><rect x="180" y="22" width="64" height="120" fill="#ecfdf5"/>' +
+        '<line x1="116" y1="22" x2="116" y2="142" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<line x1="180" y1="18" x2="180" y2="146" stroke="#0f172a" stroke-width="2.2"/>' +
+        '<line x1="244" y1="22" x2="244" y2="142" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        // Concentration profile
+        '<polyline points="30,44 116,44 180,82" fill="none" stroke="#1d4ed8" stroke-width="2.8"/>' +
+        '<polyline points="180,96 244,126 330,126" fill="none" stroke="#059669" stroke-width="2.8"/>' +
+        '<circle cx="180" cy="82" r="4" fill="#1d4ed8"/><circle cx="180" cy="96" r="4" fill="#059669"/>' +
+        '<text x="72" y="36" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">气相主体 p</text>' +
+        '<text x="148" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">气膜 1/k_G</text>' +
+        '<text x="212" y="136" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">液膜 m/k_L</text>' +
+        '<text x="288" y="118" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">液相主体 c</text>' +
+        '<text x="180" y="16" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">相界面（平衡无阻 p_i = Hc_i）</text>' +
+        '<text x="180" y="164" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">易溶气体(NH₃/HCl)→气膜控制(提气速) ｜ 难溶气体(O₂/CO₂)→液膜控制(提液速)</text>' +
+        '</svg>';
+    }
+    if (kind === 'ext_cross') {
+      return '<svg viewBox="0 0 360 176" class="fg-svg" role="img" aria-label="二级错流萃取流程与递推关系">' +
+        '<rect x="86" y="64" width="76" height="52" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
+        '<text x="124" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1d4ed8">第 1 级</text>' +
+        '<text x="124" y="104" text-anchor="middle" font-size="9.5" fill="#475569">Y₁ = mX₁</text>' +
+        '<rect x="214" y="64" width="76" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>' +
+        '<text x="252" y="88" text-anchor="middle" font-size="11.5" font-weight="800" fill="#047857">第 2 级</text>' +
+        '<text x="252" y="104" text-anchor="middle" font-size="9.5" fill="#065f46">Y₂ = mX₂</text>' +
+        '<line x1="16" y1="90" x2="84" y2="90" stroke="#0f172a" stroke-width="2.2"/><text x="16" y="82" font-size="10.5" font-weight="800" fill="#0f172a">B, X_F</text>' +
+        '<line x1="162" y1="90" x2="212" y2="90" stroke="#0f172a" stroke-width="2.2"/><text x="176" y="82" font-size="10.5" font-weight="700" fill="#0f172a">B, X₁</text>' +
+        '<line x1="290" y1="90" x2="348" y2="90" stroke="#0f172a" stroke-width="2.2"/><text x="302" y="82" font-size="10.5" font-weight="800" fill="#dc2626">B, X₂</text>' +
+        '<line x1="124" y1="22" x2="124" y2="62" stroke="#1d4ed8" stroke-width="2"/><text x="124" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">纯 S₁ (Y=0)</text>' +
+        '<line x1="252" y1="22" x2="252" y2="62" stroke="#059669" stroke-width="2"/><text x="252" y="16" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">纯 S₂ (Y=0)</text>' +
+        '<line x1="124" y1="116" x2="124" y2="148" stroke="#1d4ed8" stroke-width="2"/><text x="124" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1d4ed8">E₁ (S₁, Y₁)</text>' +
+        '<line x1="252" y1="116" x2="252" y2="148" stroke="#059669" stroke-width="2"/><text x="252" y="160" text-anchor="middle" font-size="10.5" font-weight="700" fill="#047857">E₂ (S₂, Y₂)</text>' +
+        '</svg>';
+    }
+    if (kind === 'ext_single') {
+      return '<svg viewBox="0 0 360 156" class="fg-svg" role="img" aria-label="单级萃取物料流股与组分衡算框图">' +
+        '<rect x="124" y="42" width="112" height="68" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>' +
+        '<text x="180" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">单级萃取器 M</text>' +
+        '<text x="180" y="90" text-anchor="middle" font-size="10" fill="#475569">F + S = M = E + R</text>' +
+        '<line x1="18" y1="58" x2="122" y2="58" stroke="#d97706" stroke-width="2.4"/><text x="16" y="50" font-size="11" font-weight="800" fill="#b45309">原料 F (A+B)</text>' +
+        '<line x1="18" y1="94" x2="122" y2="94" stroke="#1d4ed8" stroke-width="2.4"/><text x="16" y="110" font-size="11" font-weight="800" fill="#1d4ed8">纯溶剂 S</text>' +
+        '<line x1="236" y1="58" x2="342" y2="58" stroke="#059669" stroke-width="2.4"/><text x="248" y="50" font-size="11" font-weight="800" fill="#047857">萃取相 E (y_A,y_B,y_S)</text>' +
+        '<line x1="236" y1="94" x2="342" y2="94" stroke="#dc2626" stroke-width="2.4"/><text x="248" y="110" font-size="11" font-weight="800" fill="#dc2626">萃余相 R (x_A,x_B,x_S)</text>' +
+        '<text x="180" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">解析法核心：对 A、B 分别列 2 个方程直接解出 E 与 R，再算 S = E + R − F</text>' +
+        '</svg>';
+    }
+    // dry_flow
+    return '<svg viewBox="0 0 360 176" class="fg-svg" role="img" aria-label="连续干燥器与预热器物料衡算流股图">' +
+      '<rect x="52" y="96" width="76" height="44" rx="9" fill="#fff7ed" stroke="#d97706" stroke-width="2"/>' +
+      '<text x="90" y="122" text-anchor="middle" font-size="11.5" font-weight="800" fill="#b45309">预热器</text>' +
+      '<rect x="174" y="42" width="114" height="98" rx="12" fill="#f0f7ff" stroke="#1d4ed8" stroke-width="2"/>' +
+      '<text x="231" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">连续干燥器</text>' +
+      '<text x="231" y="102" text-anchor="middle" font-size="10" fill="#475569">蒸发水分 W</text>' +
+      '<text x="231" y="118" text-anchor="middle" font-size="9.5" fill="#1d4ed8">W=G_c(X₁−X₂)=L(H₂−H₀)</text>' +
+      // Wet solid G1 -> G2
+      '<line x1="88" y1="62" x2="172" y2="62" stroke="#059669" stroke-width="2.4"/><text x="64" y="54" font-size="11" font-weight="800" fill="#047857">湿料 G₁, w₁→X₁</text>' +
+      '<line x1="288" y1="62" x2="350" y2="62" stroke="#059669" stroke-width="2.4"/><text x="292" y="54" font-size="11" font-weight="800" fill="#047857">干品 G₂, w₂</text>' +
+      // Air H0 -> Preheater -> H1=H0 -> Dryer -> H2
+      '<line x1="12" y1="118" x2="50" y2="118" stroke="#dc2626" stroke-width="2.2"/><text x="10" y="152" font-size="10.5" font-weight="700" fill="#dc2626">新风 L, H₀</text>' +
+      '<line x1="128" y1="118" x2="172" y2="118" stroke="#dc2626" stroke-width="2.2"/><text x="132" y="110" font-size="10" font-weight="700" fill="#b45309">H₁=H₀</text>' +
+      '<line x1="288" y1="118" x2="350" y2="118" stroke="#dc2626" stroke-width="2.2"/><text x="292" y="110" font-size="10.5" font-weight="800" fill="#dc2626">废气 L, H₂</text>' +
+      '<text x="180" y="168" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">两大不变量：绝干料 G_c = G₁(1−w₁) = G₂(1−w₂) ｜ 绝干空气 L 全程不变</text>' +
+      '</svg>';
+  }
+
+  return {
+    extTriStepSVG: extTriStepSVG,
+    leverRulerSVG: leverRulerSVG,
+    mtStepSVG: mtStepSVG,
+    absStepSVG: absStepSVG,
+    loadPerfSVG: loadPerfSVG,
+    hiChartSVG: hiChartSVG,
+    processFlowSVG: processFlowSVG
+  };
+})();
+
+/* ==========================================================================
+   化工原理 v12 · Tier A 核心大题/作图题保姆级精讲数据 + 分章零基础补课 & 避坑表
+   ========================================================================== */
+function fgFrac(num, den) {
+  return '<span class="fg-frac"><span class="fg-num">' + num + '</span><span class="fg-den">' + den + '</span></span>';
+}
+
+const YL_CH_BASICS = {
+  dist: {
+    title: '零基础补课：3 分钟看懂连续精馏塔在干嘛',
+    svg: function () { return YL_GUIDE_SVGS.processFlowSVG('dist_col'); },
+    cap: '图 0：连续精馏塔全塔控制体与上下两段流量关系',
+    bullets: [
+      '<b>分离原理</b>：利用双组分挥发度不同（相对挥发度 α > 1），通过<strong>多次部分汽化 + 多次部分冷凝</strong>，把易挥发组分富集到塔顶 D，难挥发组分留在塔釜 W。',
+      '<b>两个核心界面</b>：<b>同板走平衡线</b>（离开同一块理论板的液相 x<sub>n</sub> 与气相 y<sub>n</sub> 成相平衡）；<b>相邻板走操作线</b>（下流液 x<sub>n−1</sub> 与上升气 y<sub>n</sub> 在板间相遇，满足物料衡算）。',
+      '<b>进料热状态参数 q</b>：q 就是进料中<strong>液体摩尔分率</strong>（泡点液 q=1 竖线；露点汽 q=0 水平线；冷液 q>1 向右斜；过热汽 q<0 向左斜；汽液混合 0&lt;q&lt;1 位于第二象限）。',
+      '<b>全凝器 vs 分凝器</b>：全凝器把塔顶上升蒸气全部冷凝，组成不变故 y<sub>1</sub> = x<sub>D</sub>（不计板数）；分凝器只冷凝回流液 x<sub>0</sub>，气相采出 y<sub>0</sub> = x<sub>D</sub> 与 x<sub>0</sub> 成平衡（计 1 块理论板）。'
+    ]
+  },
+  abs: {
+    title: '零基础补课：3 分钟看懂逆流填料吸收塔',
+    svg: function () { return YL_GUIDE_SVGS.processFlowSVG('abs_col'); },
+    cap: '图 0：逆流填料吸收塔控制体（牢记：下标 1 = 塔底、2 = 塔顶）',
+    bullets: [
+      '<b>在干嘛</b>：让含溶质的混合气从塔底往上走（Y<sub>1</sub> → Y<sub>2</sub>），吸收剂液体从塔顶往下淋（X<sub>2</sub> → X<sub>1</sub>），把气体里值钱或有害的溶质“洗”进液体里。',
+      '<b>为什么用摩尔比 Y、X 和惰性量 V、L</b>：吸收过程中溶质不断从气相跑进液相，总气量总液量都在变，但<strong>惰性气体流量 V 和纯溶剂流量 L 永远不变</strong>，写物料衡算最省心：V(Y<sub>1</sub>−Y<sub>2</sub>) = L(X<sub>1</sub>−X<sub>2</sub>)。',
+      '<b>塔高公式 Z = H<sub>OG</sub> · N<sub>OG</sub></b>：H<sub>OG</sub>（传质单元高度，单位 m）只看设备与传质阻力；N<sub>OG</sub>（传质单元数，无量纲）只看分离任务有多难。两者一乘就是所需填料高度 Z。',
+      '<b>最小液气比 (L/V)<sub>min</sub></b>：塔底出液最多浓到与进气 Y<sub>1</sub> 平衡的极限 X<sub>1</sub>* = Y<sub>1</sub>/m，此时塔高需无穷大；工程上放大 1.1~2.0 倍作实际液气比。'
+    ]
+  },
+  tower: {
+    title: '零基础补课：3 分钟看懂板式塔与填料塔流体力学',
+    svg: function () { return YL_GUIDE_SVGS.loadPerfSVG(); },
+    cap: '图 0：板式塔气液负荷性能图五条边界线与适宜操作区',
+    bullets: [
+      '<b>板式塔怕“太小”也怕“太大”</b>：气速太小 → 托不住板上液层发生<strong>漏液</strong>（气相下限）；气速太大 → 雾沫夹带过多甚至把液体顶死在降液管里发生<strong>液泛</strong>（气相上限）。',
+      '<b>负荷性能图五条线</b>：上两条防过载（①过量雾沫夹带线、②液泛线），右一条防溢流（③液相负荷上限），底一条防漏液（④漏液线），左一条防干板（⑤液相负荷下限）。五线围出的绿色区域就是适宜操作区。',
+      '<b>操作弹性怎么求</b>：保持液气比 L<sub>s</sub>/V<sub>s</sub> 不变，从坐标原点 (0,0) 连线穿过操作点 P 分别交上下边界得 V<sub>s,max</sub> 与 V<sub>s,min</sub>，比值 V<sub>s,max</sub>/V<sub>s,min</sub> 即操作弹性。',
+      '<b>填料塔两个转折点</b>：气速升高时，液膜开始被气体明显拖滞的点叫<strong>载点</strong>；液体被吹住无法下流、压降骤增的点叫<strong>泛点</strong>，正常操作取泛点气速的 50%~80%。'
+    ]
+  },
+  ext: {
+    title: '零基础补课：3 分钟看懂液-液萃取与直角三角相图',
+    svg: function () { return YL_GUIDE_SVGS.processFlowSVG('ext_single'); },
+    cap: '图 0：单级萃取混合（F+S=M）与分相（M=E+R）示意图',
+    bullets: [
+      '<b>萃取在干嘛</b>：原料 F 由溶质 A + 原溶剂 B 组成，加不互溶或部分互溶的新萃取剂 S 搅匀成和点 M，静置分两层：上/富溶剂层叫<strong>萃取相 E</strong>（带走大量 A），下/富原溶剂层叫<strong>萃余相 R</strong>。',
+      '<b>直角三角形相图怎么读</b>：横轴向右读 S 质量分数，纵轴向上读 A 质量分数，剩下的 B 自动满足 x<sub>B</sub> = 1 − x<sub>A</sub> − x<sub>S</sub>；拱形溶解度曲线里面是两相分层区，左支读 R、右支读 E。',
+      '<b>为什么要用辅助曲线“接力”</b>：已知左支 R 点想找与它平衡的右支 E 点，水平线从 R 撞到辅助曲线得中继点 P，再竖直向上撞右支就精准锁定 E（若题设分配系数 k<sub>A</sub>=1，则联结线本身就是水平线，直接水平穿到右支！）。',
+      '<b>杠杆规则（读横坐标就行！）</b>：因为和点 M 在 FS 线段上，故 S / F = MF / MS；利用相似三角形，直接用横坐标比 x<sub>SM</sub> / (1 − x<sub>SM</sub>) 算，根本不用拿直尺量斜线！'
+    ]
+  },
+  dry: {
+    title: '零基础补课：3 分钟看懂连续干燥与湿空气 H–I 图',
+    svg: function () { return YL_GUIDE_SVGS.processFlowSVG('dry_flow'); },
+    cap: '图 0：连续干燥系统双控制体与两大不变量（绝干料 G_c、绝干空气 L）',
+    bullets: [
+      '<b>全章最核心的一条铁律</b>：湿物料进出干燥器总质量在变（水跑了），但<strong>绝干料质量 G<sub>c</sub> 永远不变</strong>；空气进出湿度在变，但<strong>绝干空气流量 L 永远不变</strong>！',
+      '<b>湿基 w 必须先换算成干基 X</b>：湿基含水量 w 以“湿料总重”为分母，不能直接拿 G<sub>1</sub>(w<sub>1</sub>−w<sub>2</sub>) 算水分蒸发量！必须先转干基 X = w/(1−w)，再用 W = G<sub>c</sub>(X<sub>1</sub>−X<sub>2</sub>)。',
+      '<b>新鲜湿空气消耗量 L<sub>0</sub></b>：算出绝干气量 L = W/(H<sub>2</sub>−H<sub>0</sub>) 后，乘以 (1+H<sub>0</sub>) 得新鲜湿空气质量流量 L<sub>0</sub>；若问体积风量 V<sub>0</sub>，拿绝干气 L 直接乘新鲜空气湿比容 v<sub>H0</sub>。',
+      '<b>湿空气三温度与起雾原理</b>：未饱和空气永远满足 t &gt; t<sub>w</sub> &gt; t<sub>d</sub>；只要湿空气等湿（H 不变）降温跌破露点温度 t<sub>d</sub>，多余水汽就会凝结成雾滴（如冬天车窗内侧、夏天冰水瓶外壁）。'
+    ]
+  }
+};
+
+const YL_CH_PITFALLS = {
+  dist: [
+    ['泡点 / 露点 q 值搞反', '把饱和液体记成 q=0 或把饱和蒸汽记成 q=1', '牢记「q = 进料中液体分率」：泡点液 q=1（竖线 x_q=x_F），露点汽 q=0（水平线 y_q=x_F）'],
+    ['全凝器与分凝器混用', '分凝器也直接写 y₁ = x_D，丢掉平衡关系', '全凝器 y₁ = x_D（0 块板）；分凝器气相采出 y₀ = x_D，先算平衡回流液 x₀ 再代操作线得 y₁（计 1 块板）'],
+    ['R_min 忘记乘倍数', '把算出来的最小回流比直接代进操作线', '题干通常给 R = 1.5 R_min 或 2 R_min，必须乘倍数得到实际操作回流比 R 再写精馏段方程'],
+    ['相邻板与同板代混', '把同一块理论板的 (x_n, y_n) 代进操作线', '同板 (x_n, y_n) 走相平衡方程；板间相遇流股 (x_{n−1}, y_n) 或 (x_n, y_{n+1}) 才走操作线'],
+    ['阶梯画板忘记过 Q 换线', '画过交点 Q 仍继续碰精馏段操作线', '水平线一旦跨过两操作线交点 Q，竖直线立刻改碰提馏段操作线，此时所在板即为最适宜进料板']
+  ],
+  abs: [
+    ['总气量直接当惰气 V', '忘记把混合气总流量乘以 (1 − y₁)', '先换算摩尔量再乘 (1 − y₁) 得惰性气体流量 V；非标况温度 t ℃ 别忘乘 273/(273+t)'],
+    ['塔底/塔顶下标 1、2 颠倒', '把进塔气体写成 Y₂ 或把纯溶剂写成 X₁=0', '逆流吸收永远 1 = 塔底（浓端：Y₁ 进气、X₁ 出液），2 = 塔顶（稀端：Y₂ 排气、X₂ 进液）'],
+    ['漏掉分子/分母转换 Y 与 y', '直接用摩尔分数 y 替代摩尔比 Y 算物料衡算', '低浓度可近似但考试稳妥做法是先转摩尔比 Y = y/(1−y)，回收率 η = (Y₁−Y₂)/Y₁'],
+    ['塔径 D 与截面积 Ω 算错', '把塔径直接当面积代入 H_OG = V/(K_ya·Ω)', '看清题目给的是 Ω 还是直径 D：给直径必须先算 Ω = πD²/4'],
+    ['N_OG 写单位或脱吸因数 S 写反', '把 S 写成 L/(mV) 或给 N_OG 加上单位 m', 'S = mV/L（吸收因数 A 的倒数）；N_OG 无量纲，只有 H_OG 和 Z 的单位是 m']
+  ],
+  tower: [
+    ['漏液线与液相下限混为一谈', '把限定气相下限的线答成液相下限线', '限定气相负荷下限 = 漏液线（下方斜线）；限定液相负荷下限 = 堰上液层过低线（左侧竖线）'],
+    ['操作弹性公式写反', '拿 V_min / V_max 或忘记从原点引直线', '操作弹性 = V_s,max / V_s,min > 1，必须过原点 (0,0) 与操作点 P 作直线交上下边界'],
+    ['两种液泛机理答不全', '只写降液管液泛漏掉夹带液泛', '板式塔液泛分两类：① 夹带液泛（气速过高雾沫夹带急剧上升）；② 降液管液泛（液流受阻管内液面升至上板）'],
+    ['填料塔气速选值搞错', '写成高于泛点气速或取 100%', '正常操作气速应低于泛点气速，一般取泛点气速的 50%~80%（过低传质差、过高液泛）']
+  ],
+  ext: [
+    ['把杠杆两臂分子分母写反', '错写成 S / F = MS / MF', '牢记「近大远小」：M 靠近谁谁的量就大，求 S 分子是对侧臂 MF → S / F = MF / MS'],
+    ['辅助曲线水平/竖直顺序颠倒', '过 R 先竖直再水平导致找不到交点', '先水平（保 A 不变）交辅助曲线得 P → 再竖直（保 S 不变）交溶解度曲线右支得 E'],
+    ['把 k_A > 1 当成可分离充分条件', '以为分配系数大于 1 就一定能分离 A、B', '能否分离看选择性系数 β = k_A / k_B > 1（β = 1 无法分离），k_A > 1 只说明 A 易进萃取相'],
+    ['质量分数与质量比混用', '完全不互溶二级错流直接用质量分数套 Y=mX', '不互溶体系衡算必须用质量比 X = x_A/(1−x_A) 和原溶剂纯量 B = F(1−x_FA) 列式']
+  ],
+  dry: [
+    ['直接用湿基含水量减法算 W', '错写 W = G₁(w₁ − w₂) 导致全题崩溃', '严禁直接减 w！必须先算绝干料 G_c = G₁(1−w₁) 和干基 X = w/(1−w)，再用 W = G_c(X₁−X₂)'],
+    ['进料 G₁ 与干产品 G₂ 审错', '题目给干产品量 G₂ 却当成湿进料 G₁ 算', '审题第一眼圈出给的是 G₁（湿进料，配 w₁）还是 G₂（干产品，配 w₂），分别用 G_c = G₁(1−w₁) 或 G₂(1−w₂)'],
+    ['体积风量乘错基准', '拿湿空气质量 L₀ 去乘湿比容 v_H', '湿比容 v_H 的分母是“kg 绝干空气”，所以体积风量 V_湿 = L · v_H（乘绝干空气 L，不是 L₀！）'],
+    ['温度换算漏掉开尔文比例', '湿比容里漏乘 (273+t)/273', '常压湿比容 v_H = (0.772 + 1.244 H) × (273+t)/273，温度必须按绝热比例修正'],
+    ['结合水/平衡水定义搞混', '以为平衡水就是结合水', '平衡水 vs 自由水按「能否被当前空气除去」分；结合水 vs 非结合水按「与物料结合力性质」分，结合水 ≥ 平衡水']
+  ]
+};
+
+/* ==========================================================================
+   Tier A 核心母题与计算/作图大题：逐题保姆级精讲库
+   Key 规范：'big:<mb.id>' | 'quiz:<q.id>' | 'bs:<sh.id>'
+   ========================================================================== */
+const YL_DEEP_GUIDES = {
+  /* -------------------- 1. 萃取图解法（直接对标参考页王牌精讲！） -------------------- */
+  'big:mb-ext-1': {
+    ch: 'ext',
+    kicker: '化工原理（下册）· 第 4 章 液-液萃取 · 10 分图解必考母题',
+    title: '直角三角形单级萃取图解法 + 辅助曲线接力 + 杠杆规则',
+    sub: '辅助曲线「接力」找 E（含 k_A=1 水平联结线）+ 杠杆规则 · 零基础一格一步手画 · 附公式原图',
+    chips: ['S / F = MF / MS', '水平交辅助曲线得 P', '竖直交右支得 E', 'k_A = y_A / x_A'],
+    oneLine: '先把已知的 F、S、R 标到直角三角形相图上，用「水平撞辅助曲线得 P → 竖直撞右支得 E」找到平衡萃取相 E，再连 RE 与 FS 交出和点 M，最后把 FS 当尺子读横坐标算杠杆比求出溶剂用量 S！',
+    summaryTable: [
+      ['核心寻点链', 'F → FS → R → P → E → M', '两步接力定 E，两线相交定 M'],
+      ['溶剂用量 S', 'S = F × ' + fgFrac('x<sub>SM</sub>', '1 − x<sub>SM</sub>'), '杠杆规则 S/F = <span class="fg-ov">MF</span>/<span class="fg-ov">MS</span>，直接读横坐标'],
+      ['萃取/萃余量', 'E + R = F + S = M', '杠杆规则 E/R = <span class="fg-ov">MR</span>/<span class="fg-ov">ME</span>，再按 A 衡算复核'],
+      ['特殊情况 k_A=1', '过 R 直接水平穿到右支得 E', 'k_A = y_A/x_A = 1 ⇒ y_A = x_A，联结线本身水平']
+    ],
+    summaryNote: '考场读图允许 ±0.01 误差；只要画线逻辑对、把读出的坐标写清楚再代公式，就能稳拿满分！',
+    given: [
+      '<b>典型母题 1（作业第 4 题 · 辅助曲线法）</b>：F = 120 kg 原料液（含 A 45%、B 55%），加纯溶剂 S 单级萃取，要求萃余相含 A 降至 x<sub>A</sub> = 10%（质量分数），已知直角三角形相图与辅助曲线，求 S、E 组成及分配系数 k<sub>A</sub>。',
+      '<b>典型母题 2（2020 真题 · 水平联结线 k_A=1）</b>：F = 1000 kg/h（含 A 30%），加纯溶剂 S 萃取至 x<sub>R</sub> = 10%，已知该温度下分配系数 k<sub>A</sub> = 1（即 y<sub>A</sub> = x<sub>A</sub> 水平联结线），求溶剂量 S 与萃取相 E 量。',
+      '<b>单位提示</b>：题中组成均为<strong>质量分数</strong>，全过程直接用 kg 算，无需换算摩尔！'
+    ],
+    stepDrawTitle: '照着手画：相图画线的 7 步，一格一步',
+    stepDrawLead: '下面 7 张图画在完全同一张直角三角形相图上。每步<strong>最粗最亮的那条线 + 带数字圆点</strong>是这一步新画的动作，前面画过的线淡色留底方便对照抄画。',
+    stepDraws: [
+      { n: 1, title: '定原料点 F', desc: '纯原料 F 不含溶剂（x<sub>S</sub>=0），直接落在纵轴 AB 边上，按 A 质量分数（例 0.45）点出 F。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(1); } },
+      { n: 2, title: '连混合线 FS', desc: '纯溶剂 S 在右下顶点 (1, 0)。用直尺连接 F 与 S：因为 M = F + S，和点 M 必定落在线段 FS 上。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(2); } },
+      { n: 3, title: '定萃余相 R', desc: '按题目要求萃余相溶质含量（例 x<sub>A</sub>=0.10），在溶解度曲线<strong>左支</strong>点出 R，顺便读出其 x<sub>S</sub>≈0.01。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(3); } },
+      { n: 4, title: '过 R 作水平线 → 交辅助曲线于 P', desc: '水平线 = 纵坐标 A 不变（0.10）；撞到辅助曲线交点为 P，读出 P 横坐标 S ≈ 0.66。（注：若题设 k<sub>A</sub>=1，则跳过辅助曲线直接向右撞溶解度曲线右支就是 E！）', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(4); } },
+      { n: 5, title: '过 P 作竖直线 → 交溶解度曲线右支得 E', desc: '竖直线 = 横坐标 S 不变（0.66）；撞到溶解度曲线<strong>右支</strong>即平衡萃取相 E，读出 y<sub>A</sub>≈0.33、y<sub>S</sub>≈0.66，补出 y<sub>B</sub> = 1−0.33−0.66 = 0.01。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(5); } },
+      { n: 6, title: '连 RE 联结线 → 交 FS 于和点 M', desc: '平衡两相 E 与 R 的和点也必在联结线 RE 上！RE 与 FS 的唯一交点就是和点 M，读出 M 横坐标 x<sub>SM</sub> ≈ 0.436。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(6); } },
+      { n: 7, title: '用杠杆规则量 MF、MS → 算出溶剂 S', desc: '无需拿尺量斜线！由相似三角形，直接用横坐标差代线段长：MF = x<sub>SM</sub>−0 = 0.436，MS = 1−0.436 = 0.564。', svg: function () { return YL_GUIDE_SVGS.extTriStepSVG(7); } }
+    ],
+    stepDrawMnemonic: '考场画线口诀：①定 F → ②连 FS → ③左支定 R → ④水平撞辅助曲线得 P → ⑤竖直撞右支得 E → ⑥连 RE 交 FS 得 M → ⑦横坐标杠杆比算 S！（遇 k_A=1 时 ④⑤ 合并为一步水平直穿右支得 E）',
+    subQs: [
+      {
+        no: 1, title: '求所需纯萃取剂用量 S（杠杆规则示范：F=120 kg）', ans: 'S ≈ 93 kg',
+        steps: [
+          '从图上读出三点横坐标（S 质量分数）：F 点为 0、和点 M 为 0.436、纯溶剂 S 为 1.000。',
+          '杠杆规则记住<strong>近大远小</strong>：求 S，分子放对侧臂 <span class="fg-ov">MF</span>，分母放靠近 S 的臂 <span class="fg-ov">MS</span>。'
+        ],
+        formula: fgFrac('S', 'F') + ' = ' + fgFrac('<span class="fg-ov">MF</span>', '<span class="fg-ov">MS</span>') + ' = ' + fgFrac('0.436 − 0', '1.000 − 0.436') + ' = ' + fgFrac('0.436', '0.564') + ' ≈ 0.773 &nbsp;⇒&nbsp; S = 120 × 0.773 ≈ <b>92.8 ≈ 93 kg</b>',
+        svg: function () { return YL_GUIDE_SVGS.leverRulerSVG({ title: '把 FS 线段当尺子（读数 = S 的质量分数）', leftLbl: 'F 0.000', midLbl: 'M 0.436', rightLbl: 'S 1.000', leftSpan: 'MF = 0.436 (对应 S)', rightSpan: 'MS = 0.564 (对应 F)', ratio: 0.436 }); },
+        ok: '✓ 独立复核（组分 A 守恒）：进塔 A = 120×0.45 = 54.0 kg；M 点总质量 120+92.8 = 212.8 kg，理论 x<sub>AM</sub> = 54.0/212.8 = 0.254，与图上 M 点纵坐标 0.254 严丝合缝！',
+        tip: '读图复检：若算出的理论 x<sub>AM</sub> 与相图上 M 点的高度差超过 0.02，说明前面 FS 或 RE 画歪了，立刻重核！'
+      },
+      {
+        no: 2, title: '读出萃取相 E 的组成并顺手验算 E、R 质量', ans: 'A 33% · S 66% · B 1%',
+        steps: [
+          '直接读相图右支 E 点：纵坐标 y<sub>A</sub> ≈ 0.33，横坐标 y<sub>S</sub> ≈ 0.66。',
+          '三组分加和必为 1：y<sub>B</sub> = 1 − 0.33 − 0.66 = 0.01（即 1%）。'
+        ],
+        formula: 'y<sub>A</sub> ≈ 0.33，&nbsp; y<sub>S</sub> ≈ 0.66，&nbsp; y<sub>B</sub> = 1 − 0.33 − 0.66 = <b>0.01</b>',
+        optBlock: {
+          pill: '选做 · 顺手把 E、R 算出来双向交叉验算',
+          formula: fgFrac('E', 'R') + ' = ' + fgFrac('<span class="fg-ov">MR</span>', '<span class="fg-ov">ME</span>') + ' = ' + fgFrac('0.436 − 0.010', '0.659 − 0.436') + ' = ' + fgFrac('0.426', '0.223') + ' &nbsp;⇒&nbsp; E = 212.8 × ' + fgFrac('0.426', '0.649') + ' ≈ <b>140 kg</b>，R ≈ <b>73 kg</b>',
+          note: '换解析法联立 A、B 衡算（0.334E + 0.10R = 54；0.007E + 0.89R = 66）解得 E = 139.8 kg、R = 73.1 kg → S = E + R − F = 92.9 kg ✓ 两条路径误差不到 0.2 kg！'
+        },
+        svg: function () { return YL_GUIDE_SVGS.leverRulerSVG({ title: '把 RE 联结线当尺子（读数 = S 的质量分数）', leftLbl: 'R 0.010', midLbl: 'M 0.436', rightLbl: 'E 0.659', leftSpan: 'MR = 0.426 (对应 E)', rightSpan: 'ME = 0.223 (对应 R)', ratio: 0.656 }); }
+      },
+      {
+        no: 3, title: '计算分配系数 k_A（及选择性系数 β 判断）', ans: 'k_A ≈ 3.3',
+        steps: [
+          '分配系数 k<sub>A</sub> = 平衡萃取相中 A 分数 ÷ 萃余相中 A 分数（记住：<strong>萃取相 E 在分子，萃余相 R 在分母</strong>）。'
+        ],
+        formula: 'k<sub>A</sub> = ' + fgFrac('y<sub>A</sub>', 'x<sub>A</sub>') + ' = ' + fgFrac('0.33', '0.10') + ' ≈ <b>3.3</b> &nbsp;（k<sub>A</sub> &gt; 1 说明溶质 A 更喜欢溶进萃取相 E）',
+        ok: '✓ 答：分配系数 k_A ≈ 3.3（允许 3.2~3.5 读图范围）。'
+      }
+    ],
+    formulaIds: ['ext-f1', 'ext-f2', 'ext-f3', 'ext-f4']
+  },
+
+  /* -------------------- 2. 萃取解析法（mb-ext-2 & q-e-k1） -------------------- */
+  'quiz:q-e-k1': {
+    ch: 'ext',
+    kicker: '化工原理（下册）· 第 4 章 液-液萃取 · 10 分解析法核心计算题',
+    title: '单级萃取解析法：A/B 组分联立方程求 E、R、S 与选择性系数 β',
+    sub: '不靠画图纯代数求解 · 2 个线性方程定 E/R + 溶剂 S 独立复核 + β 计算',
+    chips: ['E = 823.5 kg/h', 'R = 745.1 kg/h', 'S = 568.6 kg/h', 'β = 35.0'],
+    oneLine: '原料 F 里只含 A 和 B（不含 S），所以先对 A、B 分别列 2 个物料守恒方程直接解出萃取相 E 和萃余相 R，再由总质量守恒 S = E + R − F 一步算出溶剂用量，最后用 S 组分衡算反向复核！',
+    summaryTable: [
+      ['萃取相流量 E', '823.5 kg/h', '由 A、B 两组分线性方程组联立消元求得'],
+      ['萃余相流量 R', '745.1 kg/h', '代入 B 组分方程 0.05E + 0.75R = 600'],
+      ['纯萃取剂 S', '568.6 kg/h', 'S = E + R − F，且经 S 组分衡算严密复核'],
+      ['选择性系数 β', '35.0', 'β = k_A / k_B = 2.333 / 0.0667 = 35.0 ≫ 1']
+    ],
+    given: [
+      '<b>进料 F</b>：1000 kg/h，含溶质 x<sub>FA</sub> = 0.40（即 400 kg/h），原溶剂 x<sub>FB</sub> = 0.60（即 600 kg/h），纯萃取剂 S（不含 A、B）。',
+      '<b>平衡萃取相 E</b>：y<sub>A</sub> = 0.35，y<sub>B</sub> = 0.05，y<sub>S</sub> = 0.60（和 = 1.00 ✓）。',
+      '<b>平衡萃余相 R</b>：x<sub>A</sub> = 0.15，x<sub>B</sub> = 0.75，x<sub>S</sub> = 0.10（和 = 1.00 ✓）。',
+      '<b>求解目标</b>：萃取相 E、萃余相 R、纯萃取剂 S 与选择性系数 β。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '列 A、B 两组分物料衡算方程并消元求 E、R', ans: 'E = 823.5 · R = 745.1 kg/h',
+        steps: [
+          '为什么先列 A 和 B 而不先列 S？因为纯萃取剂 S 不含 A 也不含 B，进料里的 A（400 kg/h）和 B（600 kg/h）全部跑到 E 和 R 里去了，方程里<strong>完全不出现未知数 S</strong>！',
+          '列方程 ①（A 守恒）：0.35 E + 0.15 R = 400；列方程 ②（B 守恒）：0.05 E + 0.75 R = 600。',
+          '把方程 ① 两边同乘 5 得 1.75 E + 0.75 R = 2000，再减去方程 ② 直接消掉 R！'
+        ],
+        formula: '(1.75 − 0.05) E = 2000 − 600 &nbsp;⇒&nbsp; E = ' + fgFrac('1400', '1.70') + ' = <b>823.5 kg/h</b><br>R = ' + fgFrac('600 − 0.05 × 823.5', '0.75') + ' = ' + fgFrac('558.82', '0.75') + ' = <b>745.1 kg/h</b>',
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('ext_single'); }
+      },
+      {
+        no: 2, title: '由总物料衡算求纯溶剂用量 S，并用 S 组分衡算复核', ans: 'S = 568.6 kg/h',
+        steps: [
+          '单级萃取总质量守恒：进料 F + 纯溶剂 S = 萃取相 E + 萃余相 R。',
+          '移项得 S = E + R − F，代值即得结果。'
+        ],
+        formula: 'S = E + R − F = 823.5 + 745.1 − 1000 = <b>568.6 kg/h</b>',
+        ok: '✓ 独立复核（S 组分守恒）：E 与 R 带出的溶剂总量 = 0.60×823.5 + 0.10×745.1 = 494.1 + 74.5 = <b>568.6 kg/h</b>，小数点后一位完全一致！'
+      },
+      {
+        no: 3, title: '求分配系数 k_A、k_B 与选择性系数 β', ans: 'β = 35.0',
+        steps: [
+          '分别算出溶质 A 与原溶剂 B 的分配系数（记住 E 在上、R 在下）。',
+          '两数相除得选择性系数 β = k<sub>A</sub> / k<sub>B</sub>。'
+        ],
+        formula: 'k<sub>A</sub> = ' + fgFrac('0.35', '0.15') + ' = 2.333，&nbsp; k<sub>B</sub> = ' + fgFrac('0.05', '0.75') + ' = 0.0667 &nbsp;⇒&nbsp; β = ' + fgFrac('2.333', '0.0667') + ' = <b>35.0</b>',
+        tip: 'β = 35.0 远大于 1，表明萃取剂 S 对溶质 A 的选择性极佳，单级分离效果非常好。'
+      }
+    ],
+    formulaIds: ['ext-f3', 'ext-f4', 'ext-f1']
+  },
+
+  'big:mb-ext-3': {
+    ch: 'ext',
+    kicker: '化工原理（下册）· 第 4 章 液-液萃取 · 10 分多级变式母题',
+    title: '完全不互溶体系二级错流萃取（质量比 Y = mX 逐级递推）',
+    sub: '不互溶先转质量比 X、Y + 原溶剂纯量 B 不变 + 逐级递推求每级萃余相组成与收率',
+    chips: ['B = F(1−x_FA) 不变', 'X = x/(1−x)', 'Y_n = mX_n', '错流每级加纯 S'],
+    oneLine: '原溶剂 B 与萃取剂 S 完全不互溶时，每级 B 和 S 都不串相，先把质量分数转成质量比 X，再对第 1 级、第 2 级依次套单级守恒式 B(X_{n-1}−X_n) = S_n·mX_n 一步解出 X₁、X₂！',
+    summaryTable: [
+      ['核心不变量', 'B = F(1 − x<sub>FA</sub>)', '原溶剂纯量 B 穿过所有级永远不变'],
+      ['单级递推公式', 'X<sub>n</sub> = ' + fgFrac('X<sub>n−1</sub>', '1 + m S<sub>n</sub> / B'), '由 B(X<sub>n−1</sub>−X<sub>n</sub>)=S<sub>n</sub>Y<sub>n</sub> 与 Y<sub>n</sub>=mX<sub>n</sub> 直接化简'],
+      ['溶质总萃取率', 'η = ' + fgFrac('X<sub>F</sub> − X<sub>2</sub>', 'X<sub>F</sub>') + ' × 100%', '只看进料与最终萃余相的质量比差']
+    ],
+    given: [
+      '<b>特点识别</b>：题干出现「原溶剂 B 与萃取剂 S <strong>完全不互溶</strong>」「平衡关系 Y = mX」「分两级各加入纯溶剂 S₁、S₂（错流）」时立刻启用本套公式。',
+      '<b>关键转换</b>：绝不可直接拿质量分数 x 套 Y = mX！必须先算质量比 X<sub>F</sub> = x<sub>FA</sub>/(1 − x<sub>FA</sub>)。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '画二级错流框图并推导出万能单级递推式', ans: 'X_n = X_{n−1} / (1 + mS_n/B)',
+        steps: [
+          '第 n 级进入的是纯萃取剂 S<sub>n</sub>（Y<sub>0</sub> = 0）和上一级萃余相（纯 B 流量，质量比 X<sub>n−1</sub>）。',
+          '列第 n 级溶质 A 守恒：B(X<sub>n−1</sub> − X<sub>n</sub>) = S<sub>n</sub>(Y<sub>n</sub> − 0)。',
+          '把相平衡关系 Y<sub>n</sub> = m X<sub>n</sub> 代入并整理出 X<sub>n</sub>：'
+        ],
+        formula: 'B(X<sub>n−1</sub> − X<sub>n</sub>) = S<sub>n</sub> · m X<sub>n</sub> &nbsp;⇒&nbsp; X<sub>n</sub> = ' + fgFrac('X<sub>n−1</sub>', '1 + ' + fgFrac('m S<sub>n</sub>', 'B')),
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('ext_cross'); },
+        ok: '✓ 两级等量加溶剂（S₁ = S₂ = S）时：X₂ = X_F / (1 + mS/B)²，比一次把 2S 全加进单级（X₁ = X_F / (1 + 2mS/B)）萃得更干净！'
+      }
+    ],
+    formulaIds: ['ext-f4', 'ext-f3']
+  },
+
+  /* -------------------- 3. 蒸馏全流程 & M-T 图 5 步一格一步（25 分王牌！） -------------------- */
+  'big:mb-dist-1': {
+    ch: 'dist',
+    kicker: '化工原理（下册）· 第 1 章 蒸馏 · 15 分头号必考大题母题',
+    title: '连续精馏全流程综合计算 + McCabe-Thiele 5 步一格一步图解',
+    sub: '全塔衡算 → q 线与交点 → R_min → 两段操作线 → 逐板/图解 · 覆盖 4 类高频考场开关',
+    chips: ['D = F(x_F−x_W)/(x_D−x_W)', '泡点 q=1 / 露点 q=0', 'R_min = (x_D−y_q)/(y_q−x_q)', '全凝 y₁=x_D'],
+    oneLine: '连续精馏 15 分大题永远走固定 5 步流水线：①全塔守恒锁死 D、W → ②看进料热状态定 q 与平衡交点 (x_q,y_q) → ③算 R_min 乘倍数得 R → ④写两段操作线 → ⑤正算塔顶 y₂ 或阶梯画理论板（过 Q 立刻换线）！',
+    summaryTable: [
+      ['步 1 全塔衡算', 'D = ' + fgFrac('F(x<sub>F</sub>−x<sub>W</sub>)', 'x<sub>D</sub>−x<sub>W</sub>'), '总衡算 F=D+W 与轻组分衡算消元得'],
+      ['步 2 进料 q 线', 'y = ' + fgFrac('q', 'q−1') + 'x − ' + fgFrac('x<sub>F</sub>', 'q−1'), '泡点 q=1 竖线 x_q=x_F；露点 q=0 水平 y_q=x_F'],
+      ['步 3 最小回流比', 'R<sub>min</sub> = ' + fgFrac('x<sub>D</sub> − y<sub>q</sub>', 'y<sub>q</sub> − x<sub>q</sub>'), '平衡交点 (x_q,y_q) 必须先用相平衡式算出'],
+      ['步 4 精馏段方程', 'y = ' + fgFrac('R', 'R+1') + 'x + ' + fgFrac('x<sub>D</sub>', 'R+1'), '斜率 R/(R+1)，纵截距 x_D/(R+1)']
+    ],
+    summaryNote: '四种考场开关（给回收率反求 x_D / 露点 q=0 / 分凝器计 1 板 / 从塔底倒算第 2 板）都在下面分步写清了！',
+    given: [
+      '<b>高频母题原型</b>：连续精馏塔分离理想二元物系（已知相对挥发度 α），给出进料量 F、进料组成 x<sub>F</sub>、热状态 q、塔顶 x<sub>D</sub>（或回收率 η<sub>D</sub>）、塔釜 x<sub>W</sub>（或 η<sub>W</sub>）及操作回流比倍数 R = k·R<sub>min</sub>。',
+      '<b>开关 A（露点进料 q=0）</b>：y<sub>q</sub> = x<sub>F</sub>，需把相平衡式反解为 x<sub>q</sub> = y<sub>q</sub> / [α − (α−1)y<sub>q</sub>]！',
+      '<b>开关 B（分凝器替代全凝器）</b>：塔顶气相采出 y<sub>0</sub> = x<sub>D</sub>，回流液 x<sub>0</sub> 与 y<sub>0</sub> 成平衡，再代入精馏段操作线求 y<sub>1</sub>。'
+    ],
+    stepDrawTitle: '照着手画：McCabe-Thiele 图解法 5 步，一格一步',
+    stepDrawLead: '每张图都用统一 x–y 坐标系（以 α=2.5、x_F=0.4、x_D=0.9、x_W=0.05、q=1、R=2 为例）：彩色粗线是本步新画，淡灰线保留前面步骤。',
+    stepDraws: [
+      { n: 1, title: '画对角线 y=x 与相平衡曲线', desc: '先连 (0,0)–(1,1) 对角线，再用 y = αx/[1+(α−1)x] 描出位于对角线上方的气液平衡曲线。', svg: function () { return YL_GUIDE_SVGS.mtStepSVG(1); } },
+      { n: 2, title: '在对角线上标定三点 x_W、x_F、x_D', desc: '由横轴 x_W、x_F、x_D 竖直引上交对角线，锁死塔釜、进料、塔顶三个基准点。', svg: function () { return YL_GUIDE_SVGS.mtStepSVG(2); } },
+      { n: 3, title: '过 (x_F, x_F) 画进料 q 线交平衡线于 (x_q, y_q)', desc: '泡点液 q=1 竖直向上；露点汽 q=0 水平向左；一般斜率 q/(q−1)。交平衡线得点 (x_q, y_q) 用来算 R_min。', svg: function () { return YL_GUIDE_SVGS.mtStepSVG(3); } },
+      { n: 4, title: '画精馏段操作线 + 提馏段操作线（交于 Q 点）', desc: '精馏段连 (x_D, x_D) 与纵轴截距 x_D/(R+1)；与 q 线交出点 Q；再连 Q 与 (x_W, x_W) 自动得到提馏段操作线！', svg: function () { return YL_GUIDE_SVGS.mtStepSVG(4); } },
+      { n: 5, title: '从 (x_D, x_D) 阶梯画理论板，过 Q 立刻换线', desc: '向左水平碰平衡线（求 x_n）、向下竖直碰操作线（求 y_{n+1}）= 1 块理论板；水平线跨过 Q 点后立刻改碰提馏段线！', svg: function () { return YL_GUIDE_SVGS.mtStepSVG(5); } }
+    ],
+    stepDrawMnemonic: '精馏图解口诀：①平衡线对角线 → ②对角定三点 → ③过 x_F 画 q 线 → ④截距连精馏段、交 Q 连提馏段 → ⑤从 x_D 阶梯画板、过 Q 换线！',
+    subQs: [
+      {
+        no: 1, title: '步 1：全塔物料衡算与回收率（示范：F=100, x_F=0.4, x_D=0.9, x_W=0.05）', ans: 'D=41.18 · W=58.82 kmol/h',
+        steps: [
+          '联立全塔总守恒 F = D + W 与易挥发组分守恒 F·x<sub>F</sub> = D·x<sub>D</sub> + W·x<sub>W</sub>，把 W = F − D 代入直接解出 D。',
+          '若题干给回收率 η<sub>D</sub> 和 x<sub>D</sub>，直接用 η<sub>D</sub> = (D·x<sub>D</sub>)/(F·x<sub>F</sub>) 反解 D = (η<sub>D</sub>·F·x<sub>F</sub>)/x<sub>D</sub>。'
+        ],
+        formula: 'D = ' + fgFrac('100 × (0.4 − 0.05)', '0.9 − 0.05') + ' = <b>41.18 kmol/h</b>，&nbsp; W = 100 − 41.18 = <b>58.82 kmol/h</b><br>η<sub>D</sub> = ' + fgFrac('41.18 × 0.9', '100 × 0.4') + ' = <b>92.65%</b>',
+        ok: '✓ 全塔轻组分复核：D·x_D + W·x_W = 41.18×0.9 + 58.82×0.05 = 37.06 + 2.94 = 40.00 = F·x_F ✓'
+      },
+      {
+        no: 2, title: '步 2：由进料 q 线定 (x_q, y_q) 与最小回流比 R_min', ans: 'R_min = 1.158',
+        steps: [
+          '泡点液进料 q = 1 → x<sub>q</sub> = x<sub>F</sub> = 0.40；代平衡式 y = αx/[1+(α−1)x]（α = 2.5）求出 y<sub>q</sub>。',
+          '再代最小回流比斜率式 R<sub>min</sub> = (x<sub>D</sub> − y<sub>q</sub>)/(y<sub>q</sub> − x<sub>q</sub>)。'
+        ],
+        formula: 'y<sub>q</sub> = ' + fgFrac('2.5 × 0.4', '1 + 1.5 × 0.4') + ' = 0.6250 &nbsp;⇒&nbsp; R<sub>min</sub> = ' + fgFrac('0.9 − 0.6250', '0.6250 − 0.4') + ' = <b>1.222</b>',
+        tip: '若题目给的是露点蒸汽进料（q=0），则 y_q = x_F，务必反解平衡式求 x_q = y_q / [α − (α−1)y_q]！'
+      },
+      {
+        no: 3, title: '步 3：写精馏段与提馏段操作线方程（R = 2）', ans: '精 y=0.667x+0.30 · 提 y=1.476x−0.024',
+        steps: [
+          '精馏段：直接代 R = 2, x<sub>D</sub> = 0.9 得 y = [R/(R+1)]x + x<sub>D</sub>/(R+1)。',
+          '提馏段最稳妥求法：先算段内液气流量 L′ = L + qF = RD + qF，V′ = V − (1−q)F = (R+1)D − (1−q)F，再写 y = (L′/V′)x − (W/V′)x<sub>W</sub>！'
+        ],
+        formula: '精馏段：y = ' + fgFrac('2', '3') + 'x + ' + fgFrac('0.9', '3') + ' = <b>0.6667x + 0.3000</b><br>L′ = 2×41.18 + 1×100 = 182.36，&nbsp; V′ = 3×41.18 = 123.54<br>提馏段：y = ' + fgFrac('182.36', '123.54') + 'x − ' + fgFrac('58.82 × 0.05', '123.54') + ' = <b>1.4761x − 0.0238</b>',
+        ok: '✓ 两操作线交点复核：把 x = x_F = 0.40 分别代进两条线 → 精馏段 y = 0.5667；提馏段 y = 1.4761×0.40 − 0.0238 = 0.5666 ✓ 两条线精准交于 q 线！'
+      }
+    ],
+    formulaIds: ['dist-f3', 'dist-f4', 'dist-f2', 'dist-f5', 'dist-f6', 'dist-f7']
+  },
+
+  'quiz:q-d-k2': {
+    ch: 'dist',
+    kicker: '化工原理（下册）· 第 1 章 蒸馏 · 汽液混合进料计算大题',
+    title: '汽液 1:1 混合进料（q = 0.5）：联立二次方程求 q 点、R_min 与两段操作线',
+    sub: '混合进料 q=0.5 斜率为 −1 · 联立平衡线解一元二次方程 · 1.5 倍 R_min 写操作线',
+    chips: ['q = 0.5', 'x_q = 0.3067', 'y_q = 0.4933', 'R_min = 2.181', 'R = 3.271'],
+    oneLine: '汽液 1:1 进料说明液体占一半（q=0.5），q 线斜率 q/(q−1) = −1，把它代入相对挥发度平衡式化为一元二次方程解出 (x_q, y_q)，后续求 R_min 和操作线就完全回到标准流程！',
+    summaryTable: [
+      ['进料热状态 q', 'q = 0.5', '蒸气:液体 = 1:1 ⇒ 液相摩尔分率 1/(1+1)=0.5'],
+      ['q 线方程', 'y = −x + 0.8', 'y = [0.5/(−0.5)]x − 0.4/(−0.5) = −x + 0.8'],
+      ['平衡交点 (x_q,y_q)', '(0.3067, 0.4933)', '联立 −x+0.8 = 2.2x/(1+1.2x) 取正根'],
+      ['R_min 与实际 R', 'R_min=2.181 · R=3.271', 'R = 1.5 × 2.181 = 3.271']
+    ],
+    given: [
+      '理想二元物系 α = 2.2，x<sub>F</sub> = 0.4，x<sub>D</sub> = 0.9，x<sub>W</sub> = 0.1。',
+      '进料为汽液混合物且蒸气 : 液体 = 1 : 1（摩尔比）；操作回流比 R = 1.5 R<sub>min</sub>。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '求进料热状态 q 与 q 线方程', ans: 'q = 0.5 · y = −x + 0.8',
+        steps: [
+          'q 代表进料中液体所占分率：液体 1 份、蒸气 1 份 → q = 1/(1+1) = 0.5。',
+          '代入 q 线标准方程 y = [q/(q−1)]x − x<sub>F</sub>/(q−1)。'
+        ],
+        formula: 'y = ' + fgFrac('0.5', '0.5 − 1') + 'x − ' + fgFrac('0.4', '0.5 − 1') + ' = <b>−x + 0.8</b>'
+      },
+      {
+        no: 2, title: '联立 q 线与相平衡方程解交点 (x_q, y_q) 与 R_min', ans: '(0.3067, 0.4933) · R_min = 2.181',
+        steps: [
+          '把 y = −x + 0.8 代入平衡式 y = 2.2x / (1 + 1.2x)，交叉相乘整理成标准一元二次方程。',
+          '用求根公式取位于 (0, 0.4) 之间的唯一物理正根 x<sub>q</sub>，再回代 q 线求 y<sub>q</sub>。'
+        ],
+        formula: '(−x + 0.8)(1 + 1.2x) = 2.2x &nbsp;⇒&nbsp; 1.2x² + 2.24x − 0.8 = 0<br>x<sub>q</sub> = ' + fgFrac('−2.24 + √(2.24² + 3.84)', '2.4') + ' = <b>0.3067</b>，&nbsp; y<sub>q</sub> = 0.8 − 0.3067 = <b>0.4933</b><br>R<sub>min</sub> = ' + fgFrac('0.9 − 0.4933', '0.4933 − 0.3067') + ' = <b>2.181</b>，&nbsp; R = 1.5 × 2.181 = <b>3.271</b>',
+        ok: '✓ 平衡式复核：2.2×0.3067 / (1 + 1.2×0.3067) = 0.6747 / 1.3680 = <b>0.4932</b> ≈ 0.4933 ✓'
+      },
+      {
+        no: 3, title: '写出精馏段与提馏段操作线方程', ans: '精 y=0.766x+0.211 · 提 y=1.351x−0.035',
+        steps: [
+          '精馏段直接代 R = 3.271、x<sub>D</sub> = 0.9。',
+          '提馏段可设基准 F = 100 kmol/h → D = 100×(0.4−0.1)/(0.9−0.1) = 37.5，W = 62.5；L′ = RD + qF = 172.66，V′ = (R+1)D − (1−q)F = 110.16（或者直接求精馏段与 q 线交点 Q 再与 (x_W,x_W) 两点连线！）。'
+        ],
+        formula: '精馏段：y = ' + fgFrac('3.271', '4.271') + 'x + ' + fgFrac('0.9', '4.271') + ' = <b>0.7659x + 0.2107</b><br>与 q 线交点 Q：0.7659x + 0.2107 = −x + 0.8 ⇒ x<sub>Q</sub> = 0.3337, y<sub>Q</sub> = 0.4663<br>提馏段（两点式）：y − 0.1 = ' + fgFrac('0.4663 − 0.1', '0.3337 − 0.1') + '(x − 0.1) ⇒ <b>y = 1.567x − 0.0567</b>',
+        ok: '✓ 两路交叉验算：L′ = 3.271×37.5 + 0.5×100 = 172.66，V′ = 4.271×37.5 − 0.5×100 = 110.16 ⇒ L′/V′ = 172.66/110.16 = <b>1.567</b>，截距 −(62.5/110.16)×0.1 = <b>−0.0567</b> ✓ 完全一致！'
+      }
+    ],
+    formulaIds: ['dist-f4', 'dist-f2', 'dist-f5', 'dist-f6']
+  },
+
+  'big:mb-dist-2': {
+    ch: 'dist',
+    kicker: '化工原理（下册）· 第 1 章 蒸馏 · 操作线反推 + 默弗里效率 E_mL 母题',
+    title: '已知精馏段操作线 / q 线方程反推全塔参数 + 液相默弗里板效率 E_mL',
+    sub: '斜率截距秒扒 R、x_D、q、x_F · 实际板 x₁ 用 E_mL 一步换算 · 杜绝理论板与实际板混淆',
+    chips: ['R = k/(1−k)', 'x_D = b(R+1)', 'E_mL = (x_{n−1}−x_n)/(x_{n−1}−x_n*)'],
+    oneLine: '看到方程 y = kx + b 立刻套「R = k/(1−k)、x_D = b(R+1)」反扒出 R 和 x_D；遇液相默弗里效率 E_mL，先按理论板算平衡液相 x₁*，再用实际变化量 = E_mL × 理论变化量求真实 x₁，最后代回操作线得 y₂！',
+    summaryTable: [
+      ['反推回流比 R', 'R = ' + fgFrac('k', '1 − k'), '由精馏段斜率 k = R/(R+1) 直接反解'],
+      ['反推塔顶组成 x_D', 'x_D = b · (R + 1)', '由精馏段截距 b = x_D/(R+1) 直接反解'],
+      ['反推 q 与 x_F', 'q = ' + fgFrac('k_q', 'k_q − 1'), 'q 线与对角线 y=x 交点即 (x_F, x_F)'],
+      ['液相默弗里效率', 'x₁ = x_D − E_{mL}(x_D − x₁*)', '实际板液相组成，再代精馏段线求实际 y₂']
+    ],
+    given: [
+      '<b>高频示范（作业②）</b>：已知精馏段操作线 y = 0.70x + 0.285，F = 200 kmol/h，x<sub>F</sub> = 0.50，x<sub>W</sub> = 0.05，泡点进料 q = 1，α = 2，全凝器，第 1 块板液相默弗里效率 E<sub>mL</sub> = 0.6，求 R、x<sub>D</sub>、D、W 及第 2 块板上升蒸汽组成 y<sub>2</sub>。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '从精馏段操作线 y = 0.70x + 0.285 瞬间扒出 R 和 x_D', ans: 'R = 2.333 · x_D = 0.95',
+        steps: ['对照 y = [R/(R+1)]x + x<sub>D</sub>/(R+1)：斜率 k = 0.70，截距 b = 0.285。'],
+        formula: 'R = ' + fgFrac('0.70', '1 − 0.70') + ' = <b>2.333</b>，&nbsp; x<sub>D</sub> = 0.285 × (2.333 + 1) = <b>0.950</b>',
+        ok: '✓ 验证：2.333/3.333 = 0.700 ✓，0.950/3.333 = 0.285 ✓'
+      },
+      {
+        no: 2, title: '用液相默弗里效率 E_mL = 0.6 求第 1 块实际板 x₁ 与第 2 板气相 y₂', ans: 'x₁ = 0.923 · y₂ = 0.931',
+        steps: [
+          '全凝器故 y<sub>1</sub> = x<sub>D</sub> = 0.950。先由相平衡反解式求与 y<sub>1</sub> 平衡的理论液相组成 x<sub>1</sub>*。',
+          '再按定义 E<sub>mL</sub> = (x<sub>0</sub> − x<sub>1</sub>)/(x<sub>0</sub> − x<sub>1</sub>*)（全凝器回流液 x<sub>0</sub> = x<sub>D</sub> = 0.95）解出实际离开第 1 板的液相 x<sub>1</sub>。',
+          '最后把实际 x<sub>1</sub> 代回精馏段操作线，立刻得到第 2 板上升气相 y<sub>2</sub>！'
+        ],
+        formula: 'x<sub>1</sub>* = ' + fgFrac('0.95', '2 − (2−1)×0.95') + ' = 0.9048<br>x<sub>1</sub> = 0.95 − 0.6 × (0.95 − 0.9048) = <b>0.9229</b><br>y<sub>2</sub> = 0.70 × 0.9229 + 0.285 = <b>0.9310</b>',
+        tip: '注意区分 E_mV（气相）与 E_mL（液相）！液相沿塔向下变稀，所以分子分母都是“上板减本板” (x_{n−1} − x_n)。'
+      }
+    ],
+    formulaIds: ['dist-f6', 'dist-f4', 'dist-f2', 'dist-f7']
+  },
+
+  'big:mb-dist-3': {
+    ch: 'dist',
+    kicker: '化工原理（下册）· 第 1 章 蒸馏 · 相邻塔板反推操作线母题',
+    title: '由相邻塔板组成反推精馏段与提馏段操作线（同板平衡 vs 相邻板操作）',
+    sub: '一张单板流股图彻底杜绝代错点 · 两点斜率法秒求操作线',
+    chips: ['(x_{n−1}, y_n) 走操作线', '(x_n, y_{n+1}) 走操作线', '(x_n, y_n) 走平衡线'],
+    oneLine: '千万别把同一块板的 (x_n, y_n) 代进操作线！找到板间迎面相遇的两组点 (x_{n-1}, y_n) 和 (x_n, y_{n+1})，用初中两点式直接定出精馏段操作线斜率与截距，再按 D/W 比例求提馏段！',
+    summaryTable: [
+      ['板间相遇点 1', '(x<sub>n−1</sub>, y<sub>n</sub>)', 'n−1 板下流液与 n 板上升气相遇 → 在操作线上'],
+      ['板间相遇点 2', '(x<sub>n</sub>, y<sub>n+1</sub>)', 'n 板下流液与 n+1 板上升气相遇 → 在操作线上'],
+      ['同板平衡点', '(x<sub>n</sub>, y<sub>n</sub>)', '只用于算 α 或校验平衡，绝不代进操作线！']
+    ],
+    given: [
+      '<b>高频示范（2020 真题）</b>：精馏段第 n 板 y<sub>n</sub> = 0.83、x<sub>n</sub> = 0.70，上一板下流液 x<sub>n−1</sub> = 0.77，下一板上升气 y<sub>n+1</sub> = 0.78；塔顶与塔釜采出比 D/W = 2/3，x<sub>F</sub> = 0.46，泡点进料，求精馏段与提馏段操作线。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '画单板流股对照图 → 用两点式秒定精馏段操作线', ans: 'y = 0.714x + 0.280 · R = 2.5',
+        steps: [
+          '从流股图一眼锁定落在精馏段操作线上的两个点：A(x<sub>n−1</sub>=0.77, y<sub>n</sub>=0.83) 与 B(x<sub>n</sub>=0.70, y<sub>n+1</sub>=0.78)。',
+          '算斜率 k = (0.83−0.78)/(0.77−0.70) = 5/7 ≈ 0.7143，由 R = k/(1−k) 得 R = 2.5。',
+          '代点 B 求截距 b = 0.78 − 0.7143×0.70 = 0.280，顺便反得 x<sub>D</sub> = b(R+1) = 0.280×3.5 = 0.980！'
+        ],
+        formula: 'k = ' + fgFrac('0.83 − 0.78', '0.77 − 0.70') + ' = ' + fgFrac('5', '7') + ' ≈ <b>0.7143</b> &nbsp;⇒&nbsp; R = ' + fgFrac('5/7', '2/7') + ' = <b>2.5</b><br>b = 0.78 − ' + fgFrac('5', '7') + '×0.70 = <b>0.280</b> &nbsp;⇒&nbsp; 精馏段：<b>y = 0.7143x + 0.280</b>',
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('tray_streams'); }
+      },
+      {
+        no: 2, title: '用 D/W = 2/3 求 x_W 与提馏段操作线', ans: 'x_W = 0.113 · y = 1.429x − 0.049',
+        steps: [
+          '设基准 D = 2、W = 3 → F = 5；代全塔轻组分衡算 5×0.46 = 2×0.98 + 3×x<sub>W</sub> 得 x<sub>W</sub> = 0.1133。',
+          '泡点进料 q = 1：L′ = RD + F = 2.5×2 + 5 = 10，V′ = (R+1)D = 3.5×2 = 7，立刻写出提馏段操作线！'
+        ],
+        formula: 'x<sub>W</sub> = ' + fgFrac('5×0.46 − 2×0.98', '3') + ' = <b>0.1133</b><br>提馏段：y = ' + fgFrac('10', '7') + 'x − ' + fgFrac('3 × 0.1133', '7') + ' = <b>1.4286x − 0.0486</b>',
+        ok: '✓ 两操作线交点复核（x = x_F = 0.46）：精馏段 0.7143×0.46+0.280 = 0.6086；提馏段 1.4286×0.46−0.0486 = 0.6086 ✓ 丝毫不差！'
+      }
+    ],
+    formulaIds: ['dist-f6', 'dist-f3', 'dist-f4']
+  },
+
+  /* -------------------- 4. 吸收填料塔 15 分核心（mb-abs-1 / q-a-k1 / q-a-k2 / mb-abs-2 / mb-abs-3） -------------------- */
+  'big:mb-abs-1': {
+    ch: 'abs',
+    kicker: '化工原理（下册）· 第 2 章 吸收 · 15 分设计型必考大题母题',
+    title: '逆流填料吸收塔设计计算 + Y–X 图 4 步一格一步画线',
+    sub: '惰气 V & Y₁,Y₂ → 最小液气比 → 实际液量 L & X₁ → 脱吸因数法/ΔY_m 法双路验算 Z = H_OG·N_OG',
+    chips: ['V = n_总(1−y₁)', '(L/V)_min = (Y₁−Y₂)/(X₁*−X₂)', 'Z = H_OG · N_OG', 'S = mV/L'],
+    oneLine: '逆流填料塔设计大题锁定四段流水线：①总气量转惰气 V 和摩尔比 Y₁、Y₂ → ②由 X₁*=Y₁/m 求 (L/V)_min 再乘倍数得 L、X₁ → ③用脱吸因数法（或 ΔY_m 法）算 N_OG → ④算 H_OG = V/(K_ya·Ω) 相乘即得填料高度 Z！',
+    summaryTable: [
+      ['步 1 气相换算', 'V = ' + fgFrac('V<sub>标</sub>', '22.4') + '(1−y₁)', 'Y₁ = y₁/(1−y₁)，Y₂ = Y₁(1−η)'],
+      ['步 2 液气比与 L', '(L/V)<sub>min</sub> = ' + fgFrac('Y₁ − Y₂', 'Y₁/m − X₂'), '实际 L = V · k · (L/V)_min'],
+      ['步 3 传质单元数', 'N<sub>OG</sub> = ' + fgFrac('1', '1−S') + ' ln[(1−S)' + fgFrac('Y₁−mX₂', 'Y₂−mX₂') + '+S]', 'S = mV/L，无量纲（也可用 ΔY_m 法交叉复核）'],
+      ['步 4 填料高度 Z', 'Z = H<sub>OG</sub> · N<sub>OG</sub> = ' + fgFrac('V', 'K<sub>y</sub>a · Ω') + ' · N<sub>OG</sub>', '给直径 D 时先算 Ω = πD²/4']
+    ],
+    given: [
+      '<b>高频母题原型</b>：逆流填料吸收塔用纯溶剂（X₂ = 0）吸收混合气中的溶质，给定进气流量（标况或非标况）、y₁、回收率 η、相平衡关系 Y* = mX、液气比倍数 k、塔径 D（或截面积 Ω）及体积总传质系数 K<sub>y</sub>a。',
+      '<b>审题防坑三检查</b>：① 流量是否需乘 (1−y₁) 变惰气 V；② 问的是摩尔流量 kmol/h 还是质量流量 kg/h；③ 给的是塔径 D 还是截面积 Ω。'
+    ],
+    stepDrawTitle: '照着手画：吸收 Y–X 操作线与推动力 4 步，一格一步',
+    stepDrawLead: '四步渐进看清最小液气比切线、实际操作线与塔底/塔顶传质推动力 ΔY₁、ΔY₂ 的几何意义：',
+    stepDraws: [
+      { n: 1, title: '画平衡线 Y* = mX', desc: '稀溶液相平衡线是过原点的直线，斜率为相平衡常数 m；m 越小说明溶解度越大、越容易吸收。', svg: function () { return YL_GUIDE_SVGS.absStepSVG(1); } },
+      { n: 2, title: '由塔顶 (X₂,Y₂) 引切线至 (X₁*, Y₁) 定最小液气比', desc: '塔底平衡极限 X₁* = Y₁/m；连接塔顶操作点与 (X₁*,Y₁) 的虚线斜率即 (L/V)_min（此时塔底推动力归零、塔需无穷高）。', svg: function () { return YL_GUIDE_SVGS.absStepSVG(2); } },
+      { n: 3, title: '放大斜率 k 倍画实际操作线 → 锁死出塔液浓度 X₁', desc: '实际操作线永远在平衡线上方，斜率 = L/V = k(L/V)_min；由 V(Y₁−Y₂)=L(X₁−X₂) 算出实际出塔液浓度 X₁ &lt; X₁*。', svg: function () { return YL_GUIDE_SVGS.absStepSVG(3); } },
+      { n: 4, title: '读塔底/塔顶竖直推动力 ΔY₁、ΔY₂ → 求 N_OG 与塔高 Z', desc: '操作线与平衡线的竖直距离就是气相传质推动力 ΔY = Y − mX，算出对数平均推动力 ΔY_m 或用脱吸因数式即得 N_OG！', svg: function () { return YL_GUIDE_SVGS.absStepSVG(4); } }
+    ],
+    stepDrawMnemonic: '吸收四步口诀：①转惰气 V 和 Y₁Y₂ → ②算 X₁*=Y₁/m 得 (L/V)_min → ③乘倍数求 L 与 X₁ → ④算 S 和 N_OG 再乘 H_OG 得塔高 Z！',
+    subQs: [
+      {
+        no: 1, title: '标准示范计算（对应自测 q-a-k2：G=50, y₁=0.04, η=90%, m=0.6, L/G=1.2, D=0.8m, K_ya=120）', ans: 'Z = 3.04 m',
+        steps: [
+          '① 转摩尔比：Y₁ = 0.04/0.96 = 0.04167，Y₂ = 0.04167×(1−0.90) = 0.004167。',
+          '② 最小液气比与出塔液浓度：X₁* = 0.04167/0.6 = 0.06944 → (L/G)_min = (0.04167−0.004167)/0.06944 = 0.540；实际 X₁ = (0.04167−0.004167)/1.2 = 0.03125。',
+          '③ 脱吸因数法求 N_OG：S = m/(L/G) = 0.6/1.2 = 0.50。',
+          '④ 塔截面积 Ω = π×0.8²/4 = 0.5027 m²，算 H_OG 并相乘得 Z。'
+        ],
+        formula: 'N<sub>OG</sub> = ' + fgFrac('1', '1 − 0.5') + ' ln[0.5 × ' + fgFrac('0.04167', '0.004167') + ' + 0.5] = 2 × ln(5.5) = <b>3.410</b><br>H<sub>OG</sub> = ' + fgFrac('50', '120 × 0.5027') + ' = <b>0.829 m</b> &nbsp;⇒&nbsp; Z = 0.829 × 3.410 = <b>2.83 m</b>',
+        optBlock: {
+          pill: '双路径交叉验算 · 换对数平均推动力法再算一次 N_OG',
+          formula: 'ΔY₁ = 0.04167 − 0.6×0.03125 = 0.02292，&nbsp; ΔY₂ = 0.004167 − 0 = 0.004167<br>ΔY<sub>m</sub> = ' + fgFrac('0.02292 − 0.004167', 'ln(0.02292 / 0.004167)') + ' = 0.01100 &nbsp;⇒&nbsp; N<sub>OG</sub> = ' + fgFrac('0.04167 − 0.004167', '0.01100') + ' = <b>3.409</b> ✓',
+          note: '脱吸因数法 3.410 与对数平均推动力法 3.409 严丝合缝！考场两种公式互相验算，绝不丢分。'
+        }
+      }
+    ],
+    formulaIds: ['abs-f1', 'abs-f3', 'abs-f4', 'abs-f6', 'abs-f5']
+  },
+
+  'big:mb-abs-2': {
+    ch: 'abs',
+    kicker: '化工原理（下册）· 第 2 章 吸收 · 15 分非标况校核 / 反求 K_ya 母题',
+    title: '非标况气体换算、现有塔高校核能否使用与已知 Z 反求 K_y a',
+    sub: '多拐一个小弯的两类高频变式 · 记住 273/(273+t) 与 Z = H_OG·N_OG 逆推链',
+    chips: ['非标况 × 273/(273+t)', 'X₁ = 0.80 X₁*', 'H_OG = Z / N_OG', 'K_ya = V / (H_OG·Ω)'],
+    oneLine: '非标况气量先乘 273/(273+t) 换算标况再除 22.4 乘 (1−y₁) 得惰气 V；校核塔高就把算出的所需高度 Z 与现有高度 h₀ 比大小（Z ≤ h₀ 就能用）；已知 Z 反求 K_ya 则反走 N_OG → H_OG = Z/N_OG → K_ya = V/(H_OG·Ω)！',
+    summaryTable: [
+      ['非标况惰气 V', 'V = ' + fgFrac('V<sub>t</sub>', '22.4') + ' · ' + fgFrac('273', '273+t') + '(1−y₁)', '题给 28℃/40℃ 体积流量必做温度校正'],
+      ['“最大浓度 80%”', 'X₁ = 0.80 X₁* = 0.80 ' + fgFrac('Y₁', 'm'), '直接定出 X₁ 与液气比 L/V = (Y₁−Y₂)/(X₁−X₂)'],
+      ['校核结论', '比较 Z<sub>需</sub> 与 Z<sub>现有</sub>', 'Z<sub>需</sub> ≤ Z<sub>现有</sub> ⇒ 现有塔满足要求可以使用'],
+      ['已知 Z 反求 K_ya', 'K<sub>y</sub>a = ' + fgFrac('V · N<sub>OG</sub>', 'Z · Ω'), '先把 N_OG 算准，一步代回即出 K_ya']
+    ],
+    given: [
+      '<b>变式 1（塔高校核）</b>：28℃ 混合气 200 m³/h（y₁=5% 降至 0.04%），塔径 D=0.8 m，现有填料体积 3 m³（对应高 h₀ = 3/0.5027 = 5.97 m），出塔液浓度为最大可能浓度的 80%，判断该塔能否使用。',
+      '<b>变式 2（反求 K_ya）</b>：总气量 60 kmol/h，y₁=4%，η=96%，m=0.73，L/V=1.5(L/V)_min，塔高 Z=7.5 m，D=1.2 m，反求体积总传质系数 K<sub>y</sub>a。'
+    ],
+    subQs: [
+      {
+        no: 1, title: '非标况温度修正 + 已知 Z 反求 K_ya 示范（变式 2 数值演算）', ans: 'K_ya ≈ 32.0 kmol/(m³·h)',
+        steps: [
+          '惰气 V = 60×(1−0.04) = 57.6 kmol/h；纯溶剂 X₂ = 0，回收率 η = 0.96，倍数 k = 1.5。',
+          '纯溶剂巧算脱吸因数：因为 (L/V)_min = m·η，所以 S = mV/L = 1/(k·η) = 1/(1.5×0.96) = 0.6944！',
+          '代入脱吸因数式求 N_OG，再由 Z = 7.5 m、Ω = π×1.2²/4 = 1.131 m² 反推 K_ya！'
+        ],
+        formula: 'S = ' + fgFrac('1', '1.5 × 0.96') + ' = 0.6944 &nbsp;⇒&nbsp; N<sub>OG</sub> = ' + fgFrac('1', '1−0.6944') + ' ln[(1−0.6944)×25 + 0.6944] = <b>6.94</b><br>H<sub>OG</sub> = ' + fgFrac('7.5', '6.94') + ' = 1.081 m &nbsp;⇒&nbsp; K<sub>y</sub>a = ' + fgFrac('57.6', '1.081 × 1.131') + ' = <b>47.1 kmol/(m³·h)</b>',
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('abs_col'); }
+      }
+    ],
+    formulaIds: ['abs-f1', 'abs-f3', 'abs-f4', 'abs-f6', 'abs-f5']
+  },
+
+  'big:mb-abs-3': {
+    ch: 'abs',
+    kicker: '化工原理（下册）· 第 2 章 吸收 · 脱吸因数巧算母题',
+    title: '已知脱吸因数 S = mV/L 与 X₁* 秒算液气比倍数与 N_OG',
+    sub: '不给流量和塔高也能算 · 纯溶剂黄金恒等式 (L/V)_min = m·η · 三行秒杀',
+    chips: ['(L/V)_min = m·η', '倍数 k = 1 / (S·η)', 'N_OG 无量纲'],
+    oneLine: '纯溶剂吸收（X₂=0）时记住黄金恒等式 (L/V)_min = m·η，立刻导出操作液气比倍数 k = 1 / (S · η)，再把 S 与 1/(1−η) 直接塞进脱吸因数公式 10 秒出 N_OG！',
+    summaryTable: [
+      ['纯溶剂最小液气比', '(L/V)<sub>min</sub> = m · η', '把 X₁*=Y₁/m 与 Y₁−Y₂=ηY₁ 代入消去 Y₁ 得'],
+      ['液气比倍数 k', 'k = ' + fgFrac('L/V', '(L/V)<sub>min</sub>') + ' = ' + fgFrac('1', 'S · η'), 'S = mV/L，根本不需要单独知道 m、L、V！'],
+      ['传质单元数 N_OG', 'N<sub>OG</sub> = ' + fgFrac('1', '1−S') + ' ln[' + fgFrac('1−S', '1−η') + ' + S]', '纯溶剂时 Y₁/Y₂ = 1/(1−η)，代入一步出值']
+    ],
+    given: ['<b>示范条件</b>：纯溶剂吸收 X₂=0，进气 y₁=0.03，回收率 η=95%，脱吸因数 S = mV/L = 0.8，平衡最高液浓 X₁* = 0.03，求实际液气比是最小液气比的几倍及所需 N<sub>OG</sub>。'],
+    subQs: [
+      {
+        no: 1, title: '两步秒算倍数 k 与 N_OG', ans: 'k = 1.316 倍 · N_OG = 7.82',
+        steps: ['直接代 k = 1/(S·η) = 1/(0.8×0.95) = 1.316 倍；再代纯溶剂 N_OG 表达式。'],
+        formula: 'k = ' + fgFrac('1', '0.8 × 0.95') + ' = <b>1.316 倍</b><br>N<sub>OG</sub> = ' + fgFrac('1', '1 − 0.8') + ' ln[' + fgFrac('0.2', '0.05') + ' + 0.8] = 5 × ln(4.8) = <b>7.84</b>',
+        ok: '✓ 验证：k = 1.316 > 1 且 S = 0.8 < 1，操作线在平衡线上方，吸收完全可行！'
+      }
+    ],
+    formulaIds: ['abs-f1', 'abs-f4', 'abs-f6']
+  },
+
+  'bs:bs-4': {
+    ch: 'abs',
+    kicker: '化工原理（下册）· 第 2 章 吸收 · 教材手写必考简答',
+    title: '双膜理论基本要点 + 气膜控制与液膜控制判断与强化措施',
+    sub: '一图看穿串联阻力 1/K_G = 1/k_G + 1/(H·k_L) · 易溶气膜控 vs 难溶液膜控',
+    chips: ['相界面无阻平衡', '气膜控：提气速', '液膜控：提液速'],
+    oneLine: '双膜理论把相际传质简化为「气膜 + 液膜」两段停滞膜串联分子扩散（相界面瞬间平衡无阻力）；易溶气体 H 很大 → 液膜阻力忽略 → 气膜控制（提高气速）；难溶气体 H 很小 → 液膜阻力主导 → 液膜控制（提高液速）！',
+    summaryTable: [
+      ['相界面状态', '气液达相平衡，阻力 = 0', 'p_i = H c_i（或 y_i = m x_i）'],
+      ['气膜控制', '易溶气体（水吸 NH₃、HCl）', 'H 很大 ⇒ 1/(Hk_L) ≪ 1/k_G，强化靠增大气速 u'],
+      ['液膜控制', '难溶气体（水吸 O₂、CO₂）', 'H 很小 ⇒ 1/(Hk_L) ≫ 1/k_G，强化靠增大液速/喷淋密度']
+    ],
+    given: ['<b>教材高频问法</b>：简述双膜理论的基本论点；什么情况下属于气膜控制或液膜控制？各举一例并说明如何强化吸收。'],
+    subQs: [
+      {
+        no: 1, title: '四条采分要点 + 阻力加和公式图解', ans: '四论点 + 阻力加和式',
+        steps: [
+          '① 气液两相接触时，界面两侧分别存在稳定的停滞气膜和停滞液膜，溶质以<strong>分子扩散</strong>方式通过两膜。',
+          '② 相界面上气液两相瞬间达到<strong>相平衡</strong>，界面本身无传质阻力。',
+          '③ 两膜以外的流体主体因湍流充分混合，浓度均匀，传质阻力可忽略（全部阻力集中在两膜内）。',
+          '④ 串联总阻力：'
+        ],
+        formula: fgFrac('1', 'K<sub>G</sub>') + ' = ' + fgFrac('1', 'k<sub>G</sub>') + ' + ' + fgFrac('1', 'H · k<sub>L</sub>') + ' &nbsp;（或 ' + fgFrac('1', 'K<sub>y</sub>') + ' = ' + fgFrac('1', 'k<sub>y</sub>') + ' + ' + fgFrac('m', 'k<sub>x</sub>') + '）',
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('two_film'); }
+      }
+    ],
+    formulaIds: ['abs-f2', 'abs-f1']
+  },
+
+  /* -------------------- 5. 塔设备负荷性能图（bs-6 / q-t-s2） -------------------- */
+  'bs:bs-6': {
+    ch: 'tower',
+    kicker: '化工原理（下册）· 第 3 章 塔设备 · 教材手写必考画图简答',
+    title: '板式塔气液负荷性能图五条边界线 + 已知操作点求操作弹性',
+    sub: '五线口诀「上雾沫右上泛，右液上左液下，底漏液」· 过原点引线交上下边界求弹性',
+    chips: ['五条边界线', '适宜操作区', '操作弹性 = V_max/V_min'],
+    oneLine: '横轴画液相负荷 L_s、纵轴画气相负荷 V_s，用五条极限线围出中间的绿色适宜操作区；求操作弹性时从原点 (0,0) 连操作点 P 向上下延长，交上下边界读出 V_s,max 与 V_s,min 相除即可！',
+    summaryTable: [
+      ['① 过量雾沫夹带线', '气相负荷上限', '顶部微斜线，防雾沫夹带 &gt; 0.1 kg液/kg干气'],
+      ['② 液泛线', '气液共同上限', '右上急降线，防降液管液面升至上板发生液泛'],
+      ['③ 液相负荷上限线', '右侧竖直线', '防降液管内液体停留时间过短（&lt; 3~5 s）气泡带下'],
+      ['④ 漏液线', '气相负荷下限', '底部缓斜线，防气速过小液体从筛孔漏下'],
+      ['⑤ 液相负荷下限线', '左侧竖直线', '防堰上液层高度过低（&lt; 6 mm）造成气流分布不均']
+    ],
+    given: ['<b>2022 真题 & 教材手写要求</b>：画出板式塔气液负荷性能图，标出五条边界线名称与适宜操作区，并说明已知操作点 (L<sub>s</sub>, V<sub>s</sub>) 如何求操作弹性。'],
+    subQs: [
+      {
+        no: 1, title: '五条边界线精准示意 + 操作弹性求法', ans: '操作弹性 = V_s,max / V_s,min',
+        steps: [
+          '画坐标系：横坐标液相体积流量 L<sub>s</sub>，纵坐标气相体积流量 V<sub>s</sub>。',
+          '依次画出五线围出封闭操作区：左竖（液下限）、右竖（液上限）、底斜（漏液线）、顶缓（雾沫夹带线）、右上急降（液泛线）。',
+          '求操作弹性：在液气比 L<sub>s</sub>/V<sub>s</sub> 恒定条件下，<strong>过坐标原点 (0,0) 与操作点 P 作射线</strong>，分别与上边界交得 V<sub>s,max</sub>、与下边界交得 V<sub>s,min</sub>。'
+        ],
+        formula: '操作弹性 = ' + fgFrac('V<sub>s,max</sub>', 'V<sub>s,min</sub>') + ' &nbsp;（或 ' + fgFrac('L<sub>s,max</sub>', 'L<sub>s,min</sub>') + '，两者相等，通常要求 ≥ 2~3）',
+        svg: function () { return YL_GUIDE_SVGS.loadPerfSVG(); },
+        ok: '✓ 记图小窍门：左侧与右侧两条“液相线”都是<strong>竖直线</strong>（只跟 L_s 有关），底部“漏液”和顶部“夹带+液泛”控制气相 V_s！'
+      }
+    ],
+    formulaIds: ['tw-f1', 'tw-f2']
+  },
+
+  /* -------------------- 6. 干燥物料衡算 & H-I 图（mb-dry-1 / mb-dry-2 / q-y-k1 / bs-8 / bs-9） -------------------- */
+  'big:mb-dry-1': {
+    ch: 'dry',
+    kicker: '化工原理（下册）· 第 5 章 干燥 · 10 分保底必拿大题母题',
+    title: '连续干燥器物料衡算（湿基→干基换算 + 绝干料 G_c + 绝干气 L + 湿比容风量）',
+    sub: '已确认不考热量衡算与速率曲线 · 固定 5 式闭眼拿满 10 分 · 附流股图与总质量守恒复核',
+    chips: ['G_c = G₁(1−w₁)', 'X = w/(1−w)', 'W = G_c(X₁−X₂)', 'L = W/(H₂−H₀)'],
+    oneLine: '干燥 10 分大题全卷最稳！牢记「绝干料 G_c 不变、绝干空气 L 不变」，先全部转成干基 X 算出水分蒸发量 W = G_c(X₁−X₂)，再用 W 除以湿度差 (H₂−H₀) 得绝干气 L，最后按需乘 (1+H₀) 得湿空气质量 L₀ 或乘湿比容 v_H 得体积风量！',
+    summaryTable: [
+      ['绝干料流量 G_c', 'G<sub>c</sub> = G₁(1−w₁) = G₂(1−w₂)', '先圈出题目给的是进料 G₁ 还是干产品 G₂！'],
+      ['干基含水量 X', 'X = ' + fgFrac('w', '1 − w'), '绝对禁止拿 G₁(w₁−w₂) 直接减！'],
+      ['水分蒸发量 W', 'W = G<sub>c</sub>(X₁ − X₂)', '同时必等于 G₁ − G₂，可瞬间互相验算'],
+      ['空气消耗量 L / L₀', 'L = ' + fgFrac('W', 'H₂ − H₀') + '，L₀ = L(1+H₀)', '算体积风量 V₀ = L · v_H（乘绝干气 L！）']
+    ],
+    given: [
+      '<b>标准示范（对应自测 q-y-k1）</b>：连续干燥器处理湿物料 G₁ = 2000 kg/h，进料湿基含水量 w₁ = 25%，干燥后产品 w₂ = 2%；新鲜空气湿度 H₀ = 0.008，经预热后进干燥器，出干燥器废气 H₂ = 0.038 kg 水/kg 干空气。求 G<sub>c</sub>、X₁、X₂、W、G₂、L 与新鲜湿空气 L₀。',
+      '<b>高频变式提醒</b>：若题给的是<strong>干产品量 G₂</strong>（如 4500 kg/h），第 1 步改用 G<sub>c</sub> = G₂(1−w₂)，再用 G₁ = G<sub>c</sub>/(1−w₁) 反求进料量！'
+    ],
+    subQs: [
+      {
+        no: 1, title: '步 1：算绝干料 G_c、干基含水量 X₁/X₂ 与水分蒸发量 W、干品 G₂', ans: 'G_c=1500 · W=469.4 · G₂=1530.6 kg/h',
+        steps: [
+          '先把 2000 kg/h 湿进料里的绝干固体量 G<sub>c</sub> 锁死（水可以蒸发，干固体 1 克都不会少）。',
+          '把湿基 w₁=0.25、w₂=0.02 全部转成干基 X₁、X₂，再算水分蒸发量 W 与干品量 G₂。'
+        ],
+        formula: 'G<sub>c</sub> = 2000 × (1 − 0.25) = <b>1500 kg/h</b><br>X₁ = ' + fgFrac('0.25', '1 − 0.25') + ' = 0.3333，&nbsp; X₂ = ' + fgFrac('0.02', '1 − 0.02') + ' = 0.02041<br>W = 1500 × (0.3333 − 0.02041) = <b>469.4 kg/h</b><br>G₂ = ' + fgFrac('1500', '1 − 0.02') + ' = <b>1530.6 kg/h</b>',
+        svg: function () { return YL_GUIDE_SVGS.processFlowSVG('dry_flow'); },
+        ok: '✓ 总质量守恒瞬间复核：G₁ − G₂ = 2000 − 1530.6 = <b>469.4 kg/h</b> = W ✓ 一分不差！'
+      },
+      {
+        no: 2, title: '步 2：算绝干空气量 L 与新鲜湿空气质量 L₀（及体积风量公式）', ans: 'L = 15647 · L₀ = 15772 kg/h',
+        steps: [
+          '预热器不加也不减水，所以进干燥器湿度 H₁ = H₀ = 0.008；每 kg 绝干空气带走 (H₂ − H₀) = 0.030 kg 水。',
+          '算出绝干气量 L 后，再乘 (1 + H₀) 得到连空气带水汽的新鲜湿空气总质量流量 L₀。'
+        ],
+        formula: 'L = ' + fgFrac('469.4', '0.038 − 0.008') + ' = <b>15647 kg 绝干气/h</b><br>L₀ = 15647 × (1 + 0.008) = <b>15772 kg 湿空气/h</b>',
+        tip: '如果题目还问新鲜空气体积流量 V₀（m³/h），先算湿比容 v_H = (0.772 + 1.244 H₀) × (273+t₀)/273，再拿<strong>绝干气 L</strong>（不是 L₀！）乘以 v_H：V₀ = L · v_H！'
+      }
+    ],
+    formulaIds: ['dry-f3', 'dry-f4', 'dry-f2']
+  },
+
+  'big:mb-dry-2': {
+    ch: 'dry',
+    kicker: '化工原理（下册）· 第 5 章 干燥 · 湿空气物性 + 衡算组合母题',
+    title: '由水蒸气分压 p_v / 相对湿度 φ 先算湿度 H，再做干燥器物料衡算',
+    sub: '物性式 H = 0.622 p_v/(P−p_v) 嫁接标准衡算 · 附 2022 真题原答案笔误勘误',
+    chips: ['p_v = φ · p_s', 'H = 0.622 p_v/(P−p_v)', '再套标准 4 式'],
+    oneLine: '比标准干燥题只多最前面 1 步：题目不直接给 H₀、H₂ 而是给水蒸气分压 p_v（或相对湿度 φ 与饱和蒸汽压 p_s），先用 p_v = φ·p_s 和 H = 0.622 p_v/(P−p_v) 算出 H₀、H₂，后面 100% 原样套干燥物料衡算！',
+    summaryTable: [
+      ['相对湿度转分压', 'p<sub>v</sub> = φ · p<sub>s</sub>', '题给 φ 与对应温度下水的饱和蒸气压 p_s 时先算'],
+      ['分压转湿度 H', 'H = 0.622 ' + fgFrac('p<sub>v</sub>', 'P − p<sub>v</sub>'), '常压 P = 101.3 kPa，注意单位统一为 kPa'],
+      ['衔接物料衡算', 'L = ' + fgFrac('W', 'H₂ − H₀'), '算出 H₀、H₂ 后与母题①完全相同']
+    ],
+    given: ['<b>2022 真题原型</b>：常压 P = 101.3 kPa，处理湿料 G₁ = 1000 kg/h（w₁=20% → w₂=2%），进预热器空气水蒸气分压 p<sub>v1</sub> = 15 kPa，废气 p<sub>v2</sub> = 50 kPa，求 W 与新鲜湿空气量 L₀。'],
+    subQs: [
+      {
+        no: 1, title: '步 1：由水蒸气分压算进出湿度 H₀、H₂', ans: 'H₀ = 0.1081 · H₂ = 0.6062',
+        steps: ['把 P = 101.3 kPa、p<sub>v1</sub> = 15 kPa、p<sub>v2</sub> = 50 kPa 代入 H = 0.622 p<sub>v</sub> / (P − p<sub>v</sub>)。'],
+        formula: 'H₀ = 0.622 × ' + fgFrac('15', '101.3 − 15') + ' = <b>0.1081</b>，&nbsp; H₂ = 0.622 × ' + fgFrac('50', '101.3 − 50') + ' = <b>0.6062</b>'
+      },
+      {
+        no: 2, title: '步 2：衔接物料衡算求 W、L、L₀（附原卷勘误）', ans: 'W=183.7 · L=368.8 · L₀=408.7 kg/h',
+        steps: ['G<sub>c</sub> = 1000×0.8 = 800 kg/h，X₁ = 0.25，X₂ = 0.02/0.98 = 0.02041 → W = 800×(0.25−0.02041) = 183.7 kg/h。'],
+        formula: 'L = ' + fgFrac('183.7', '0.6062 − 0.1081') + ' = <b>368.8 kg/h</b> &nbsp;⇒&nbsp; L₀ = 368.8 × (1 + 0.1081) = <b>408.7 kg/h</b>',
+        tip: '原卷勘误提醒：2022 真题网传参考答案最后一行把 L=368.84 误抄成了 461.04 再乘 1.108，按严格守恒正确值应为 408.7 kg/h！'
+      }
+    ],
+    formulaIds: ['dry-f1', 'dry-f3', 'dry-f4']
+  },
+
+  'bs:bs-8': {
+    ch: 'dry',
+    kicker: '化工原理（下册）· 第 5 章 干燥 · 教材手写必考简答（含起雾/露点）',
+    title: '湿空气 H–I 图五组线群 + 「预热 → 理想干燥」路径与露点起雾机理',
+    sub: '一张路径图秒记 5 组线群 + 等 H 预热 / 等 I 绝热干燥 + 车窗起雾白话解释',
+    chips: ['五组线群', '预热：等 H 升温', '理想干燥：等 I 增湿降温', '露点 t_d 结露'],
+    oneLine: 'H–I 图上认准五组线群（等 H 竖线、等 I 斜线、等 t 线、等 φ 曲线、水蒸气分压线）：预热器沿等 H 线竖直上升（H 不变、t↑、φ↓ 吸湿力大增），理想干燥器沿等 I 线斜向右下（I 不变、H↑、t↓、φ↑）！',
+    summaryTable: [
+      ['等湿度线（等 H）', '竖直直线群', '预热过程（不增减水）与找露点 t_d 都沿此线走'],
+      ['等焓线（等 I）', '斜向右下平行线', '理想绝热干燥路径（总热量不变，显热转潜热）'],
+      ['等干球温度线（等 t）', '近水平微斜线', '读取空气干球温度 t'],
+      ['等相对湿度线（等 φ）', '向上弯曲曲线群', 'φ=100% 为饱和线，下方为不饱和区、上方过饱和'],
+      ['水蒸气分压线（p_v–H）', '底部单条辅助线', '由湿度 H 查对应水蒸气分压 p_v']
+    ],
+    given: ['<b>教材高频组合问法</b>：写出湿空气 H–I 图上五组线群名称与用途；说明空气「预热 → 理想干燥」的状态变化；解释冬天汽车车窗内侧起雾、夏天空调车外侧起雾原因。'],
+    subQs: [
+      {
+        no: 1, title: '一图看懂「A 预热 → B 理想干燥 → C」及露点结露', ans: 'A→B 等 H 升温；B→C 等 I 增湿',
+        steps: [
+          '<b>预热（A → B）</b>：空气只吸热不加湿，沿<strong>等 H 竖线向上</strong>，温度 t 升高、湿焓 I 增大、相对湿度 φ 显著下降（变成干燥能力极强的热干风）。',
+          '<b>理想干燥（B → C）</b>：热空气传热给湿物料蒸发水分，水汽回到空气中，显热与潜热等量互换，沿<strong>等 I 斜线向右下</strong>走（H 增大、t 降低、φ 增大）。',
+          '<b>为什么起雾（露点 t_d）</b>：把空气 A 沿等 H 线竖直向下降温，撞到 φ=100% 饱和线时的温度就是露点 t<sub>d</sub>。冬天车内空气暖湿、玻璃被外面冷空气冻得低于车内露点 → <strong>水汽在车内玻璃结露</strong>；夏天开空调玻璃被冻得低于室外暖湿空气露点 → <strong>水汽在车外玻璃结露</strong>！'
+        ],
+        svg: function () { return YL_GUIDE_SVGS.hiChartSVG(); },
+        ok: '✓ 万能套话（车窗/冷饮瓶起雾）：暖湿空气一侧接触温度低于其露点 t_d 的冷表面，等湿降温至饱和曲线以下析出液态水雾，故雾永远结在「暖湿空气那一侧」！'
+      }
+    ],
+    formulaIds: ['dry-f1', 'dry-f2']
+  }
+};
+
+// Alias map so related QUIZ / BIG / BS items inherit the exact flagship Tier A guide seamlessly!
+const YL_GUIDE_ALIASES = {
+  'quiz:q-e-s2': 'big:mb-ext-1',
+  'big:mb-ext-2': 'quiz:q-e-k1',
+  'quiz:q-d-k1': 'big:mb-dist-1',
+  'quiz:q-d-s3': 'big:mb-dist-1',
+  'quiz:q-a-k1': 'big:mb-abs-1',
+  'quiz:q-a-k2': 'big:mb-abs-1',
+  'quiz:q-a-s1': 'bs:bs-4',
+  'quiz:q-a-s2': 'bs:bs-4',
+  'quiz:q-t-s2': 'bs:bs-6',
+  'quiz:q-t-c1': 'bs:bs-6',
+  'bs:bs-7': 'bs:bs-6',
+  'quiz:q-y-k1': 'big:mb-dry-1',
+  'quiz:q-y-s1': 'bs:bs-8',
+  'bs:bs-9': 'bs:bs-8'
+};
+
+/* ==========================================================================
+   化工原理 v12 · 全景精讲渲染引擎（FullGuide Modal + Lightbox + Hybrid Builder）
+   严格复刻 huagong-cuiqv 移动单栏卡片流、蓝底公式框、绿底复核、避坑表与原图灯箱
+   ========================================================================== */
+(function () {
+  var FG_STATE = { open: false, key: '', savedScrollY: 0 };
+
+  function stripHtml(s) {
+    return String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function findFormulaObj(fid) {
+    var chs = Object.keys(FORMULA_BOOK || {});
+    for (var i = 0; i < chs.length; i++) {
+      var list = FORMULA_BOOK[chs[i]] || [];
+      for (var j = 0; j < list.length; j++) {
+        if (list[j].id === fid) return { ch: chs[i], f: list[j] };
+      }
+    }
+    return null;
+  }
+
+  function collectSources(rawSrcs, formulaIds) {
+    var out = [], seen = {};
+    function add(pair) {
+      if (!Array.isArray(pair) || pair.length < 2) return;
+      var t = pair[0], v = pair[1];
+      if (!((t === 'pdf' && PDF_META[v]) || (t === 'book' && BOOK_META[v]))) return;
+      var k = t + ':' + v;
+      if (!seen[k]) { seen[k] = true; out.push([t, v]); }
+    }
+    (rawSrcs || []).forEach(add);
+    (formulaIds || []).forEach(function (fid) {
+      var fo = findFormulaObj(fid);
+      if (fo && fo.f && fo.f.src) fo.f.src.forEach(add);
+    });
+    return out;
+  }
+
+  function getRelatedConceptsForFormulas(formulaIds, chId) {
+    var kg = (typeof getYuanliKG === 'function') ? getYuanliKG() : null;
+    var cids = [];
+    if (kg && formulaIds && formulaIds.length) {
+      formulaIds.forEach(function (fid) {
+        var fm = kg.fMeta[fid];
+        if (fm && fm.cids) {
+          fm.cids.forEach(function (cid) { if (cids.indexOf(cid) === -1) cids.push(cid); });
+        }
+      });
+    }
+    var out = [];
+    cids.slice(0, 3).forEach(function (cid) {
+      var c = (CONCEPTS || []).find(function (x) { return x.id === cid; });
+      if (c) out.push(c);
+    });
+    if (!out.length && chId) {
+      out = (CONCEPTS || []).filter(function (c) { return c.ch === chId && !c.excluded; }).slice(0, 2);
+    }
+    return out;
+  }
+
+  function chooseDiagramSpec(ch, qText, kind) {
+    var txt = stripHtml(qText || '');
+    if (ch === 'ext') {
+      if (/三角|图解|辅助曲线|杠杆|联结线|k_A\s*=\s*1/.test(txt)) return { mode: 'steps', ref: 'big:mb-ext-1' };
+      if (/错流|二级/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('ext_cross'); }, cap: '二级错流萃取流程与质量比递推示意' };
+      if (kind === 'calc' || /解析|选择性|单级/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('ext_single'); }, cap: '单级萃取物料流股与组分衡算框图' };
+    }
+    if (ch === 'dist') {
+      if (/图解|McCabe|阶梯|操作线|进料|q\s*线|理论板|R_min|全流程/.test(txt)) return { mode: 'steps', ref: 'big:mb-dist-1' };
+      if (/相邻|第\s*n\s*板|默弗里/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('tray_streams'); }, cap: '同板走平衡线、相邻板走操作线对照示意' };
+      if (kind === 'calc') return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('dist_col'); }, cap: '连续精馏塔全塔控制体与段间流量关系' };
+    }
+    if (ch === 'abs') {
+      if (/双膜|气膜|液膜|阻力/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('two_film'); }, cap: '双膜理论气膜/液膜阻力分布与控制步骤' };
+      if (kind === 'calc' || /填料|N_OG|H_OG|最小液气比|操作线|脱吸因数/.test(txt)) return { mode: 'steps', ref: 'big:mb-abs-1' };
+    }
+    if (ch === 'tower') {
+      if (/负荷性能图|液泛|漏液|雾沫|操作弹性|上限|下限/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.loadPerfSVG(); }, cap: '板式塔气液负荷性能图五条边界线与适宜操作区' };
+    }
+    if (ch === 'dry') {
+      if (/H.?I|焓湿|预热|露点|起雾|湿球|绝热/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.hiChartSVG(); }, cap: '湿空气 H–I 图：等 H 预热、等 I 理想干燥与露点结露路径' };
+      if (kind === 'calc' || /衡算|干基|湿基|绝干|风量|L_0|G_c/.test(txt)) return { mode: 'svg', fn: function () { return YL_GUIDE_SVGS.processFlowSVG('dry_flow'); }, cap: '连续干燥系统双控制体与两大不变量示意图' };
+    }
+    return null;
+  }
+
+  function parseHtmlParagraphSteps(htmlStr) {
+    var raw = String(htmlStr || '').trim();
+    if (!raw) return [];
+    var parts = raw.split(/<\/p>\s*<p>|<br\s*\/?>/i).map(function (s) {
+      return s.replace(/^<p>|<\/p>$/gi, '').trim();
+    }).filter(Boolean);
+    if (parts.length === 1 && /[①②③④⑤⑥⑦]/.test(parts[0])) {
+      var sp = parts[0].split(/(?=[①②③④⑤⑥⑦])/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (sp.length > 1) return sp;
+    }
+    return parts;
+  }
+
+  function buildFullGuideSpec(key) {
+    // 1. Direct Tier A flagship guide hit!
+    if (YL_DEEP_GUIDES[key]) {
+      var base = Object.assign({}, YL_DEEP_GUIDES[key]);
+      base.key = key;
+      base.isTierA = true;
+      // Attach any extra sources from matching record
+      var extraSrc = [];
+      if (key.indexOf('big:') === 0) {
+        var mbObj = (MERGED_BIG_PROBLEMS || []).find(function (m) { return m.id === key.slice(4); });
+        if (mbObj) {
+          extraSrc = mbObj.sources || [];
+          base.variants = mbObj.variants || [];
+          base.mergedFrom = mbObj.mergedFrom || [];
+        }
+      } else if (key.indexOf('bs:') === 0) {
+        var bsObj = (BOOK_MARKED_SHORTS || []).find(function (s) { return s.id === key.slice(3); });
+        if (bsObj) extraSrc = bsObj.sources || [];
+      } else if (key.indexOf('quiz:') === 0) {
+        var qObj = (QUIZ || []).find(function (q) { return q.id === key.slice(5); });
+        if (qObj) extraSrc = qObj.sources || qObj.src || [];
+      }
+      base.sources = collectSources(extraSrc, base.formulaIds);
+      return base;
+    }
+
+    // 2. Hybrid Smart Builder for EVERY other question across all 6 views!
+    var parts = key.split(':');
+    var kind = parts[0];
+
+    // 2A. Merged Big Problem (fallback if any future big id)
+    if (kind === 'big') {
+      var mb = (MERGED_BIG_PROBLEMS || []).find(function (m) { return m.id === parts[1]; });
+      if (!mb) return null;
+      var chShort = WORKBENCH_CH_MAP[mb.ch] ? WORKBENCH_CH_MAP[mb.ch].short : mb.ch;
+      var diag = chooseDiagramSpec(mb.ch, mb.title + ' ' + mb.summary, 'calc');
+      var spec = {
+        key: key, ch: mb.ch,
+        kicker: '化工原理（下册）· ' + chShort + ' · ' + (mb.score || '核心大题母题'),
+        title: mb.title,
+        sub: '同构大题母题精讲 · 套路口诀 + 变式差异拆解 + 公式原图出处',
+        chips: [mb.score || '核心大题', '合并 ' + (mb.mergedFrom || []).length + ' 处同类题'],
+        oneLine: mb.patternNote || mb.summary,
+        summaryTable: (mb.variants || []).map(function (v) { return [v.tag || '典型变式', stripHtml(v.answer || '').slice(0, 48), stripHtml(v.diff || '').slice(0, 56)]; }),
+        given: [mb.summary].concat((mb.mergedFrom || []).length ? ['<b>合并覆盖原题</b>：' + mb.mergedFrom.join(' · ')] : []),
+        subQs: (mb.variants || []).map(function (v, idx) {
+          return {
+            no: idx + 1,
+            title: v.tag || ('典型变式 ' + (idx + 1)),
+            ans: stripHtml(v.answer || '').slice(0, 26),
+            steps: ['<b>条件差异与切入</b>：' + mathHtml(String(v.diff || '').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false)],
+            formula: mathHtml(v.answer || '', true)
+          };
+        }),
+        formulaIds: mb.formulaIds || [],
+        sources: collectSources(mb.sources || [], mb.formulaIds || []),
+        variants: mb.variants || []
+      };
+      attachDiagram(spec, diag);
+      return spec;
+    }
+
+    // 2B. Book-Marked Short Answer (bs:<id>)
+    if (kind === 'bs') {
+      var sh = (BOOK_MARKED_SHORTS || []).find(function (s) { return s.id === parts[1]; });
+      if (!sh) return null;
+      var chS = WORKBENCH_CH_MAP[sh.ch] ? WORKBENCH_CH_MAP[sh.ch].short : sh.ch;
+      var diagS = chooseDiagramSpec(sh.ch, sh.q + ' ' + sh.mustQuote, 'short');
+      var specS = {
+        key: key, ch: sh.ch,
+        kicker: '化工原理（下册）· ' + chS + ' · ' + (sh.styleTag || '教材标注简答'),
+        title: sh.q,
+        sub: '教材手写标注简答精讲 · 必抓原话策略 + 逐条采分点拆解 + 公式原图',
+        chips: [sh.styleTag || '必考简答', '共 ' + (sh.points || []).length + ' 条采分点', sh.origin || '教材批注'],
+        oneLine: sh.mustQuote || '按下方采分点逐条分点作答，关键词不漏即可拿满 5 分。',
+        summaryTable: (sh.points || []).map(function (pt, idx) {
+          var cleanPt = stripHtml(pt.replace(/\*\*([^*]+)\*\*/g, '$1'));
+          var colon = cleanPt.indexOf('：');
+          return ['采分点 ' + (idx + 1), colon > 0 ? cleanPt.slice(0, colon) : ('核心要点 ' + (idx + 1)), colon > 0 ? cleanPt.slice(colon + 1) : cleanPt];
+        }),
+        given: ['<b>原题题干</b>：' + esc(sh.q), '<b>教材批注出处</b>：' + esc(sh.origin || ''), '<b>作答策略</b>：' + esc(sh.mustQuote || '')],
+        subQs: [{
+          no: 1, title: '标准采分要点逐条精讲（考场照此分点作答）', ans: '共 ' + (sh.points || []).length + ' 条满分要点',
+          steps: (sh.points || []).map(function (pt) { return stepBodyHTML(pt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>'), false); }),
+          ok: '✓ 考场答题模板：先用 1 句话亮出核心定义/结论，再按 ①②③ 分条写出加粗关键词，阅卷老师扫一眼直接给满分！'
+        }],
+        formulaIds: sh.formulaIds || [],
+        sources: collectSources(sh.sources || [], sh.formulaIds || [])
+      };
+      attachDiagram(specS, diagS);
+      return specS;
+    }
+
+    // 2C. QUIZ bank question (quiz:<id>) — ALL 56 choice/fill/short/calc items!
+    if (kind === 'quiz') {
+      var q = (QUIZ || []).find(function (x) { return x.id === parts[1]; });
+      if (!q) return null;
+      return buildQuizLikeGuide(key, q, q.type, null);
+    }
+
+    // 2D. MOCK_PAPERS question (mock:<paperId>:<sec>:<qid>) — ALL 48 mock paper questions!
+    if (kind === 'mock') {
+      var paperId = parts[1], sec = parts[2], qid = parts[3];
+      var paper = (MOCK_PAPERS || []).find(function (p) { return p.id === paperId; });
+      if (!paper) return null;
+      var arr = sec === 'choice' ? paper.choices : (sec === 'fill' ? paper.fills : (sec === 'short' ? paper.shorts : paper.calcs));
+      var mq = (arr || []).find(function (x) { return x.id === qid; });
+      if (!mq) return null;
+      return buildQuizLikeGuide(key, mq, sec, paper.name);
+    }
+
+    // 2E. Chapter Example / Teacher HW Example (ex:<exId>)
+    if (kind === 'ex') {
+      var exId = parts[1];
+      var ex = null;
+      WORKBENCH_CHAPTERS.forEach(function (c) {
+        if (ex) return;
+        var list = (typeof getAllChapterExamples === 'function') ? getAllChapterExamples(c.id) : (EXAMPLES || []);
+        ex = list.find(function (e) { return e.id === exId; }) || null;
+      });
+      if (!ex) return null;
+      var chE = WORKBENCH_CH_MAP[ex.ch] ? WORKBENCH_CH_MAP[ex.ch].short : ex.ch;
+      var fIdsE = (typeof inferExampleFormulas === 'function') ? inferExampleFormulas(ex) : [];
+      var diagE = chooseDiagramSpec(ex.ch, (ex.title || '') + ' ' + (ex.prompt || ex.stem || ''), 'calc');
+      var specE = {
+        key: key, ch: ex.ch,
+        kicker: '化工原理（下册）· ' + chE + ' · ' + (ex.origin || ex.score || '典型例题精讲'),
+        title: ex.title,
+        sub: '保姆级分步推导 · 审题切入 + 每步公式代入 + 易错提醒 + 教材原图',
+        chips: [ex.score || '核心例题', '共 ' + (ex.steps || []).length + ' 步推导'],
+        oneLine: ex.analyze || ex.analysis || '严格按照下方编号步骤逐项列式代入，确保单位统一与守恒复核。',
+        summaryTable: (ex.steps || []).map(function (st, i) { return ['步 ' + (i + 1), stripHtml(st.title || ''), stripHtml(st.body || '').slice(0, 62) + (stripHtml(st.body || '').length > 62 ? '…' : '')]; }),
+        given: ['<b>完整题干</b>：' + mathHtml(ex.prompt || ex.stem || '', false)],
+        subQs: (ex.steps || []).map(function (st, i) {
+          return {
+            no: i + 1,
+            title: stripHtml(st.title || ('步骤 ' + (i + 1))),
+            ans: '步 ' + (i + 1),
+            steps: [stepBodyHTML(st.body || '', false)]
+          };
+        }),
+        finalOk: ex.answer ? stepBodyHTML(ex.answer, false) : '',
+        extraPitfalls: Array.isArray(ex.pitfalls) ? ex.pitfalls : (ex.pitfall ? [ex.pitfall] : []),
+        formulaIds: fIdsE,
+        sources: collectSources(ex.sources || ex.src || [], fIdsE),
+        preset: ex.preset || null,
+        presetTitle: ex.title
+      };
+      attachDiagram(specE, diagE);
+      return specE;
+    }
+
+    // 2F. Live Teacher Variant (var:<ch>)
+    if (kind === 'var') {
+      var v = VARIANT_STATE && VARIANT_STATE.current;
+      if (!v) return null;
+      var chV = WORKBENCH_CH_MAP[v.ch] ? WORKBENCH_CH_MAP[v.ch].short : v.ch;
+      var fMapV = { dist: ['dist-f3', 'dist-f4', 'dist-f2', 'dist-f5', 'dist-f6'], abs: ['abs-f1', 'abs-f4', 'abs-f3', 'abs-f6', 'abs-f5'], ext: ['ext-f3', 'ext-f4'], dry: ['dry-f3', 'dry-f4', 'dry-f2'] };
+      var fIdsV = fMapV[v.ch] || [];
+      var diagV = chooseDiagramSpec(v.ch, v.stem || '', 'calc');
+      var specV = {
+        key: key, ch: v.ch,
+        kicker: '化工原理（下册）· ' + chV + ' · 改数微调实时变式 #' + (VARIANT_STATE.seed + 1),
+        title: (v.origin || '老师作业改数微调') + '（实时参数精讲）',
+        sub: '针对当前这组随机微调数据的精确分步推导 · 可对照验证每一步计算',
+        chips: ['实时变式 #' + (VARIANT_STATE.seed + 1), '共 ' + (v.steps || []).length + ' 步'],
+        oneLine: '数字变了但骨架 100% 不变：照下方实时推导逐步核对你的草稿纸数值！',
+        given: ['<b>当前变式题干</b>：' + annotateFormulaVars(mathHtml(v.stem || '', false), v.ch)],
+        subQs: (v.steps || []).map(function (st, idx) {
+          return { no: idx + 1, title: '第 ' + (idx + 1) + ' 步计算与结果', ans: '步 ' + (idx + 1), steps: [annotateFormulaVars(stepBodyHTML(st, true), v.ch)] };
+        }),
+        formulaIds: fIdsV,
+        sources: collectSources([], fIdsV),
+        preset: v.preset || null,
+        presetTitle: v.origin
+      };
+      attachDiagram(specV, diagV);
+      return specV;
+    }
+
+    return null;
+  }
+
+  function attachDiagram(spec, diag) {
+    if (!diag) return;
+    if (diag.mode === 'steps' && YL_DEEP_GUIDES[diag.ref]) {
+      var refG = YL_DEEP_GUIDES[diag.ref];
+      spec.stepDrawTitle = refG.stepDrawTitle;
+      spec.stepDrawLead = refG.stepDrawLead;
+      spec.stepDraws = refG.stepDraws;
+      spec.stepDrawMnemonic = refG.stepDrawMnemonic;
+    } else if (diag.mode === 'svg' && diag.fn) {
+      spec.inlineSvg = { fn: diag.fn, cap: diag.cap };
+    }
+  }
+
+  function buildQuizLikeGuide(key, q, qtype, paperName) {
+    var ch = q.ch || 'dist';
+    var chShort = WORKBENCH_CH_MAP[ch] ? WORKBENCH_CH_MAP[ch].short : ch;
+    var fIds = (typeof inferQuizFormulas === 'function') ? inferQuizFormulas(q) : [];
+    var stem = q.q || q.stem || '';
+    var srcs = collectSources(q.sources || q.src || [], fIds);
+    var diag = chooseDiagramSpec(ch, stem + ' ' + (q.model || '') + ' ' + (q.explain || ''), qtype);
+    var typeLabel = QTYPE_LABELS[qtype] || qtype;
+    var kicker = '化工原理（下册）· ' + chShort + ' · ' + (paperName ? (paperName + ' · ') : '') + typeLabel + (q.score ? ('（' + q.score + ' 分）') : '');
+    var chips = [chShort, typeLabel];
+    var oneLine = '';
+    var summaryTable = [];
+    var subQs = [];
+
+    if (qtype === 'choice') {
+      var ansIdx = q.ans !== undefined ? q.ans : q.answer;
+      var letter = String.fromCharCode(65 + ansIdx);
+      var rightText = (q.options || [])[ansIdx] || '';
+      chips.push('正确答案：' + letter);
+      oneLine = stripHtml(q.explain || '') || ('锁定核心判据，直接选 ' + letter + '：' + stripHtml(rightText));
+      summaryTable.push(['正确答案', letter + '. ' + stripHtml(rightText), '对应核心公式与判据见下方拆解']);
+      var optRows = (q.options || []).map(function (opt, idx) {
+        var isRight = idx === ansIdx;
+        var L = String.fromCharCode(65 + idx);
+        return (isRight ? '<span class="fg-opt-ok">✓ 正确项 ' + L + '</span>：' : '<span class="fg-opt-bad">✗ 干扰项 ' + L + '</span>：') + mathHtml(opt, false);
+      });
+      subQs.push({
+        no: 1, title: '核心依据与逐项排错分析（A / B / C / D）', ans: '选 ' + letter,
+        steps: optRows,
+        ok: q.explain ? ('✓ 权威解析：' + annotateFormulaVars(stepBodyHTML(q.explain, false), ch)) : ('✓ 正确答案：' + letter + '. ' + mathHtml(rightText, false))
+      });
+    } else if (qtype === 'fill') {
+      var fillRef = Array.isArray(q.answers) && q.answers.length ? q.answers[0] : (q.answer || '');
+      chips.push('答案：' + fillRef);
+      oneLine = stripHtml(q.explain || '') || ('直接代入对应章节标准式即得答案：' + fillRef);
+      summaryTable.push(['标准答案', fillRef, '注意有效数字与单位/正负号要求']);
+      subQs.push({
+        no: 1, title: '代入步骤与答案核对', ans: fillRef,
+        steps: [q.explain ? annotateFormulaVars(stepBodyHTML(q.explain, false), ch) : '对照下方关联公式与概念直接求值。'],
+        formula: '参考答案：<b>' + esc(fillRef) + '</b>'
+      });
+    } else if (qtype === 'short') {
+      var pts = Array.isArray(q.points) && q.points.length ? q.points : parseHtmlParagraphSteps(q.model || q.answer || '');
+      chips.push('共 ' + pts.length + ' 条采分点');
+      oneLine = stripHtml(q.explain || '') || '按下方编号采分点逐条作答，先写核心结论再补机理/影响因素即可拿满分。';
+      summaryTable = pts.slice(0, 5).map(function (pt, i) { return ['要点 ' + (i + 1), stripHtml(pt).slice(0, 24) + (stripHtml(pt).length > 24 ? '…' : ''), stripHtml(pt)]; });
+      subQs.push({
+        no: 1, title: '标准答案逐条拆解（背熟加粗关键词）', ans: '满分采分点',
+        steps: pts.map(function (pt) { return annotateFormulaVars(stepBodyHTML(pt, false), ch); }),
+        ok: q.explain ? ('✓ 补充提示：' + annotateFormulaVars(stepBodyHTML(q.explain, false), ch)) : '✓ 考场先在草稿纸列出序号 ①②③，按点作答清晰醒目不漏分！'
+      });
+    } else {
+      // calc (from QUIZ or MOCK_PAPERS!)
+      var cSteps = Array.isArray(q.points) && q.points.length ? q.points : parseHtmlParagraphSteps(q.model || q.answer || '');
+      chips.push('共 ' + cSteps.length + ' 步推导');
+      oneLine = stripHtml(q.explain || '') || '严格按「理清已知 → 选准公式 → 逐步代入 → 守恒复核」流水线稳拿满分！';
+      summaryTable = cSteps.map(function (st, i) {
+        var txt = stripHtml(st);
+        var sep = txt.indexOf('：');
+        return ['步 ' + (i + 1), sep > 0 && sep < 18 ? txt.slice(0, sep) : ('关键步 ' + (i + 1)), sep > 0 && sep < 18 ? txt.slice(sep + 1) : txt];
+      });
+      subQs = cSteps.map(function (st, i) {
+        var txt = stripHtml(st);
+        var sep = txt.indexOf('：');
+        var stTitle = (sep > 0 && sep < 24) ? txt.slice(0, sep).replace(/^[①②③④⑤⑥⑦\d\.、\s]+/, '') : ('第 ' + (i + 1) + ' 步推导与代入');
+        return {
+          no: i + 1,
+          title: stTitle,
+          ans: '步 ' + (i + 1),
+          steps: [annotateFormulaVars(stepBodyHTML(st, true), ch)]
+        };
+      });
+    }
+
+    var spec = {
+      key: key, ch: ch,
+      kicker: kicker,
+      title: stripHtml(stem).slice(0, 68) + (stripHtml(stem).length > 68 ? '…' : ''),
+      sub: '零基础全景精讲 · 速览思路 + 可展开补课 + 分步解析 + 避坑表 + 公式与原图出处',
+      chips: chips,
+      oneLine: oneLine,
+      summaryTable: summaryTable,
+      given: ['<b>原题完整题干</b>：' + annotateFormulaVars(mathHtml(stem, false), ch)],
+      subQs: subQs,
+      formulaIds: fIds,
+      sources: srcs,
+      preset: q.preset || null,
+      presetTitle: q.origin || (chShort + ' 计算题')
+    };
+    attachDiagram(spec, diag);
+    return spec;
+  }
+
+  function renderFullGuideHTML(spec) {
+    var ch = spec.ch || 'dist';
+    var basics = YL_CH_BASICS[ch];
+    var pitfalls = YL_CH_PITFALLS[ch] || [];
+    var relConcepts = getRelatedConceptsForFormulas(spec.formulaIds, ch);
+
+    // TOC links
+    var toc = [
+      ['#fg-s-su', '速览答案'],
+      ['#fg-s-bu', '零基础补课'],
+      ['#fg-s-ti', '原题已知']
+    ];
+    if (spec.stepDraws && spec.stepDraws.length) toc.push(['#fg-s-steps', '一格一步画线']);
+    toc.push(['#fg-s-sol', '分步精讲']);
+    toc.push(['#fg-s-keng', '易错避坑']);
+    if ((spec.formulaIds && spec.formulaIds.length) || (spec.sources && spec.sources.length)) toc.push(['#fg-s-src', '公式与原图']);
+
+    // Formula + thumbnail boxes (#fg-s-src)
+    var srcBoxesHtml = '';
+    if (spec.formulaIds && spec.formulaIds.length) {
+      srcBoxesHtml += spec.formulaIds.map(function (fid) {
+        var fo = findFormulaObj(fid);
+        if (!fo) return '';
+        var f = fo.f;
+        var thumbs = (f.src || []).filter(function (p) { return (p[0] === 'pdf' && PDF_META[p[1]]) || (p[0] === 'book' && BOOK_META[p[1]]); });
+        return '<div class="fg-srcbox">' +
+          '<div class="fg-srchead"><span class="fg-fid">' + esc(f.id) + '</span><b>' + esc(f.name) + '</b></div>' +
+          '<div class="fg-formula sm" style="margin:6px 0">' + f.formula + '</div>' +
+          (thumbs.length ? '<div class="fg-thumbs">' + thumbs.map(function (p) {
+            var m = srcDisplayMeta(p[0], p[1]);
+            return '<button type="button" class="fg-th" data-fg-lb="' + p[0] + ':' + esc(p[1]) + '" title="点击看整页大图：' + esc(m.title) + '">' +
+              '<img loading="lazy" decoding="async" src="' + esc(srcThumbPath(p[0], p[1])) + '" alt="' + esc(m.short) + '">' +
+              '<span class="fg-tc">' + esc(m.short) + '</span></button>';
+          }).join('') + '</div>' : '') +
+          '</div>';
+      }).join('');
+    }
+    // Also any direct question sources not already shown
+    if (spec.sources && spec.sources.length) {
+      srcBoxesHtml += '<div class="fg-srcbox"><div class="fg-srchead"><span class="fg-fid">原题出处</span><b>本题关联教材实拍页与课件原页（点图放大）</b></div>' +
+        '<div class="fg-thumbs">' + spec.sources.map(function (p) {
+          var m = srcDisplayMeta(p[0], p[1]);
+          return '<button type="button" class="fg-th" data-fg-lb="' + p[0] + ':' + esc(p[1]) + '" title="点击看整页大图：' + esc(m.title) + '">' +
+            '<img loading="lazy" decoding="async" src="' + esc(srcThumbPath(p[0], p[1])) + '" alt="' + esc(m.short) + '">' +
+            '<span class="fg-tc">' + esc(m.short) + '</span></button>';
+        }).join('') + '</div></div>';
+    }
+
+    return '' +
+      '<div class="fg-topbar">' +
+        '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回原题</button>' +
+        '<span class="fg-top-title">化工原理 · 全景精讲</span>' +
+        '<div style="display:flex;gap:6px;align-items:center">' +
+          '<button type="button" class="fg-tbtn ghost" data-fg-copy="' + esc(spec.key) + '" title="复制本题精讲直达链接">🔗 复制链接</button>' +
+          '<button type="button" class="fg-tbtn icon" data-fg-close="1" aria-label="关闭">✕</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fg-wrap">' +
+        /* HERO */
+        '<header class="fg-hero">' +
+          '<div class="fg-kicker">' + esc(spec.kicker) + '</div>' +
+          '<h1>' + esc(spec.title) + '</h1>' +
+          '<p class="fg-sub">' + esc(spec.sub) + '</p>' +
+          '<div class="fg-chips">' + (spec.chips || []).map(function (c) { return '<span class="fg-chip">' + esc(c) + '</span>'; }).join('') + '</div>' +
+        '</header>' +
+
+        /* TOC */
+        '<nav class="fg-toc" aria-label="精讲章节导航">' +
+          toc.map(function (it) { return '<button type="button" class="fg-toc-btn" data-fg-scroll="' + it[0] + '">' + esc(it[1]) + '</button>'; }).join('') +
+        '</nav>' +
+
+        /* 1. 速览答案 & 一句话思路 */
+        '<section class="fg-card" id="fg-s-su">' +
+          '<h2><span class="fg-no">速</span><span>答案速览 &amp; 一句话思路</span></h2>' +
+          '<p class="fg-lead"><b>一句话思路：</b>' + annotateFormulaVars(mathHtml(spec.oneLine || '', false), ch) + '</p>' +
+          ((spec.summaryTable && spec.summaryTable.length) ? (
+            '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>项 / 问</th><th>核心结论 / 公式</th><th>一句依据</th></tr></thead><tbody>' +
+            spec.summaryTable.map(function (r) {
+              return '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + r[1] + '</td><td>' + r[2] + '</td></tr>';
+            }).join('') +
+            '</tbody></table></div>'
+          ) : '') +
+          (spec.summaryNote ? '<div class="fg-note">' + esc(spec.summaryNote) + '</div>' : '') +
+        '</section>' +
+
+        /* 2. 零基础补课（按 Q4 决策：默认折叠一键展开，熟手不挡屏！） */
+        '<section class="fg-card fg-bu-card" id="fg-s-bu">' +
+          '<details class="fg-bu-fold">' +
+            '<summary class="fg-bu-sum">' +
+              '<span style="display:flex;align-items:center;gap:9px;min-width:0"><span class="fg-no alt">补</span><b>' + esc(basics ? basics.title : '零基础补课：快速看懂这道题在干嘛') + '</b></span>' +
+              '<span class="fg-bu-cta">点击展开补课 ▾</span>' +
+            '</summary>' +
+            '<div class="fg-bu-body">' +
+              (basics && basics.bullets ? '<ul class="fg-bl">' + basics.bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul>' : '') +
+              (basics && basics.svg ? '<figure class="fg-fig">' + basics.svg() + '<figcaption class="fg-cap">' + esc(basics.cap || '') + '</figcaption></figure>' : '') +
+              (relConcepts.length ? (
+                '<div class="fg-note" style="margin-top:10px"><b>站内关联必考考点精要：</b>' +
+                relConcepts.map(function (c) {
+                  return '<div style="margin-top:6px"><b>' + esc(c.num + ' · ' + c.title) + '：</b>' + mathHtml(c.hook || stripHtml(c.body || '').slice(0, 120), false) + '</div>';
+                }).join('') + '</div>'
+              ) : '') +
+            '</div>' +
+          '</details>' +
+        '</section>' +
+
+        /* 3. 原题与已知条件 */
+        '<section class="fg-card" id="fg-s-ti">' +
+          '<h2><span class="fg-no">题</span><span>原题 · 已知条件拆解</span></h2>' +
+          '<ul class="fg-given">' + (spec.given || []).map(function (g) { return '<li>' + g + '</li>'; }).join('') + '</ul>' +
+          (spec.inlineSvg ? '<figure class="fg-fig">' + spec.inlineSvg.fn() + '<figcaption class="fg-cap">' + esc(spec.inlineSvg.cap || '') + '</figcaption></figure>' : '') +
+        '</section>' +
+
+        /* 4. 照着手画：一格一步渐进 SVG（图解/画图类核心大题专属！） */
+        ((spec.stepDraws && spec.stepDraws.length) ? (
+          '<section class="fg-card" id="fg-s-steps">' +
+            '<h2><span class="fg-no">线</span><span>' + esc(spec.stepDrawTitle || '照着手画：一格一步') + '</span></h2>' +
+            (spec.stepDrawLead ? '<p class="fg-lead">' + spec.stepDrawLead + '</p>' : '') +
+            '<div class="fg-stpw">' + spec.stepDraws.map(function (sd) {
+              return '<div class="fg-stpc">' +
+                '<div class="fg-stph"><span class="fg-stpn">' + sd.n + '</span><b>' + esc(sd.title) + '</b></div>' +
+                '<p class="fg-stpt">' + sd.desc + '</p>' +
+                '<div class="fg-svgbox">' + sd.svg() + '</div>' +
+              '</div>';
+            }).join('') + '</div>' +
+            (spec.stepDrawMnemonic ? '<div class="fg-note" style="margin-top:12px"><b>' + esc(spec.stepDrawMnemonic) + '</b></div>' : '') +
+          '</section>'
+        ) : '') +
+
+        /* 5. 逐问 / 分步保姆级精讲 */
+        '<div id="fg-s-sol">' + (spec.subQs || []).map(function (sq) {
+          return '<section class="fg-qcard">' +
+            '<h2><span class="fg-no">' + sq.no + '</span><span class="fg-tt">' + esc(sq.title) + '</span>' + (sq.ans ? '<span class="fg-ans">' + esc(sq.ans) + '</span>' : '') + '</h2>' +
+            '<ol class="fg-steps">' + (sq.steps || []).map(function (s, idx) {
+              return '<li class="fg-step"><span class="fg-sn">' + (idx + 1) + '</span><div>' + s + '</div></li>';
+            }).join('') + '</ol>' +
+            (sq.formula ? '<div class="fg-formula">' + sq.formula + '</div>' : '') +
+            (sq.svg ? '<figure class="fg-fig">' + sq.svg() + '</figure>' : '') +
+            (sq.ok ? '<div class="fg-ok">' + sq.ok + '</div>' : '') +
+            (sq.tip ? '<div class="fg-tip"><b>提示 / 自检：</b>' + sq.tip + '</div>' : '') +
+            (sq.optBlock ? (
+              '<div class="fg-optblock"><span class="fg-pill-alt">' + esc(sq.optBlock.pill) + '</span>' +
+              '<div class="fg-formula sm" style="margin:8px 0">' + sq.optBlock.formula + '</div>' +
+              '<div style="font-size:13px;color:var(--ink-2,#334155);line-height:1.65">' + sq.optBlock.note + '</div></div>'
+            ) : '') +
+          '</section>';
+        }).join('') +
+        (spec.finalOk ? '<div class="fg-card"><div class="fg-ok" style="margin:0"><b>✓ 最终结论：</b>' + spec.finalOk + '</div></div>' : '') +
+        '</div>' +
+
+        /* 6. 易错点避坑表 */
+        '<section class="fg-card" id="fg-s-keng">' +
+          '<h2><span class="fg-no warn">坑</span><span>易错点：考场最容易丢分的地方</span></h2>' +
+          (spec.extraPitfalls && spec.extraPitfalls.length ? '<div class="fg-bad" style="margin-bottom:10px"><b>本题特别提醒：</b>' + spec.extraPitfalls.map(function (p) { return stepBodyHTML(p, false); }).join('；') + '</div>' : '') +
+          '<div class="fg-tblwrap"><table class="fg-tbl"><thead><tr><th>#</th><th>易错点</th><th>错在哪</th><th>正确做法</th></tr></thead><tbody>' +
+            pitfalls.map(function (r, idx) {
+              return '<tr><td><b>' + (idx + 1) + '</b></td><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>';
+            }).join('') +
+          '</tbody></table></div>' +
+        '</section>' +
+
+        /* 7. 站内公式与原图出处 */
+        (srcBoxesHtml ? (
+          '<section class="fg-card" id="fg-s-src">' +
+            '<h2><span class="fg-no">源</span><span>站内公式 → 教材/课件原图出处一览</span></h2>' +
+            '<p class="fg-lead">点击下方任意缩略图即可全屏放大核对老师课件原页与教材拍照原图。</p>' +
+            srcBoxesHtml +
+          '</section>'
+        ) : '') +
+
+        '<footer class="fg-foot">' +
+          '<span>化工原理期末复习工作台 · 零基础全景精讲视图</span>' +
+          '<button type="button" class="fg-tbtn" data-fg-close="1">← 返回题库继续刷题</button>' +
+        '</footer>' +
+      '</div>';
+  }
+
+  function ensureOverlayDOM() {
+    var ov = document.getElementById('fgOverlay');
+    if (!ov) {
+      ov = document.createElement('div');
+      ov.id = 'fgOverlay';
+      ov.className = 'fg-overlay';
+      ov.setAttribute('role', 'dialog');
+      ov.setAttribute('aria-modal', 'true');
+      ov.setAttribute('aria-label', '题目全景精讲');
+      document.body.appendChild(ov);
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (!lb) {
+      lb = document.createElement('div');
+      lb.id = 'fgLightbox';
+      lb.className = 'fg-lb';
+      lb.innerHTML = '<div class="fg-lb-top"><span>原图出处 · 整页大图（点图片或空白处关闭）</span><button type="button" class="fg-lbx" data-fg-lb-close="1" aria-label="关闭大图">✕</button></div>' +
+        '<img id="fgLbImg" src="" alt="教材或课件整页原图">' +
+        '<div class="fg-lb-cap" id="fgLbCap"></div>';
+      document.body.appendChild(lb);
+    }
+    return { ov: ov, lb: lb };
+  }
+
+  function openFullGuide(key) {
+    var spec = buildFullGuideSpec(key);
+    if (!spec) { if (typeof toast === 'function') toast('未找到该题精讲数据'); return; }
+    var dom = ensureOverlayDOM();
+    if (!FG_STATE.open) {
+      FG_STATE.savedScrollY = window.scrollY || 0;
+      document.body.classList.add('fg-lock');
+    }
+    FG_STATE.open = true;
+    FG_STATE.key = key;
+    dom.ov.innerHTML = renderFullGuideHTML(spec);
+    dom.ov.classList.add('open');
+    dom.ov.scrollTop = 0;
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('guide', key);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) {}
+  }
+
+  function closeFullGuide() {
+    var ov = document.getElementById('fgOverlay');
+    var lb = document.getElementById('fgLightbox');
+    if (lb) lb.classList.remove('open');
+    if (ov) ov.classList.remove('open');
+    document.body.classList.remove('fg-lock');
+    var y = FG_STATE.savedScrollY;
+    FG_STATE.open = false;
+    FG_STATE.key = '';
+    try {
+      var u = new URL(location.href);
+      if (u.searchParams.has('guide')) {
+        u.searchParams.delete('guide');
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      }
+    } catch (e) {}
+    window.scrollTo(0, y);
+  }
+
+  function openFgLightbox(type, key) {
+    var dom = ensureOverlayDOM();
+    var m = srcDisplayMeta(type, key);
+    var img = document.getElementById('fgLbImg');
+    var cap = document.getElementById('fgLbCap');
+    if (img) img.src = srcImgPath(type, key);
+    if (cap) cap.textContent = m ? m.title : (type + ':' + key);
+    dom.lb.classList.add('open');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var og = t.closest('[data-open-guide]');
+    if (og) {
+      e.preventDefault();
+      e.stopPropagation();
+      openFullGuide(og.getAttribute('data-open-guide'));
+      return;
+    }
+    if (t.closest('[data-fg-close]')) {
+      closeFullGuide();
+      return;
+    }
+    var sc = t.closest('[data-fg-scroll]');
+    if (sc) {
+      var targetId = sc.getAttribute('data-fg-scroll').replace(/^#/, '');
+      var ov = document.getElementById('fgOverlay');
+      var el = ov && ov.querySelector('#' + targetId);
+      if (el && ov) {
+        if (targetId === 'fg-s-bu') {
+          var det = el.querySelector('details.fg-bu-fold');
+          if (det) det.open = true;
+        }
+        ov.scrollTo({ top: Math.max(0, el.offsetTop - 58), behavior: 'smooth' });
+      }
+      return;
+    }
+    var cp = t.closest('[data-fg-copy]');
+    if (cp) {
+      var gk = cp.getAttribute('data-fg-copy');
+      try {
+        var u = new URL(location.href);
+        u.searchParams.set('guide', gk);
+        var urlStr = u.toString();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlStr);
+        }
+        if (typeof toast === 'function') toast('已复制本题精讲直达链接');
+      } catch (err) {}
+      return;
+    }
+    var lbt = t.closest('[data-fg-lb]');
+    if (lbt) {
+      var p = lbt.getAttribute('data-fg-lb').split(':');
+      openFgLightbox(p[0], p[1]);
+      return;
+    }
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open') && (t.closest('[data-fg-lb-close]') || t === lb || t.id === 'fgLbImg')) {
+      lb.classList.remove('open');
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var lb = document.getElementById('fgLightbox');
+    if (lb && lb.classList.contains('open')) { lb.classList.remove('open'); return; }
+    if (FG_STATE.open) closeFullGuide();
+  });
+
+  window.openFullGuide = openFullGuide;
+  window.closeFullGuide = closeFullGuide;
+
+  // Support deep link ?guide=<key> on page boot!
+  setTimeout(function () {
+    try {
+      var g = new URLSearchParams(location.search).get('guide');
+      if (g) openFullGuide(g);
+    } catch (e) {}
+  }, 150);
+})();
 
 </script>
 </body>
