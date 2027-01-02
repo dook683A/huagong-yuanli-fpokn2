@@ -3951,7 +3951,7 @@ const QUIZ = [
   },
   {
     id: 'q-d-f3', ch: 'dist', type: 'fill', q: '某连续精馏塔 x_F = 0.4、x_D = 0.9、x_W = 0.1，则塔顶采出率 D/F = ______。',
-    answers: ['0.375', '3/8', '37.5%'], tol: 0.002, explain: 'D/F = (x_F−x_W)/(x_D−x_W) = (0.4−0.1)/(0.9−0.1) = 0.3/0.8 = 0.375。',
+    answers: ['0.375', '3/8', '37.5%'], tol: 0.002, explain: '期末不考死背采出率变形比值式（课件 P13 划叉注考研）：直接联立全塔衡算 F = D + W 与 0.4F = 0.9D + 0.1W，消去 W = F − D 得 0.3F = 0.8D → D/F = 0.375。',
     src: [['pdf',13],['book','IMG_9601']]
   },
   {
@@ -4342,8 +4342,8 @@ FORMULAS.forEach(f => {
   }
 });
 QUIZ.forEach(q => {
-  const hay = stripHtml((q.q || q.stem || '') + ' ' + (q.model || '') + ' ' + (q.explain || '') + ' ' + (q.answers || []).join(' '));
-  if (EXCLUDED_KEYWORDS.some(k => hay.includes(k))) {
+  const stemHay = stripHtml((q.q || q.stem || '') + ' ' + JSON.stringify(q.sources || q.src || []));
+  if (EXCLUDED_KEYWORDS.some(k => stemHay.includes(k)) || stemHay.includes('不考')) {
     q.excluded = true;
   }
 });
