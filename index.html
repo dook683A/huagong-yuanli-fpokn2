@@ -1286,6 +1286,26 @@ body.fg-lock{overflow:hidden!important}
 [data-theme="dark"] .fg-ans{background:#0d291e;color:#86efac;border-color:#166534}
 [data-theme="dark"] .fg-bu-sum:hover{background:#18283b}
 </style>
+<style id="v13-yuanli-calm-style">
+/* Calm editorial reading layout — aligned with 4-subject suite */
+.yl-home-shell{max-width:1080px;margin:0 auto}
+.yl-quiz-shell{max-width:1020px;margin:0 auto}
+.yl-home-shell .panel-pad,.yl-quiz-shell .panel-pad{padding:20px 24px}
+.yl-quiz-shell .q-card,.yl-quiz-shell .big-card,.yl-quiz-shell .playbook-card{padding:20px 24px;margin-bottom:16px;border-radius:12px}
+.yl-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);margin-bottom:12px}
+.yl-select{padding:5px 10px;border-radius:8px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:13px;font-weight:600}
+.home-fold,.bank-more-fold{margin-top:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);overflow:hidden}
+.bank-more-fold{margin:0 0 14px;background:var(--surface-subtle);border-radius:10px}
+.home-fold > summary,.bank-more-fold > summary{cursor:pointer;list-style:none;padding:14px 20px;font-size:0.98rem;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bank-more-fold > summary{padding:9px 14px;font-size:13px;color:var(--ink-2)}
+.home-fold > summary::-webkit-details-marker,.bank-more-fold > summary::-webkit-details-marker{display:none}
+.home-fold-body{padding:4px 20px 20px;border-top:1px solid var(--border)}
+.bank-more-fold-body{padding:10px 14px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.home-fold .sec-bar{margin-top:12px}
+@media (max-width:720px){
+  .yl-home-shell .panel-pad,.yl-quiz-shell .q-card{padding:14px 15px}
+}
+</style>
 
 </head>
 <body>
@@ -1322,7 +1342,7 @@ body.fg-lock{overflow:hidden!important}
         <div class="suite-menu" id="suiteMenu" role="menu">
           <div class="suite-head">四科期末工作台一键互切</div>
           <a href="https://dook683a.github.io/huagong-relixue-orzw70/"><span>🔥 化工热力学</span><em>闭卷 120m</em></a>
-          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>24+52+24</em></a>
+          <a href="https://dook683a.github.io/huagong-fenli-2notfv/"><span>⚗️ 化工分离过程</span><em>唯一大纲5合1</em></a>
           <a href="https://dook683a.github.io/shiyou-lianzhi-wdlb5e/"><span>🛢️ 石油炼制工程</span><em>蒸馏50分</em></a>
           <a href="https://dook683a.github.io/huagong-yuanli-fpokn2/" class="cur"><span>🏗️ 化工原理（下）</span><em>当前</em></a>
         </div>
@@ -10075,7 +10095,7 @@ function renderHomeView() {
   const doneIds = new Set(loadSprintDone());
   const doneCount = SPRINT_STEPS.filter(s => doneIds.has(s.id)).length;
 
-  return `
+  return `<div class="yl-home-shell">
     <header class="page-header">
       <div>
         <h1>化工原理（下册）交互式期末复习总控台</h1>
@@ -10152,57 +10172,63 @@ function renderHomeView() {
       `).join('')}
     </section>
 
-    <div class="sec-bar">
-      <h2>横向四章同构总控台：一张表看穿 60 分计算的底层套路</h2>
-      <p>蒸馏、吸收、萃取、干燥本质共用同一套四步物理骨架；点击任意单元格直达对应实验台的精确步骤</p>
-    </div>
-    <section class="iso-wrap">
-      <table class="iso-table">
-        <thead>
-          <tr>
-            <th>传质分离通用骨架</th>
-            <th style="color:var(--phase-vapor)">第 1 章 · 蒸馏（25 分）</th>
-            <th style="color:var(--phase-liquid)">第 2 章 · 吸收（15 分）</th>
-            <th style="color:var(--phase-eq)">第 4 章 · 液-液萃取（10 分）</th>
-            <th style="color:var(--phase-op)">第 5 章 · 干燥（10 分）</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${ISOMORPHISM_ROWS.map(row => `
-            <tr>
-              <td>
-                <div class="iso-stage">${esc(row.stage)}</div>
-                <div class="iso-essence">${esc(row.essence)}</div>
-              </td>
-              ${['dist', 'abs', 'ext', 'dry'].map(cid => {
-                const cell = row.cells[cid];
-                return `<td>
-                  <div class="iso-cell" data-iso-jump="${cell.jump}" data-iso-action="${cell.action}">
-                    <div class="iso-cell-title">${esc(cell.title)}</div>
-                    <div class="iso-cell-formula">${typeof annotateFormulaVars === 'function' ? annotateFormulaVars(cell.formula, cid) : cell.formula}</div>
-                    <div class="iso-cell-tip">${mathHtml(cell.tip, true)}</div>
-                  </div>
-                </td>`;
-              }).join('')}
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </section>
-
-    <div class="sec-bar">
-      <h2>已确认期末不考的 4 项内容（已自动移出默认复习流）</h2>
-      <p>结合课件手写标注与确认口径归档，避免把宝贵考前时间浪费在非考点上</p>
-    </div>
-    <section class="excl-grid">
-      ${CONFIRMED_EXCLUSIONS.map(ex => `
-        <div class="excl-item">
-          <strong>${esc(ex.title)}</strong>
-          <span>${esc(ex.where)} · ${esc(ex.note)}</span>
+    <details class="home-fold">
+      <summary><span>📊 横向四章同构总控台（一表看穿 60 分计算底层套路）</span><span style="font-size:12px;color:var(--ink-muted)">展开对照 ▾</span></summary>
+      <div class="home-fold-body">
+        <div class="sec-bar">
+          <h2>横向四章同构总控台：一张表看穿 60 分计算的底层套路</h2>
+          <p>蒸馏、吸收、萃取、干燥本质共用同一套四步物理骨架；点击任意单元格直达对应实验台的精确步骤</p>
         </div>
-      `).join('')}
-    </section>
-  `;
+        <section class="iso-wrap">
+          <table class="iso-table">
+            <thead>
+              <tr>
+                <th>传质分离通用骨架</th>
+                <th style="color:var(--phase-vapor)">第 1 章 · 蒸馏（25 分）</th>
+                <th style="color:var(--phase-liquid)">第 2 章 · 吸收（15 分）</th>
+                <th style="color:var(--phase-eq)">第 4 章 · 液-液萃取（10 分）</th>
+                <th style="color:var(--phase-op)">第 5 章 · 干燥（10 分）</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${ISOMORPHISM_ROWS.map(row => `
+                <tr>
+                  <td>
+                    <div class="iso-stage">${esc(row.stage)}</div>
+                    <div class="iso-essence">${esc(row.essence)}</div>
+                  </td>
+                  ${['dist', 'abs', 'ext', 'dry'].map(cid => {
+                    const cell = row.cells[cid];
+                    return `<td>
+                      <div class="iso-cell" data-iso-jump="${cell.jump}" data-iso-action="${cell.action}">
+                        <div class="iso-cell-title">${esc(cell.title)}</div>
+                        <div class="iso-cell-formula">${typeof annotateFormulaVars === 'function' ? annotateFormulaVars(cell.formula, cid) : cell.formula}</div>
+                        <div class="iso-cell-tip">${mathHtml(cell.tip, true)}</div>
+                      </div>
+                    </td>`;
+                  }).join('')}
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </section>
+      </div>
+    </details>
+
+    <details class="home-fold">
+      <summary><span>🚫 已确认期末不考的 ${CONFIRMED_EXCLUSIONS.length} 项内容（已移出默认复习流）</span><span style="font-size:12px;color:var(--ink-muted)">展开查看 ▾</span></summary>
+      <div class="home-fold-body">
+        <section class="excl-grid" style="margin-top:10px">
+          ${CONFIRMED_EXCLUSIONS.map(ex => `
+            <div class="excl-item">
+              <strong>${esc(ex.title)}</strong>
+              <span>${esc(ex.where)} · ${esc(ex.note)}</span>
+            </div>
+          `).join('')}
+        </section>
+      </div>
+    </details>
+  </div>`;
 }
 
 
@@ -11374,33 +11400,40 @@ function renderQuizBankHTML() {
   const wrongCnt = allActive.filter(q => getQuizStatus(q) === 'wrong').length;
   const favCnt = allActive.filter(q => !!s.fav[q.id]).length;
 
+  const hasAdvY = QUIZ_STATE.type !== 'all' || !QUIZ_STATE.hideExcluded;
   return `
-    <div class="filter-bar">
-      <div class="seg-group" role="group" aria-label="按章节筛选">
-        <button type="button" class="seg-btn ${QUIZ_STATE.ch === 'all' ? 'active' : ''}" data-qch="all">全部章节</button>
-        ${WORKBENCH_CHAPTERS.map(c => `<button type="button" class="seg-btn ${QUIZ_STATE.ch === c.id ? 'active' : ''}" data-qch="${c.id}">${esc(c.short)}</button>`).join('')}
-      </div>
-      <div class="seg-group" role="group" aria-label="按题型筛选">
-        <button type="button" class="seg-btn ${QUIZ_STATE.type === 'all' ? 'active' : ''}" data-qtype="all">全题型</button>
-        <button type="button" class="seg-btn ${QUIZ_STATE.type === 'choice' ? 'active' : ''}" data-qtype="choice">选择</button>
-        <button type="button" class="seg-btn ${QUIZ_STATE.type === 'fill' ? 'active' : ''}" data-qtype="fill">填空</button>
-        <button type="button" class="seg-btn ${QUIZ_STATE.type === 'short' ? 'active' : ''}" data-qtype="short">简答</button>
-        <button type="button" class="seg-btn ${QUIZ_STATE.type === 'calc' ? 'active' : ''}" data-qtype="calc">计算</button>
-      </div>
+    <div class="yl-toolbar">
+      <select id="ylQuizChSel" class="yl-select" aria-label="按章节筛选">
+        <option value="all" ${QUIZ_STATE.ch === 'all' ? 'selected' : ''}>全部章节</option>
+        ${WORKBENCH_CHAPTERS.map(c => `<option value="${c.id}" ${QUIZ_STATE.ch === c.id ? 'selected' : ''}>${esc(c.short)}</option>`).join('')}
+      </select>
       <div class="seg-group" role="group" aria-label="按进度筛选">
         <button type="button" class="seg-btn ${QUIZ_STATE.status === 'all' ? 'active' : ''}" data-qst="all">全部 (${allActive.length})</button>
         <button type="button" class="seg-btn ${QUIZ_STATE.status === 'todo' ? 'active' : ''}" data-qst="todo">未做 (${allActive.length - doneCnt})</button>
         <button type="button" class="seg-btn ${QUIZ_STATE.status === 'wrong' ? 'active' : ''}" data-qst="wrong">错题 (${wrongCnt})</button>
         <button type="button" class="seg-btn ${QUIZ_STATE.status === 'fav' ? 'active' : ''}" data-qst="fav">收藏 (${favCnt})</button>
       </div>
-      <label style="display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--ink-2);cursor:pointer;margin-left:auto">
-        <input type="checkbox" id="chkHideExclQuiz" ${QUIZ_STATE.hideExcluded ? 'checked' : ''} style="accent-color:var(--accent)">
-        隐藏已确认不考题目
-      </label>
-      <button type="button" class="action-btn ${QUIZ_STATE.fold ? 'primary' : ''}" data-qfold="1">${QUIZ_STATE.fold ? '📦 已按母题折叠' : '📄 已展开全部'}</button>
-      <button type="button" class="action-btn ${QUIZ_STATE.prioSort ? 'primary' : ''}" data-qprio="1">${QUIZ_STATE.prioSort ? '🔥 重点已置顶' : '🔢 原题序'}</button>
-      <button type="button" class="action-btn" id="btnResetQuiz">重置记录</button>
+      <button type="button" class="action-btn ${QUIZ_STATE.fold ? 'primary' : ''}" data-qfold="1">${QUIZ_STATE.fold ? '📦 按母题折叠' : '📄 展开全部'}</button>
+      <button type="button" class="action-btn ${QUIZ_STATE.prioSort ? 'primary' : ''}" data-qprio="1">${QUIZ_STATE.prioSort ? '🔥 重点置顶' : '🔢 原题序'}</button>
+      <span style="margin-left:auto;font-size:12.5px;color:var(--ink-muted)">已做 ${doneCnt}/${allActive.length} · 掌握 ${okCnt}</span>
     </div>
+    <details class="bank-more-fold" ${hasAdvY ? 'open' : ''}>
+      <summary><span>🎛️ 更多筛选（按题型 / 隐藏不考 / 重置记录）${hasAdvY ? ' · 已启用' : ''}</span><span style="font-size:12px;color:var(--ink-muted)">展开 / 收起 ▾</span></summary>
+      <div class="bank-more-fold-body">
+        <div class="seg-group" role="group" aria-label="按题型筛选">
+          <button type="button" class="seg-btn ${QUIZ_STATE.type === 'all' ? 'active' : ''}" data-qtype="all">全题型</button>
+          <button type="button" class="seg-btn ${QUIZ_STATE.type === 'choice' ? 'active' : ''}" data-qtype="choice">选择</button>
+          <button type="button" class="seg-btn ${QUIZ_STATE.type === 'fill' ? 'active' : ''}" data-qtype="fill">填空</button>
+          <button type="button" class="seg-btn ${QUIZ_STATE.type === 'short' ? 'active' : ''}" data-qtype="short">简答</button>
+          <button type="button" class="seg-btn ${QUIZ_STATE.type === 'calc' ? 'active' : ''}" data-qtype="calc">计算</button>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--ink-2);cursor:pointer">
+          <input type="checkbox" id="chkHideExclQuiz" ${QUIZ_STATE.hideExcluded ? 'checked' : ''} style="accent-color:var(--accent)">
+          隐藏已确认不考题目
+        </label>
+        <button type="button" class="action-btn" id="btnResetQuiz" style="margin-left:auto">重置记录</button>
+      </div>
+    </details>
 
     ${tf ? (() => {
       const doneInT = (tf.qids || []).filter(qid => {
@@ -11427,7 +11460,7 @@ function renderQuizBankHTML() {
 
 function renderQuizView() {
   const m = QUIZ_STATE.mode;
-  return `
+  return `<div class="yl-quiz-shell">
     <header class="page-header">
       <div>
         <h1>真题模拟卷 · 完整大题总库 · 考场套路</h1>
@@ -11443,7 +11476,7 @@ function renderQuizView() {
     </header>
 
     ${m === 'bigbank' ? renderBigBankHTML() : (m === 'playbook' ? renderPlaybookHTML() : (m === 'mock' ? renderMockPaperHTML() : (m === 'variant' ? renderVariantTrainerHTML() : renderQuizBankHTML())))}
-  `;
+  </div>`;
 }
 
 
@@ -12292,6 +12325,9 @@ function bindGlobalEvents() {
       const done = new Set(loadSprintDone());
       if (el.checked) done.add(el.dataset.sprint); else done.delete(el.dataset.sprint);
       saveSprintDone(Array.from(done));
+      renderApp(true);
+    } else if (el.id === 'ylQuizChSel') {
+      QUIZ_STATE.ch = el.value || 'all';
       renderApp(true);
     } else if (el.id === 'chkHideExclQuiz') {
       QUIZ_STATE.hideExcluded = el.checked;
